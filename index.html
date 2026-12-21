@@ -4,22 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Tu estudio · datos para tu asesor</title>
+<title>VIVIN · Tu estudio</title>
 <style>
-:root { --ink:#1d2b2a; --muted:#5d6b69; --line:#d9e2df; --bg:#f4f7f6; --card:#fff;
-  --accent:#17695f; --accent-ink:#fff; --soft:#e6f1ee; --warn:#9a5b00; --warn-bg:#fff4dc; }
+:root { --ink:#1F2340; --muted:#5F6670; --line:#DDE3EA; --bg:#F7EFE9; --card:#fff;
+  --accent:#2E6BAC; --accent-ink:#fff; --soft:#E6F3FC; --rose:#DBB5A6; --sky:#3FA2F0;
+  --warn:#8a4b12; --warn-bg:#fbeee6;
+  --serif:'Scotch Deck Condensed','Scotch Deck Cond','Scotch Display',Georgia,'Times New Roman',serif;
+  --sans:'Museo Sans','MuseoSans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif; }
 * { box-sizing:border-box; }
 html { -webkit-text-size-adjust:100%; }
 body { margin:0; background:var(--bg); color:var(--ink);
-  font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  font-size:17px; line-height:1.45; font-family:var(--sans); }
 main { max-width:560px; margin:0 auto; padding:16px 16px 120px; }
 header.top { position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 16px 8px;
   max-width:560px; margin:0 auto; }
 .bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
 .bar > i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
 .step-n { font-size:13px; color:var(--muted); margin:6px 0 0; }
-h1 { font-size:24px; line-height:1.2; margin:14px 0 6px; }
-h2 { font-size:18px; margin:22px 0 8px; }
+h1 { font-family:var(--serif); font-weight:400; font-size:30px; line-height:1.15; margin:14px 0 6px;
+  color:var(--accent); }
+h2 { font-family:var(--serif); font-weight:400; font-size:22px; margin:22px 0 8px; color:var(--accent); }
+.logo { display:flex; align-items:flex-end; justify-content:space-between; margin:0 0 10px; }
+.logo .vivin-logo { height:24px; width:auto; color:var(--accent); display:block; }
+.logo .tag { font-family:var(--serif); font-size:15px; color:var(--accent); }
 p { margin:8px 0; }
 .lead { color:var(--muted); }
 .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px;
@@ -40,7 +47,7 @@ p { margin:8px 0; }
 .pills span { display:block; text-align:center; padding:11px 12px; border:1.5px solid var(--line);
   border-radius:12px; background:#fff; min-height:46px; cursor:pointer; }
 .pills input:checked + span { border-color:var(--accent); background:var(--soft); font-weight:600; }
-.pills input:focus-visible + span { outline:3px solid #8cc7bd; }
+.pills input:focus-visible + span { outline:3px solid #9fcdf5; }
 .pills.col label { flex:1 1 100%; }
 .pills.col span { text-align:left; }
 .row { display:flex; gap:8px; align-items:center; }
@@ -55,7 +62,7 @@ p { margin:8px 0; }
 select, input[type=text], textarea { width:100%; font:inherit; color:inherit; padding:11px 12px;
   border:1.5px solid var(--line); border-radius:12px; background:#fff; min-height:46px; }
 textarea { min-height:96px; resize:vertical; }
-select:focus, input:focus, textarea:focus { outline:3px solid #8cc7bd; border-color:var(--accent); }
+select:focus, input:focus, textarea:focus { outline:3px solid #9fcdf5; border-color:var(--accent); }
 label.f { display:block; font-size:14px; color:var(--muted); margin:10px 0 4px; }
 button { font:inherit; cursor:pointer; }
 .btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; width:100%;
@@ -65,18 +72,18 @@ button { font:inherit; cursor:pointer; }
 .btn.small { width:auto; min-height:42px; font-size:15px; padding:8px 14px; }
 .btn[disabled] { opacity:.45; cursor:default; }
 .link { background:none; border:0; color:var(--accent); text-decoration:underline; padding:8px 0; }
-footer.nav { position:fixed; left:0; right:0; bottom:0; background:rgba(244,247,246,.96);
+footer.nav { position:fixed; left:0; right:0; bottom:0; background:rgba(247,239,233,.96);
   border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
 footer.nav > div { max-width:528px; margin:0 auto; display:flex; gap:10px; }
 footer.nav .btn.ghost { flex:0 0 36%; }
-.photos { border:1.5px dashed #9fb8b3; border-radius:14px; padding:12px; background:#fbfdfc; margin:12px 0; }
+.photos { border:1.5px dashed #a9c4e3; border-radius:14px; padding:12px; background:#fbfdff; margin:12px 0; }
 .photos ul { list-style:none; margin:8px 0 0; padding:0; }
 .photos li { display:flex; justify-content:space-between; align-items:center; gap:8px;
   font-size:15px; padding:6px 0; border-top:1px solid var(--line); }
 .photos li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.banner { background:var(--warn-bg); color:var(--warn); border:1px solid #e8c98a;
+.banner { background:var(--warn-bg); color:var(--warn); border:1px solid var(--rose);
   border-radius:12px; padding:10px 12px; font-size:15px; margin:10px 0; }
-.ok { background:var(--soft); border:1px solid #a9d3ca; border-radius:12px; padding:12px; }
+.ok { background:var(--soft); border:1px solid #a8cdee; border-radius:12px; padding:12px; }
 .consent { font-size:15px; max-height:210px; overflow:auto; border:1px solid var(--line);
   border-radius:12px; padding:10px 12px; background:#fff; white-space:pre-wrap; }
 .check { display:flex; gap:10px; align-items:flex-start; margin:12px 0; }
@@ -99,6 +106,7 @@ footer.nav .btn.ghost { flex:0 0 36%; }
 </head>
 <body>
 <header class="top">
+  <div class="logo"><svg class="vivin-logo" viewBox="726 469 545 151" fill="currentColor" role="img" aria-label="VIVIN"><path d="M 765.5 606.2 L 728.8 516.8 C 728.2 515 727.7 513.2 727.7 511.4 C 727.7 503.9 734.7 499 741.4 499 C 746.4 499 750.9 501.5 753.1 507.5 C 774.7 565.5 779 578.1 783 591.4 C 786.4 577.2 790.4 565.1 811.5 507.5 C 813.6 501.7 818.5 499 823.2 499 C 829.5 499 836.7 503.7 836.7 511.1 C 836.7 512.7 836.5 514.3 835.8 516.1 L 800.3 606 C 797.4 613.2 791.1 617.9 782.8 617.9 C 774.7 617.9 768.4 613.2 765.5 606.2"/><path d="M 855.3 511.8 C 855.3 503.3 861.9 499 868.4 499 C 874.7 499 881.2 503.3 881.2 511.8 L 881.2 605.1 C 881.2 613.6 874.7 618.1 868.4 618.1 C 862.1 618.1 855.3 613.6 855.3 605.1 Z M 855.3 511.8"/><path d="M 937.6 606.2 L 901 516.8 C 900.3 515 899.8 513.2 899.8 511.4 C 899.8 503.9 906.8 499 913.5 499 C 918.5 499 923 501.5 925.2 507.5 C 946.8 565.5 951.1 578.1 955.1 591.4 C 958.5 577.2 962.5 565.1 983.7 507.5 C 985.7 501.7 990.6 499 995.3 499 C 1001.6 499 1008.8 503.7 1008.8 511.1 C 1008.8 512.7 1008.6 514.3 1007.9 516.1 L 972.4 606 C 969.5 613.2 963.2 617.9 954.9 617.9 C 946.8 617.9 940.5 613.2 937.6 606.2"/><path d="M 1027.5 511.8 C 1027.5 503.3 1034 499 1040.5 499 C 1046.8 499 1053.3 503.3 1053.3 511.8 L 1053.3 605.1 C 1053.3 613.6 1046.8 618.1 1040.5 618.1 C 1034.2 618.1 1027.5 613.6 1027.5 605.1 Z M 1027.5 511.8"/><path d="M 1191.3 548.4 L 1191.3 604.6 C 1191.3 613.4 1184.8 618.1 1178.2 618.1 C 1171.7 618.1 1165.2 613.4 1165.2 604.6 L 1165.2 552.3 C 1165.2 527.5 1151 519.9 1136.4 519.9 C 1118.2 519.9 1106.1 531.6 1105.9 553.6 L 1105.9 605.1 C 1105.9 613.4 1099.4 617.9 1092.8 617.9 C 1086.3 617.9 1079.8 613.4 1079.8 605.1 L 1079.8 511.8 C 1079.8 503.3 1086.3 499 1092.8 499 C 1099.4 499 1105.9 503.3 1105.9 511.8 L 1105.9 518.8 C 1113.3 505.5 1126.1 497.7 1144.1 497.7 C 1168.8 497.7 1191.3 512.7 1191.3 548.4"/><path d="M 1224 518.9 C 1218.2 513.6 1217.8 504.5 1223.1 498.6 L 1242.6 477.3 C 1247.9 471.5 1257 471.1 1262.8 476.4 C 1268.7 481.7 1269.1 490.8 1263.8 496.7 L 1244.3 518 C 1239 523.8 1229.9 524.2 1224 518.9"/><path d="M 1243.4 518.9 C 1249.2 513.6 1249.6 504.5 1244.3 498.6 L 1224.8 477.3 C 1219.5 471.5 1210.4 471.1 1204.6 476.4 C 1198.8 481.7 1198.3 490.8 1203.7 496.7 L 1223.1 518 C 1228.4 523.8 1237.6 524.2 1243.4 518.9"/></svg><span class="tag">La vida plan.</span></div>
   <div class="bar" aria-hidden="true"><i id="bar"></i></div>
   <p class="step-n" id="stepn"></p>
 </header>
@@ -111,7 +119,7 @@ footer.nav .btn.ghost { flex:0 0 36%; }
 activarlo, dile a tu asesor que prefieres mandarle las fotos directamente.</p></noscript>
 <script>
 "use strict";
-const CONFIG = {"formato": "VIBA-ENVIO-1", "referencia": "", "consent": {"version": "PENDIENTE", "texto": "[Texto provisional. El definitivo lo redacta VIVIN.]\n\nLos datos y las fotos que indiques aquí se usan solo para preparar tu estudio. Se quedan en tu teléfono hasta que tú se los envías a tu asesor. No hace falta DNI, número de cuenta ni dirección. Las fotos se borran una vez anotados los datos.", "prueba": true}, "relaciones": [["MATRIMONIO", "Casados"], ["PAREJA_HECHO_REGISTRADA", "Pareja de hecho registrada"], ["PAREJA_HECHO_NO_REGISTRADA", "Pareja sin registrar"], ["NO", "No vivo en pareja"]], "comunidades": [["ANDALUCIA", "Andalucía"], ["ARAGON", "Aragón"], ["ASTURIAS", "Principado de Asturias"], ["BALEARES", "Illes Balears"], ["CANARIAS", "Canarias"], ["CANTABRIA", "Cantabria"], ["CASTILLA_LA_MANCHA", "Castilla-La Mancha"], ["CASTILLA_Y_LEON", "Castilla y León"], ["CATALUNA", "Cataluña"], ["COMUNIDAD_VALENCIANA", "Comunitat Valenciana"], ["EXTREMADURA", "Extremadura"], ["GALICIA", "Galicia"], ["MADRID", "Comunidad de Madrid"], ["MURCIA", "Región de Murcia"], ["LA_RIOJA", "La Rioja"], ["NAVARRA", "Comunidad Foral de Navarra"], ["PAIS_VASCO", "País Vasco"], ["CEUTA", "Ceuta"], ["MELILLA", "Melilla"]], "trabajo": [["ASALARIADO", "Trabajo para una empresa (asalariado/a)"], ["AUTONOMO", "Trabajo por mi cuenta (autónomo/a)"], ["SOCIEDAD", "Tengo una sociedad y trabajo en ella"], ["FUNCIONARIO", "Soy funcionario/a"], ["MUTUALISTA", "Profesional con mutualidad (abogacía, arquitectura…)"], ["PARO", "Estoy en paro"], ["JUBILADO", "Estoy jubilado/a"], ["SIN_ACTIVIDAD", "No trabajo fuera de casa"], ["NS", "Prefiero comentarlo con mi asesor"]], "metas": [["EDUCACION", "Estudios de los hijos"], ["VIVIENDA", "Comprar o reformar una casa"], ["VEHICULO", "Cambiar de coche"], ["VIAJE", "Un viaje"], ["AYUDA_FAMILIAR", "Ayudar a la familia"], ["COLCHON_ADICIONAL", "Tener un colchón mayor"], ["LEGADO", "Dejar algo a los míos"], ["OTRO", "Otra cosa"]], "caracter": [["ESENCIAL", "Imprescindible"], ["IMPORTANTE", "Importante"], ["DESEABLE", "Me gustaría"]], "inquietudes": [["FALLECIMIENTO", "Que me pase algo y mi familia quede desprotegida"], ["BAJA_LARGA", "Una baja larga por enfermedad o accidente"], ["PERDER_INGRESOS", "Perder el trabajo o tener que cerrar el negocio"], ["JUBILACION", "Llegar bien a la jubilación"], ["VIVIENDA", "Pagar la casa"], ["ESTUDIOS_HIJOS", "Los estudios de los hijos"], ["INFLACION", "Que el dinero ahorrado pierda valor"], ["INVERTIR", "No saber en qué invertir"], ["HERENCIA", "Dejar las cosas ordenadas (herencia)"]], "patrimonio": [["vivienda", "Vivienda en propiedad"], ["otros_inmuebles", "Otros inmuebles (piso, local, terreno)"], ["cuentas", "Dinero en cuentas o depósitos"], ["inversiones", "Fondos, acciones u otras inversiones"], ["planes", "Planes de pensiones o seguros de ahorro"], ["vehiculos", "Coche o moto"]], "deudas": [["hipoteca", "Hipoteca"], ["otros_prestamos", "Otros préstamos, financiaciones o tarjetas a plazos"]], "seguros": [["vida", "Seguro de vida (también el de la hipoteca)"], ["accidentes_baja", "Accidentes, invalidez o baja laboral"], ["empresa", "Algún seguro que me paga la empresa o el convenio"], ["hogar", "Hogar"], ["coche", "Coche o moto"], ["salud", "Salud"], ["decesos", "Decesos"]], "gastos": [["VIVIENDA", "Casa", "alquiler, comunidad, IBI, reparaciones (sin la hipoteca)"], ["SUMINISTROS", "Luz, agua, gas, internet y móvil", ""], ["ALIMENTACION", "Supermercado y droguería", ""], ["TRANSPORTE", "Transporte", "gasolina, transporte público, parking, taller, ITV"], ["EDUCACION", "Hijos y estudios", "colegio, guardería, extraescolares, libros"], ["SALUD", "Salud", "farmacia, dentista, gafas"], ["SEGUROS", "Seguros", "hogar, coche, salud, vida… los que pagáis"], ["OCIO", "Ocio y vacaciones", "restaurantes, viajes, suscripciones, deporte"], ["CUIDADOS", "Cuidados", "ayuda en casa, mayores a vuestro cargo"], ["OTROS", "Otros", "ropa, regalos, mascotas, peluquería"]], "quien": [["EMPRESA", "La propia empresa"], ["GESTORIA", "La gestoría"], ["DIRECCION_FINANCIERA", "La dirección financiera"]], "riesgo": [{"clave": "horizonte", "texto": "¿Cuánto tiempo podría dejar invertido el dinero que no necesita?", "opciones": ["Menos de 3 años", "Entre 3 y 8 años", "Más de 8 años"]}, {"clave": "objetivo", "texto": "¿Qué busca sobre todo con su dinero?", "opciones": ["Conservarlo", "Que crezca moderadamente", "Que crezca aunque haya altibajos"]}, {"clave": "reaccion_caida", "texto": "Si su inversión bajara un 20 % en un año, ¿qué haría?", "opciones": ["Vender", "Esperar", "Aprovechar para invertir más"]}, {"clave": "perdida_maxima", "texto": "¿Qué pérdida máxima en un año le dejaría tranquilo?", "opciones": ["Ninguna o casi ninguna", "Hasta un 10 %", "Más de un 10 %"]}, {"clave": "experiencia", "texto": "¿Ha invertido antes en fondos, acciones o planes?", "opciones": ["Nunca", "Alguna vez", "Habitualmente"]}]};
+const CONFIG = {"formato": "VIBA-ENVIO-1", "referencia": "", "consent": {"version": "PENDIENTE", "texto": "[Texto provisional. El definitivo lo redacta VIVIN.]\n\nLos datos y las fotos que indiques aquí se usan solo para preparar tu estudio. Se quedan en tu teléfono hasta que tú se los envías a tu asesor. No hace falta DNI, número de cuenta ni dirección. Las fotos se borran una vez anotados los datos.", "prueba": true}, "relaciones": [["MATRIMONIO", "Casados"], ["PAREJA_HECHO_REGISTRADA", "Pareja de hecho registrada"], ["PAREJA_HECHO_NO_REGISTRADA", "Pareja sin registrar"], ["NO", "No vivo en pareja"]], "comunidades": [["ANDALUCIA", "Andalucía"], ["ARAGON", "Aragón"], ["ASTURIAS", "Principado de Asturias"], ["BALEARES", "Illes Balears"], ["CANARIAS", "Canarias"], ["CANTABRIA", "Cantabria"], ["CASTILLA_LA_MANCHA", "Castilla-La Mancha"], ["CASTILLA_Y_LEON", "Castilla y León"], ["CATALUNA", "Cataluña"], ["COMUNIDAD_VALENCIANA", "Comunitat Valenciana"], ["EXTREMADURA", "Extremadura"], ["GALICIA", "Galicia"], ["MADRID", "Comunidad de Madrid"], ["MURCIA", "Región de Murcia"], ["LA_RIOJA", "La Rioja"], ["NAVARRA", "Comunidad Foral de Navarra"], ["PAIS_VASCO", "País Vasco"], ["CEUTA", "Ceuta"], ["MELILLA", "Melilla"]], "trabajo": [["ASALARIADO", "Trabajo para una empresa (asalariado/a)"], ["AUTONOMO", "Trabajo por mi cuenta (autónomo/a)"], ["SOCIEDAD", "Tengo una sociedad y trabajo en ella"], ["FUNCIONARIO", "Soy funcionario/a"], ["MUTUALISTA", "Profesional con mutualidad (abogacía, arquitectura…)"], ["PARO", "Estoy en paro"], ["JUBILADO", "Estoy jubilado/a"], ["SIN_ACTIVIDAD", "No trabajo fuera de casa"], ["NS", "Prefiero comentarlo con mi asesor"]], "metas": [["EDUCACION", "Estudios de los hijos"], ["VIVIENDA", "Comprar o reformar una casa"], ["VEHICULO", "Cambiar de coche"], ["VIAJE", "Un viaje"], ["AYUDA_FAMILIAR", "Ayudar a la familia"], ["COLCHON_ADICIONAL", "Tener un colchón mayor"], ["LEGADO", "Dejar algo a los míos"], ["OTRO", "Otra cosa"]], "caracter": [["ESENCIAL", "Imprescindible"], ["IMPORTANTE", "Importante"], ["DESEABLE", "Me gustaría"]], "inquietudes": [["FALLECIMIENTO", "Que me pase algo y mi familia quede desprotegida"], ["BAJA_LARGA", "Una baja larga por enfermedad o accidente"], ["PERDER_INGRESOS", "Perder el trabajo o tener que cerrar el negocio"], ["JUBILACION", "Llegar bien a la jubilación"], ["VIVIENDA", "Pagar la casa"], ["ESTUDIOS_HIJOS", "Los estudios de los hijos"], ["INFLACION", "Que el dinero ahorrado pierda valor"], ["INVERTIR", "No saber en qué invertir"], ["HERENCIA", "Dejar las cosas ordenadas (herencia)"]], "patrimonio": [["vivienda", "Vivienda en propiedad"], ["otros_inmuebles", "Otros inmuebles (piso, local, terreno)"], ["cuentas", "Dinero en cuentas o depósitos"], ["inversiones", "Fondos, acciones u otras inversiones"], ["planes", "Planes de pensiones o seguros de ahorro"], ["vehiculos", "Coche o moto"]], "deudas": [["hipoteca", "Hipoteca"], ["otros_prestamos", "Otros préstamos, financiaciones o tarjetas a plazos"]], "seguros": [["vida", "Seguro de vida (también el de la hipoteca)"], ["accidentes_baja", "Accidentes, invalidez o baja laboral"], ["empresa", "Algún seguro que me paga la empresa o el convenio"], ["hogar", "Hogar"], ["coche", "Coche o moto"], ["salud", "Salud"], ["decesos", "Decesos"]], "gastos": [["VIVIENDA", "Casa", "alquiler, comunidad, IBI, reparaciones (sin la hipoteca)"], ["SUMINISTROS", "Luz, agua, gas, internet y móvil", ""], ["ALIMENTACION", "Supermercado y droguería", ""], ["TRANSPORTE", "Transporte", "gasolina, transporte público, parking, taller, ITV"], ["EDUCACION", "Hijos y estudios", "colegio, guardería, extraescolares, libros"], ["SALUD", "Salud", "farmacia, dentista, gafas"], ["SEGUROS", "Seguros", "hogar, coche, salud, vida… los que pagáis"], ["OCIO", "Ocio y vacaciones", "restaurantes, viajes, suscripciones, deporte"], ["CUIDADOS", "Cuidados", "ayuda en casa, mayores a vuestro cargo"], ["OTROS", "Otros", "ropa, regalos, mascotas, peluquería"]], "usos": [["HABITUAL", "Vivienda habitual"], ["SEGUNDA", "Segunda residencia"], ["ALQUILADA", "Alquilada a otros"], ["VACIA", "Vacía"], ["CEDIDA", "Cedida a un familiar"], ["LOCAL", "Local, garaje o terreno"]], "vehiculos": [["COCHE", "Coche"], ["MOTO", "Moto"], ["OTRO", "Otro vehículo"]], "prestamos": [["HIPOTECA_HABITUAL", "Hipoteca de la vivienda habitual"], ["HIPOTECA_OTRA", "Hipoteca de otro inmueble"], ["PERSONAL", "Préstamo personal"], ["COCHE", "Préstamo del coche"], ["TARJETA", "Tarjeta o compra a plazos"], ["OTRO", "Otra deuda"]], "enlaces": {"vida_laboral": "https://portal.seg-social.gob.es/wps/portal/importass/importass/"}, "quien": [["EMPRESA", "La propia empresa"], ["GESTORIA", "La gestoría"], ["DIRECCION_FINANCIERA", "La dirección financiera"]], "riesgo": [{"clave": "horizonte", "texto": "¿Cuánto tiempo podría dejar invertido el dinero que no necesita?", "opciones": ["Menos de 3 años", "Entre 3 y 8 años", "Más de 8 años"]}, {"clave": "objetivo", "texto": "¿Qué busca sobre todo con su dinero?", "opciones": ["Conservarlo", "Que crezca moderadamente", "Que crezca aunque haya altibajos"]}, {"clave": "reaccion_caida", "texto": "Si su inversión bajara un 20 % en un año, ¿qué haría?", "opciones": ["Vender", "Esperar", "Aprovechar para invertir más"]}, {"clave": "perdida_maxima", "texto": "¿Qué pérdida máxima en un año le dejaría tranquilo?", "opciones": ["Ninguna o casi ninguna", "Hasta un 10 %", "Más de un 10 %"]}, {"clave": "experiencia", "texto": "¿Ha invertido antes en fondos, acciones o planes?", "opciones": ["Nunca", "Alguna vez", "Habitualmente"]}]};
 
 // ------------------------------------------------------------------ estado
 const REF = (function () {
@@ -123,6 +131,7 @@ const KEY = "viba-formulario-" + (REF || "sin-ref");
 const YEAR = new Date().getFullYear();
 const BLANK = { consent: false, titular: {}, relacion: "", pareja: {}, comunidad: "", hijos: "", hijosN: [],
   trabajo: { titular: {}, pareja: {} }, negocio: {}, patrimonio: {}, deudas: {}, seguros: {},
+  inmuebles: [], vehiculos: [], prestamos: [],
   gasto: "", presu: {}, jub: {}, metas: [], sinMetas: false, riesgo: {}, inquietudes: [], inquietudOtra: "", comentario: "" };
 let S = JSON.parse(JSON.stringify(BLANK));
 try {
@@ -227,6 +236,25 @@ const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", 
 function years(from, to) { const out = []; for (let y = from; y >= to; y--) out.push([String(y), String(y)]); return out; }
 function birth(path, from, to) {
   return h("div", { class: "row" }, select(path + ".mes", MONTHS, "Mes"), select(path + ".anio", years(from, to), "Año"));
+}
+// Lista de elementos (inmuebles, coches, préstamos): una tarjeta por elemento y «Añadir otro».
+function listEditor(key, noun, max, drawItem) {
+  const box = h("div");
+  function draw() {
+    box.replaceChildren();
+    if (!S[key].length) { S[key].push({}); save(); }
+    S[key].forEach(function (_x, i) {
+      const c = card(h("p", { class: "q", text: noun + " " + (i + 1) }));
+      drawItem(c, key + "." + i, S[key][i], draw);
+      if (S[key].length > 1) c.append(h("button", { class: "link", type: "button", text: "Quitar",
+        onclick: function () { S[key].splice(i, 1); PACKAGE = null; save(); draw(); } }));
+      box.append(c);
+    });
+    if (S[key].length < max) box.append(h("p", null, h("button", { class: "btn ghost small", type: "button",
+      text: "Añadir otro", onclick: function () { S[key].push({}); save(); draw(); } })));
+  }
+  draw();
+  return box;
 }
 function card() { const c = h("div", { class: "card" }); for (let i = 0; i < arguments.length; i++) if (arguments[i]) c.append(arguments[i]); return c; }
 function q(textValue, hint) { return h("div", null, h("p", { class: "q", text: textValue }), hint ? h("p", { class: "hint", text: hint }) : null); }
@@ -356,8 +384,9 @@ const STEPS = [
           (function () { const s = select(base + ".situacion", CONFIG.trabajo); s.addEventListener("change", render); return s; })(),
           earns ? h("div", null,
             h("label", { class: "f", text: sit === "JUBILADO" ? (me ? "¿Cuánto cobras de pensión al mes, neto?" : "¿Cuánto cobra de pensión al mes, neto?")
-              : own ? (me ? "¿Cuánto te queda al mes, de media, para casa?" : "¿Cuánto le queda al mes, de media, para casa?")
+              : own ? (me ? "¿Cuánto cobras al mes, neto, de media?" : "¿Cuánto cobra al mes, neto, de media?")
               : (me ? "¿Cuánto cobras al mes, neto?" : "¿Cuánto cobra al mes, neto?") }),
+            own ? h("p", { class: "hint", text: "Lo que llega a casa cada mes, ya pagados la cuota de autónomos y los impuestos. Aproximado vale." }) : null,
             money(base + ".neto", "Aproximado vale, o manda la nómina abajo"),
             own ? null : h("div", null, h("label", { class: "f", text: "¿En cuántas pagas?" }),
               pills(base + ".pagas", [["12", "12"], ["14", "14"], ["", "No lo sé"]]))) : null,
@@ -369,8 +398,17 @@ const STEPS = [
       });
       el.append(photoBox("nomina", "Foto de la última nómina o del recibo de autónomos", "Una de cada uno. Vale una captura de pantalla. Si la mandas, no hace falta que pongas lo que cobras."));
       el.append(photoBox("vida_laboral", "Si puedes: tu informe de vida laboral",
-        "Opcional, pero ayuda mucho a calcular el paro, la baja y la jubilación. Se descarga gratis en la web Import@ss de la Seguridad Social; si no sabes cómo, tu asesor te lo explica."));
-      if (hasBusiness()) {
+        "Opcional, pero ayuda mucho a calcular el paro, la baja y la jubilación. Se descarga gratis en la web Import@ss de la Seguridad Social, con Cl@ve, certificado digital o un SMS al móvil; si no sabes cómo, tu asesor te lo explica."));
+      el.append(h("p", null, h("a", { class: "btn ghost small", href: CONFIG.enlaces.vida_laboral, target: "_blank", rel: "noopener",
+        text: "Ir a la web para pedir el informe" })));
+      const onlyFreelance = hasBusiness() && ["SOCIEDAD"].indexOf(S.trabajo.titular.situacion) < 0 &&
+        !(hasPartner() && S.trabajo.pareja.situacion === "SOCIEDAD");
+      if (onlyFreelance) {
+        el.append(card(q("¿Tu actividad tiene cuenta bancaria propia, local o empleados?",
+          "Si trabajas por tu cuenta sin nada de eso, contesta «No» y nos saltamos lo del negocio."),
+          pills("negocio.tiene", [["si", "Sí"], ["no", "No"]], { rerender: true })));
+      }
+      if (hasBusiness() && (!onlyFreelance || S.negocio.tiene === "si")) {
         el.append(h("h2", { text: "Tu negocio o empresa" }));
         el.append(photoBox("movimientos", "Movimientos de la cuenta del negocio (últimos 12 meses)",
           "En la banca online: Movimientos → Exportar a Excel. Si ahora no puedes, lo dejas para luego.",
@@ -392,23 +430,57 @@ const STEPS = [
         "Que se vea el importe, el interés y la fecha de vencimiento. Está en la app del banco, entrando en el depósito. Si no tenéis depósitos, déjalo vacío.");
       const plans = photoBox("planes", "Extracto de cada plan de pensiones o seguro de ahorro",
         "El último extracto o el certificado anual: ahí sale lo acumulado. En los seguros de ahorro, si sale el «valor de rescate», mejor.");
+      const homes = h("div", null, h("h2", { text: "Vuestros inmuebles" }),
+        h("p", { class: "hint", text: "Uno por cada vivienda, local, garaje o terreno. El valor, aproximado; si no lo sabes, déjalo en blanco." }),
+        listEditor("inmuebles", "Inmueble", 10, function (c, base, item, redraw) {
+          c.append(h("label", { class: "f", text: "¿Para qué lo usáis?" }));
+          const sel = select(base + ".uso", CONFIG.usos, "Elige…");
+          sel.addEventListener("change", redraw);
+          c.append(sel, h("label", { class: "f", text: "Valor aproximado" }), money(base + ".valor"));
+          if (item.uso === "ALQUILADA") c.append(h("label", { class: "f", text: "¿Cuánto cobráis de alquiler al mes?" }), money(base + ".renta"));
+        }));
+      const cars = h("div", null, h("h2", { text: "Vuestros vehículos" }),
+        listEditor("vehiculos", "Vehículo", 6, function (c, base) {
+          c.append(pills(base + ".tipo", CONFIG.vehiculos),
+            h("label", { class: "f", text: "Año de compra (o de matriculación)" }), select(base + ".anio", years(YEAR, YEAR - 40), "No lo sé"),
+            h("label", { class: "f", text: "Valor aproximado hoy" }), money(base + ".valor"));
+        }));
       function sync() {
+        const p = S.patrimonio || {};
+        homes.hidden = p.vivienda !== "si" && p.otros_inmuebles !== "si";
+        cars.hidden = p.vehiculos !== "si";
         funds.hidden = (S.patrimonio || {}).inversiones !== "si";
         deposits.hidden = (S.patrimonio || {}).cuentas !== "si";
         plans.hidden = (S.patrimonio || {}).planes !== "si";
       }
       CONFIG.patrimonio.forEach(function (o) { assets.append(tri("patrimonio." + o[0], o[1], sync)); });
-      el.append(assets);
+      el.append(assets, homes, cars);
       el.append(photoBox("banco", "Foto del saldo de cada cuenta, o la «posición global» de cada banco",
         "Es la pantalla donde se ven juntos cuentas, depósitos, fondos y planes. No hace falta teclear ningún saldo."));
       el.append(deposits, funds, plans);
       sync();
       const debts = card(h("p", { class: "q", text: "¿Y debéis algo?" }));
-      CONFIG.deudas.forEach(function (o) { debts.append(tri("deudas." + o[0], o[1])); });
-      el.append(debts);
-      if (S.deudas.hipoteca === "si" || S.deudas.otros_prestamos === "si" || !Object.keys(S.deudas).length)
-        el.append(photoBox("prestamos", "Foto de la ficha de la hipoteca o de cada préstamo",
+      const loans = h("div");
+      function drawLoans() {
+        loans.replaceChildren();
+        if (S.deudas.hipoteca !== "si" && S.deudas.otros_prestamos !== "si") return;
+        loans.append(photoBox("prestamos", "Foto de la ficha de la hipoteca o de cada préstamo",
           "Que se vea lo que queda por pagar, la cuota y la fecha de fin."));
+        loans.append(h("p", { class: "q", text: "O escríbelo tú" }),
+          h("p", { class: "hint", text: "Lo que sepas; lo demás déjalo en blanco. Está en la app del banco, entrando en el préstamo." }),
+          listEditor("prestamos", "Préstamo", 8, function (c, base) {
+            c.append(select(base + ".tipo", CONFIG.prestamos, "¿Qué es?"),
+              h("label", { class: "f", text: "Cuota al mes" }), money(base + ".cuota"),
+              h("label", { class: "f", text: "Lo que queda por pagar" }), money(base + ".pendiente"),
+              h("label", { class: "f", text: "Última cuota (mes y año)" }),
+              h("div", { class: "row" }, select(base + ".fin.mes", MONTHS, "Mes"), select(base + ".fin.anio", years(YEAR + 40, YEAR), "Año")),
+              h("label", { class: "f", text: "Interés (%)" }), text(base + ".interes", { inputmode: "decimal", placeholder: "Por ejemplo 2,5" }),
+              h("label", { class: "f", text: "Banco (opcional)" }), text(base + ".entidad", { maxlength: 60 }));
+          }));
+      }
+      CONFIG.deudas.forEach(function (o) { debts.append(tri("deudas." + o[0], o[1], drawLoans)); });
+      el.append(debts, loans);
+      drawLoans();
     } },
 
   { title: "Vuestros seguros", draw: function (el) {
@@ -639,9 +711,24 @@ function answers() {
     hijos: S.hijos || "ns",
     hijos_nacimiento: S.hijos === "si" ? S.hijosN.map(birthAnswer) : [],
     trabajo: work,
-    negocio: hasBusiness() ? { importe: clean(S.negocio.importe) || null, minimo: clean(S.negocio.minimo) || null, quien: S.negocio.quien || null } : {},
+    negocio: hasBusiness() ? { tiene: S.negocio.tiene || "ns", importe: clean(S.negocio.importe) || null, minimo: clean(S.negocio.minimo) || null, quien: S.negocio.quien || null } : {},
     patrimonio: triMap(S.patrimonio, CONFIG.patrimonio), deudas: triMap(S.deudas, CONFIG.deudas),
     seguros: triMap(S.seguros, CONFIG.seguros),
+    inmuebles: (S.patrimonio.vivienda === "si" || S.patrimonio.otros_inmuebles === "si" ? S.inmuebles : [])
+      .filter(function (x) { return x && x.uso; }).slice(0, 10).map(function (x) {
+        return { uso: x.uso, valor: clean(x.valor) || null, renta: x.uso === "ALQUILADA" ? (clean(x.renta) || null) : null };
+      }),
+    vehiculos: (S.patrimonio.vehiculos === "si" ? S.vehiculos : [])
+      .filter(function (x) { return x && (x.tipo || x.anio || clean(x.valor)); }).slice(0, 6).map(function (x) {
+        return { tipo: x.tipo || "COCHE", anio: num(x.anio), valor: clean(x.valor) || null };
+      }),
+    prestamos: (S.deudas.hipoteca === "si" || S.deudas.otros_prestamos === "si" ? S.prestamos : [])
+      .filter(function (x) { return x && x.tipo; }).slice(0, 8).map(function (x) {
+        const f = x.fin || {};
+        return { tipo: x.tipo, cuota: clean(x.cuota) || null, pendiente: clean(x.pendiente) || null,
+          fin: num(f.anio) && num(f.mes) ? f.anio + "-" + String(f.mes).padStart(2, "0") : null,
+          interes: clean(x.interes) || null, entidad: clean(x.entidad).slice(0, 60) };
+      }),
     sin_metas: !!S.sinMetas && !metas.length, metas: metas,
     jubilacion: S.jub.modo === "ahora" ? { como_ahora: true } : S.jub.modo === "importe" ? { como_ahora: false, importe: clean(S.jub.importe) || null } : null,
     riesgo: riesgo, gasto_mensual: budgetMonthly() > 0 ? null : (clean(S.gasto) || null),
