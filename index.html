@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu estudio · datos para tu asesor</title>
+<style>
+:root { --ink:#1d2b2a; --muted:#5d6b69; --line:#d9e2df; --bg:#f4f7f6; --card:#fff;
+  --accent:#17695f; --accent-ink:#fff; --soft:#e6f1ee; --warn:#9a5b00; --warn-bg:#fff4dc; }
+* { box-sizing:border-box; }
+html { -webkit-text-size-adjust:100%; }
+body { margin:0; background:var(--bg); color:var(--ink);
+  font:17px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:560px; margin:0 auto; padding:16px 16px 120px; }
+header.top { position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 16px 8px;
+  max-width:560px; margin:0 auto; }
+.bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
+.bar > i { display:block; height:100%; width:0; background:var(--accent); transition:width .25s; }
+.step-n { font-size:13px; color:var(--muted); margin:6px 0 0; }
+h1 { font-size:24px; line-height:1.2; margin:14px 0 6px; }
+h2 { font-size:18px; margin:22px 0 8px; }
+p { margin:8px 0; }
+.lead { color:var(--muted); }
+.card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:14px;
+  margin:12px 0; }
+.q { font-weight:600; margin:0 0 8px; }
+.hint { font-size:14px; color:var(--muted); margin:4px 0 0; }
+.budget .line { display:grid; grid-template-columns:1fr 7.5em; gap:6px 8px; align-items:center;
+  padding:8px 0; border-top:1px solid var(--line); }
+.budget .line b { font-weight:600; font-size:15px; }
+.budget .line small { display:block; color:var(--muted); font-size:13px; }
+.budget .amt { display:flex; flex-direction:column; gap:4px; }
+.budget .amt select { padding:6px 8px; font-size:14px; }
+.budget .sum { margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--soft, #f3f5f7); }
+.budget .sum p { margin:4px 0; }
+.pills { display:flex; flex-wrap:wrap; gap:8px; }
+.pills label { flex:1 1 auto; min-width:84px; }
+.pills input { position:absolute; opacity:0; pointer-events:none; }
+.pills span { display:block; text-align:center; padding:11px 12px; border:1.5px solid var(--line);
+  border-radius:12px; background:#fff; min-height:46px; cursor:pointer; }
+.pills input:checked + span { border-color:var(--accent); background:var(--soft); font-weight:600; }
+.pills input:focus-visible + span { outline:3px solid #8cc7bd; }
+.pills.col label { flex:1 1 100%; }
+.pills.col span { text-align:left; }
+.row { display:flex; gap:8px; align-items:center; }
+.row > * { flex:1; }
+.tri { display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 0;
+  border-top:1px solid var(--line); }
+.tri:first-of-type { border-top:0; }
+.tri > b { font-weight:500; flex:1; }
+.tri .pills { flex:0 0 auto; flex-wrap:nowrap; gap:6px; }
+.tri .pills label { min-width:0; flex:0 0 auto; }
+.tri .pills span { padding:8px 11px; min-height:40px; font-size:15px; }
+select, input[type=text], textarea { width:100%; font:inherit; color:inherit; padding:11px 12px;
+  border:1.5px solid var(--line); border-radius:12px; background:#fff; min-height:46px; }
+textarea { min-height:96px; resize:vertical; }
+select:focus, input:focus, textarea:focus { outline:3px solid #8cc7bd; border-color:var(--accent); }
+label.f { display:block; font-size:14px; color:var(--muted); margin:10px 0 4px; }
+button { font:inherit; cursor:pointer; }
+.btn { display:inline-flex; justify-content:center; align-items:center; gap:8px; width:100%;
+  min-height:52px; padding:12px 16px; border-radius:14px; border:0; background:var(--accent);
+  color:var(--accent-ink); font-weight:600; font-size:17px; }
+.btn.ghost { background:#fff; color:var(--accent); border:1.5px solid var(--accent); }
+.btn.small { width:auto; min-height:42px; font-size:15px; padding:8px 14px; }
+.btn[disabled] { opacity:.45; cursor:default; }
+.link { background:none; border:0; color:var(--accent); text-decoration:underline; padding:8px 0; }
+footer.nav { position:fixed; left:0; right:0; bottom:0; background:rgba(244,247,246,.96);
+  border-top:1px solid var(--line); padding:10px 16px calc(10px + env(safe-area-inset-bottom)); }
+footer.nav > div { max-width:528px; margin:0 auto; display:flex; gap:10px; }
+footer.nav .btn.ghost { flex:0 0 36%; }
+.photos { border:1.5px dashed #9fb8b3; border-radius:14px; padding:12px; background:#fbfdfc; margin:12px 0; }
+.photos ul { list-style:none; margin:8px 0 0; padding:0; }
+.photos li { display:flex; justify-content:space-between; align-items:center; gap:8px;
+  font-size:15px; padding:6px 0; border-top:1px solid var(--line); }
+.photos li span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.banner { background:var(--warn-bg); color:var(--warn); border:1px solid #e8c98a;
+  border-radius:12px; padding:10px 12px; font-size:15px; margin:10px 0; }
+.ok { background:var(--soft); border:1px solid #a9d3ca; border-radius:12px; padding:12px; }
+.consent { font-size:15px; max-height:210px; overflow:auto; border:1px solid var(--line);
+  border-radius:12px; padding:10px 12px; background:#fff; white-space:pre-wrap; }
+.check { display:flex; gap:10px; align-items:flex-start; margin:12px 0; }
+.check input { width:24px; height:24px; margin-top:2px; accent-color:var(--accent); flex:0 0 auto; }
+.rank { display:flex; flex-direction:column; gap:8px; }
+.rank button { display:flex; align-items:center; gap:10px; text-align:left; width:100%; padding:11px 12px;
+  border:1.5px solid var(--line); border-radius:12px; background:var(--card); font:inherit; color:inherit; cursor:pointer; }
+.rank button[aria-pressed="true"] { border-color:var(--accent); background:var(--soft); font-weight:600; }
+.rank .n { flex:0 0 28px; height:28px; border-radius:50%; border:1.5px solid var(--line); display:flex;
+  align-items:center; justify-content:center; font-size:14px; }
+.rank button[aria-pressed="true"] .n { background:var(--accent); border-color:var(--accent); color:#fff; }
+.next-steps { margin:8px 0 0; padding-left:20px; }
+.sum { list-style:none; padding:0; margin:0; }
+.sum li { padding:8px 0; border-top:1px solid var(--line); display:flex;
+  justify-content:space-between; gap:12px; }
+.sum li:first-child { border-top:0; }
+.sum b { font-weight:600; }
+[hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <p class="step-n" id="stepn"></p>
+</header>
+<main id="app" aria-live="polite"></main>
+<footer class="nav"><div>
+  <button class="btn ghost" id="back" type="button">Atrás</button>
+  <button class="btn" id="next" type="button">Seguir</button>
+</div></footer>
+<noscript><p style="padding:16px">Esta página necesita JavaScript para funcionar. Si no puedes
+activarlo, dile a tu asesor que prefieres mandarle las fotos directamente.</p></noscript>
+<script>
+"use strict";
+const CONFIG = {"formato": "VIBA-ENVIO-1", "referencia": "", "consent": {"version": "PENDIENTE", "texto": "[Texto provisional. El definitivo lo redacta VIVIN.]\n\nLos datos y las fotos que indiques aquí se usan solo para preparar tu estudio. Se quedan en tu teléfono hasta que tú se los envías a tu asesor. No hace falta DNI, número de cuenta ni dirección. Las fotos se borran una vez anotados los datos.", "prueba": true}, "relaciones": [["MATRIMONIO", "Casados"], ["PAREJA_HECHO_REGISTRADA", "Pareja de hecho registrada"], ["PAREJA_HECHO_NO_REGISTRADA", "Pareja sin registrar"], ["NO", "No vivo en pareja"]], "comunidades": [["ANDALUCIA", "Andalucía"], ["ARAGON", "Aragón"], ["ASTURIAS", "Principado de Asturias"], ["BALEARES", "Illes Balears"], ["CANARIAS", "Canarias"], ["CANTABRIA", "Cantabria"], ["CASTILLA_LA_MANCHA", "Castilla-La Mancha"], ["CASTILLA_Y_LEON", "Castilla y León"], ["CATALUNA", "Cataluña"], ["COMUNIDAD_VALENCIANA", "Comunitat Valenciana"], ["EXTREMADURA", "Extremadura"], ["GALICIA", "Galicia"], ["MADRID", "Comunidad de Madrid"], ["MURCIA", "Región de Murcia"], ["LA_RIOJA", "La Rioja"], ["NAVARRA", "Comunidad Foral de Navarra"], ["PAIS_VASCO", "País Vasco"], ["CEUTA", "Ceuta"], ["MELILLA", "Melilla"]], "trabajo": [["ASALARIADO", "Trabajo para una empresa (asalariado/a)"], ["AUTONOMO", "Trabajo por mi cuenta (autónomo/a)"], ["SOCIEDAD", "Tengo una sociedad y trabajo en ella"], ["FUNCIONARIO", "Soy funcionario/a"], ["MUTUALISTA", "Profesional con mutualidad (abogacía, arquitectura…)"], ["PARO", "Estoy en paro"], ["JUBILADO", "Estoy jubilado/a"], ["SIN_ACTIVIDAD", "No trabajo fuera de casa"], ["NS", "Prefiero comentarlo con mi asesor"]], "metas": [["EDUCACION", "Estudios de los hijos"], ["VIVIENDA", "Comprar o reformar una casa"], ["VEHICULO", "Cambiar de coche"], ["VIAJE", "Un viaje"], ["AYUDA_FAMILIAR", "Ayudar a la familia"], ["COLCHON_ADICIONAL", "Tener un colchón mayor"], ["LEGADO", "Dejar algo a los míos"], ["OTRO", "Otra cosa"]], "caracter": [["ESENCIAL", "Imprescindible"], ["IMPORTANTE", "Importante"], ["DESEABLE", "Me gustaría"]], "inquietudes": [["FALLECIMIENTO", "Que me pase algo y mi familia quede desprotegida"], ["BAJA_LARGA", "Una baja larga por enfermedad o accidente"], ["PERDER_INGRESOS", "Perder el trabajo o tener que cerrar el negocio"], ["JUBILACION", "Llegar bien a la jubilación"], ["VIVIENDA", "Pagar la casa"], ["ESTUDIOS_HIJOS", "Los estudios de los hijos"], ["INFLACION", "Que el dinero ahorrado pierda valor"], ["INVERTIR", "No saber en qué invertir"], ["HERENCIA", "Dejar las cosas ordenadas (herencia)"]], "patrimonio": [["vivienda", "Vivienda en propiedad"], ["otros_inmuebles", "Otros inmuebles (piso, local, terreno)"], ["cuentas", "Dinero en cuentas o depósitos"], ["inversiones", "Fondos, acciones u otras inversiones"], ["planes", "Planes de pensiones o seguros de ahorro"], ["vehiculos", "Coche o moto"]], "deudas": [["hipoteca", "Hipoteca"], ["otros_prestamos", "Otros préstamos, financiaciones o tarjetas a plazos"]], "seguros": [["vida", "Seguro de vida (también el de la hipoteca)"], ["accidentes_baja", "Accidentes, invalidez o baja laboral"], ["empresa", "Algún seguro que me paga la empresa o el convenio"], ["hogar", "Hogar"], ["coche", "Coche o moto"], ["salud", "Salud"], ["decesos", "Decesos"]], "gastos": [["VIVIENDA", "Casa", "alquiler, comunidad, IBI, reparaciones (sin la hipoteca)"], ["SUMINISTROS", "Luz, agua, gas, internet y móvil", ""], ["ALIMENTACION", "Supermercado y droguería", ""], ["TRANSPORTE", "Transporte", "gasolina, transporte público, parking, taller, ITV"], ["EDUCACION", "Hijos y estudios", "colegio, guardería, extraescolares, libros"], ["SALUD", "Salud", "farmacia, dentista, gafas"], ["SEGUROS", "Seguros", "hogar, coche, salud, vida… los que pagáis"], ["OCIO", "Ocio y vacaciones", "restaurantes, viajes, suscripciones, deporte"], ["CUIDADOS", "Cuidados", "ayuda en casa, mayores a vuestro cargo"], ["OTROS", "Otros", "ropa, regalos, mascotas, peluquería"]], "quien": [["EMPRESA", "La propia empresa"], ["GESTORIA", "La gestoría"], ["DIRECCION_FINANCIERA", "La dirección financiera"]], "riesgo": [{"clave": "horizonte", "texto": "¿Cuánto tiempo podría dejar invertido el dinero que no necesita?", "opciones": ["Menos de 3 años", "Entre 3 y 8 años", "Más de 8 años"]}, {"clave": "objetivo", "texto": "¿Qué busca sobre todo con su dinero?", "opciones": ["Conservarlo", "Que crezca moderadamente", "Que crezca aunque haya altibajos"]}, {"clave": "reaccion_caida", "texto": "Si su inversión bajara un 20 % en un año, ¿qué haría?", "opciones": ["Vender", "Esperar", "Aprovechar para invertir más"]}, {"clave": "perdida_maxima", "texto": "¿Qué pérdida máxima en un año le dejaría tranquilo?", "opciones": ["Ninguna o casi ninguna", "Hasta un 10 %", "Más de un 10 %"]}, {"clave": "experiencia", "texto": "¿Ha invertido antes en fondos, acciones o planes?", "opciones": ["Nunca", "Alguna vez", "Habitualmente"]}]};
+
+// ------------------------------------------------------------------ estado
+const REF = (function () {
+  const fromHash = decodeURIComponent((location.hash || "").replace(/^#/, ""));
+  const ref = /^[A-Za-z0-9_-]{1,40}$/.test(fromHash) ? fromHash : (CONFIG.referencia || "");
+  return ref;
+})();
+const KEY = "viba-formulario-" + (REF || "sin-ref");
+const YEAR = new Date().getFullYear();
+const BLANK = { consent: false, titular: {}, relacion: "", pareja: {}, comunidad: "", hijos: "", hijosN: [],
+  trabajo: { titular: {}, pareja: {} }, negocio: {}, patrimonio: {}, deudas: {}, seguros: {},
+  gasto: "", presu: {}, jub: {}, metas: [], sinMetas: false, riesgo: {}, inquietudes: [], inquietudOtra: "", comentario: "" };
+let S = JSON.parse(JSON.stringify(BLANK));
+try {
+  const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (saved && typeof saved === "object") S = Object.assign(S, saved);
+} catch (e) { /* sin almacenamiento: se sigue sin borrador */ }
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* nada */ } }
+
+// Las fotos se guardan en este teléfono (IndexedDB) para poder dejarlo a medias y seguir otro día.
+const STORE = (function () {
+  let opening = null;
+  function db() {
+    if (!opening) opening = new Promise(function (ok, ko) {
+      try {
+        const r = indexedDB.open("vivin-formulario", 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore("fotos"); };
+        r.onsuccess = function () { ok(r.result); };
+        r.onerror = function () { ko(r.error); };
+      } catch (e) { ko(e); }
+    });
+    return opening;
+  }
+  function run(mode, work) {
+    return db().then(function (d) {
+      return new Promise(function (ok, ko) {
+        const t = d.transaction("fotos", mode), req = work(t.objectStore("fotos"));
+        t.oncomplete = function () { ok(req && req.result); };
+        t.onerror = function () { ko(t.error); };
+      });
+    }).catch(function () { return null; });
+  }
+  return {
+    load: function () { return run("readonly", function (o) { return o.get(KEY); }); },
+    save: function (files) { return run("readwrite", function (o) { return o.put(files, KEY); }); },
+    clear: function () { return run("readwrite", function (o) { return o.delete(KEY); }); },
+  };
+})();
+let FILES = {};            // bloque -> [File]; copia en STORE
+function saveFiles() { STORE.save(FILES); }
+let PACKAGE = null;        // envío preparado
+let step = 0;
+
+// ------------------------------------------------------------------ utilidades de página
+function h(tag, attrs) {
+  const el = document.createElement(tag);
+  for (const k in (attrs || {})) {
+    const v = attrs[k];
+    if (v === false || v == null) continue;
+    if (k === "text") el.textContent = v;
+    else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+    else if (k === "class") el.className = v;
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (let i = 2; i < arguments.length; i++) {
+    const c = arguments[i];
+    if (c == null || c === false) continue;
+    el.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return el;
+}
+function get(path) { return path.split(".").reduce((o, k) => (o == null ? undefined : o[k]), S); }
+function set(path, value) {
+  const keys = path.split(".");
+  let o = S;
+  for (let i = 0; i < keys.length - 1; i++) { if (o[keys[i]] == null) o[keys[i]] = {}; o = o[keys[i]]; }
+  o[keys[keys.length - 1]] = value;
+  PACKAGE = null;
+  save();
+}
+let uid = 0;
+function pills(path, options, opts) {
+  opts = opts || {};
+  const name = "p" + (++uid);
+  const box = h("div", { class: "pills" + (opts.col ? " col" : ""), role: "radiogroup" });
+  options.forEach(function (o) {
+    const input = h("input", { type: "radio", name: name, value: o[0], checked: String(get(path)) === String(o[0]),
+      onchange: function () { set(path, o[0]); if (opts.after) opts.after(); if (opts.rerender) render(); } });
+    box.append(h("label", null, input, h("span", { text: o[1] })));
+  });
+  return box;
+}
+const TRI = [["si", "Sí"], ["no", "No"], ["ns", "No sé"]];
+function tri(path, label, after) { return h("div", { class: "tri" }, h("b", { text: label }), pills(path, TRI, { after: after })); }
+function select(path, options, placeholder) {
+  const el = h("select", { onchange: function () { set(path, el.value); } });
+  el.append(h("option", { value: "", text: placeholder || "Elige…" }));
+  options.forEach(function (o) { el.append(h("option", { value: o[0], text: o[1] })); });
+  el.value = get(path) == null ? "" : String(get(path));
+  return el;
+}
+function text(path, attrs) {
+  const el = h("input", Object.assign({ type: "text", autocomplete: "off" }, attrs || {}));
+  el.value = get(path) || "";
+  el.addEventListener("input", function () { set(path, el.value); });
+  return el;
+}
+function money(path, placeholder) {
+  return text(path, { inputmode: "decimal", placeholder: placeholder || "Importe en euros (o déjalo en blanco)" });
+}
+const MONTHS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre",
+  "octubre", "noviembre", "diciembre"].map(function (m, i) { return [String(i + 1), m]; });
+function years(from, to) { const out = []; for (let y = from; y >= to; y--) out.push([String(y), String(y)]); return out; }
+function birth(path, from, to) {
+  return h("div", { class: "row" }, select(path + ".mes", MONTHS, "Mes"), select(path + ".anio", years(from, to), "Año"));
+}
+function card() { const c = h("div", { class: "card" }); for (let i = 0; i < arguments.length; i++) if (arguments[i]) c.append(arguments[i]); return c; }
+function q(textValue, hint) { return h("div", null, h("p", { class: "q", text: textValue }), hint ? h("p", { class: "hint", text: hint }) : null); }
+
+// ------------------------------------------------------------------ fotos
+async function shrink(file) {
+  if (!/^image\//.test(file.type) || typeof createImageBitmap !== "function") return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const k = Math.min(1, 1800 / Math.max(bmp.width, bmp.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(bmp.width * k);
+    canvas.height = Math.round(bmp.height * k);
+    canvas.getContext("2d").drawImage(bmp, 0, 0, canvas.width, canvas.height);
+    const blob = await new Promise(function (ok) { canvas.toBlob(ok, "image/jpeg", 0.82); });
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], "foto.jpg", { type: "image/jpeg" });
+  } catch (e) { return file; }
+}
+function extension(file) {
+  if (file.type === "image/jpeg") return ".jpg";
+  if (file.type === "image/png") return ".png";
+  if (file.type === "image/webp") return ".webp";
+  if (file.type === "application/pdf") return ".pdf";
+  const m = /\.(jpe?g|png|webp|heic|pdf|csv|xlsx|xls)$/i.exec(file.name || "");
+  return m ? "." + m[1].toLowerCase() : "";
+}
+function photoBox(block, label, hint, accept) {
+  FILES[block] = FILES[block] || [];
+  const list = h("ul");
+  const input = h("input", { type: "file", multiple: true, hidden: true, accept: accept || "image/*,application/pdf" });
+  function draw() {
+    list.replaceChildren();
+    FILES[block].forEach(function (f, i) {
+      list.append(h("li", null,
+        h("span", { text: (/^image/.test(f.type) ? "Foto " : "Documento ") + (i + 1) + " · " + size(f.size) }),
+        h("button", { class: "link", type: "button", text: "Quitar",
+          onclick: function () { FILES[block].splice(i, 1); PACKAGE = null; saveFiles(); draw(); } })));
+    });
+  }
+  input.addEventListener("change", async function () {
+    const chosen = Array.from(input.files || []);
+    input.value = "";
+    for (const f of chosen) {
+      if (!extension(f)) continue;
+      FILES[block].push(await shrink(f));
+    }
+    PACKAGE = null;
+    saveFiles();
+    draw();
+  });
+  draw();
+  return h("div", { class: "photos" }, h("p", { class: "q", text: label }),
+    hint ? h("p", { class: "hint", text: hint }) : null,
+    h("p", null, h("button", { class: "btn ghost small", type: "button", text: "Añadir foto o documento",
+      onclick: function () { input.click(); } })), input, list);
+}
+function size(bytes) { return bytes > 1048576 ? (bytes / 1048576).toFixed(1).replace(".", ",") + " MB" : Math.max(1, Math.round(bytes / 1024)) + " KB"; }
+function countBlock(b) { return (FILES[b] || []).length; }
+function countFiles() { return Object.keys(FILES).reduce(function (n, k) { return n + FILES[k].length; }, 0); }
+
+// ------------------------------------------------------------------ pantallas
+// Situaciones con ingreso que declarar y situaciones en las que se cotiza.
+const INCOME_SITUATIONS = ["ASALARIADO", "FUNCIONARIO", "AUTONOMO", "SOCIEDAD", "MUTUALISTA", "JUBILADO"];
+const WORK_SITUATIONS = ["ASALARIADO", "FUNCIONARIO", "AUTONOMO", "SOCIEDAD", "MUTUALISTA"];
+function hasPartner() { return ["MATRIMONIO", "PAREJA_HECHO_REGISTRADA", "PAREJA_HECHO_NO_REGISTRADA"].indexOf(S.relacion) >= 0; }
+function hasBusiness() {
+  return ["AUTONOMO", "SOCIEDAD"].indexOf(S.trabajo.titular.situacion) >= 0 ||
+    (hasPartner() && ["AUTONOMO", "SOCIEDAD"].indexOf(S.trabajo.pareja.situacion) >= 0);
+}
+
+const STEPS = [
+  { title: "Vamos a preparar tu estudio", draw: function (el) {
+      el.append(h("p", { class: "lead", text: "Son unos diez minutos. Casi todo se contesta con un toque o con una foto, y en cualquier pregunta puedes decir «no lo sé»: tu asesor lo dejará pendiente." }));
+      el.append(card(h("p", { class: "q", text: "Te ayudará tener a mano" }),
+        h("ul", { class: "next-steps" },
+          h("li", { text: "La app de tu banco (saldos, fondos, planes y gastos del mes)." }),
+          h("li", { text: "La última nómina o el recibo de autónomos." }),
+          h("li", { text: "Los papeles de tus seguros y de la hipoteca, si tenéis." })),
+        h("p", { class: "hint", text: "Puedes dejarlo a medias y seguir otro día desde este mismo enlace: tus respuestas y tus fotos se quedan guardadas en este teléfono." })));
+      if (CONFIG.consent.prueba) el.append(h("div", { class: "banner", text: "Versión de prueba: el texto de consentimiento está pendiente de VIVIN. No enviar a clientes." }));
+      el.append(card(
+        h("p", { class: "q", text: "Tus datos se quedan en tu teléfono" }),
+        h("p", { text: "Esta página no envía nada a ningún sitio. Al terminar se prepara un fichero con tus respuestas y tus fotos, y eres tú quien se lo manda a tu asesor por el canal de siempre." }),
+        h("p", { class: "hint", text: "No hace falta DNI, número de cuenta ni dirección. Si salen en una foto, tu asesor no los guarda." })));
+      const box = h("input", { type: "checkbox", id: "consent", checked: !!S.consent,
+        onchange: function () { set("consent", box.checked); nav(); } });
+      el.append(card(h("p", { class: "q", text: "Antes de empezar" }),
+        h("div", { class: "consent", text: CONFIG.consent.texto }),
+        h("label", { class: "check", for: "consent" }, box, h("span", { text: "He leído lo anterior y estoy de acuerdo." }))));
+    }, ready: function () { return !!S.consent; } },
+
+  { title: "Quiénes sois en casa", draw: function (el) {
+      el.append(card(q("¿Cuándo naciste?", "Basta el mes y el año."), birth("titular", YEAR - 18, YEAR - 100)));
+      el.append(card(q("¿Vives en pareja?"), pills("relacion", CONFIG.relaciones, { col: true, rerender: true }),
+        hasPartner() ? h("div", null, h("label", { class: "f", text: "Nacimiento de tu pareja" }), birth("pareja", YEAR - 18, YEAR - 100)) : null));
+      el.append(card(q("¿En qué comunidad autónoma vivís?", "Solo la comunidad, no la dirección. Sirve para calcular los impuestos de las pensiones."),
+        select("comunidad", CONFIG.comunidades, "Elige la comunidad…")));
+      const kids = h("div");
+      function drawKids() {
+        kids.replaceChildren();
+        if (S.hijos !== "si") return;
+        S.hijosN.forEach(function (_k, i) {
+          kids.append(h("label", { class: "f", text: "Nacimiento del " + (i + 1) + ".º" }), birth("hijosN." + i, YEAR, YEAR - 45));
+        });
+        kids.append(h("p", null,
+          h("button", { class: "btn ghost small", type: "button", text: "Añadir otro",
+            onclick: function () { if (S.hijosN.length < 12) { S.hijosN.push({}); save(); drawKids(); } } }), " ",
+          S.hijosN.length > 1 ? h("button", { class: "link", type: "button", text: "Quitar el último",
+            onclick: function () { S.hijosN.pop(); save(); drawKids(); } }) : null));
+      }
+      const kidPills = pills("hijos", [["si", "Sí"], ["no", "No"]]);
+      kidPills.addEventListener("change", function () { if (S.hijos === "si" && !S.hijosN.length) { S.hijosN.push({}); save(); } drawKids(); });
+      el.append(card(q("¿Tenéis hijos u otras personas a vuestro cargo?"), kidPills, kids));
+      drawKids();
+    } },
+
+  { title: "De qué vivís", draw: function (el) {
+      const people = [["titular", "Tú"]];
+      if (hasPartner()) people.push(["pareja", "Tu pareja"]);
+      people.forEach(function (p) {
+        const me = p[0] === "titular", base = "trabajo." + p[0];
+        const sit = (S.trabajo[p[0]] || {}).situacion || "";
+        const earns = INCOME_SITUATIONS.indexOf(sit) >= 0, works = WORK_SITUATIONS.indexOf(sit) >= 0;
+        const own = ["AUTONOMO", "SOCIEDAD", "MUTUALISTA"].indexOf(sit) >= 0;
+        el.append(card(q(me ? "¿Cuál es tu situación de trabajo?" : "¿Y la de tu pareja?"),
+          (function () { const s = select(base + ".situacion", CONFIG.trabajo); s.addEventListener("change", render); return s; })(),
+          earns ? h("div", null,
+            h("label", { class: "f", text: sit === "JUBILADO" ? (me ? "¿Cuánto cobras de pensión al mes, neto?" : "¿Cuánto cobra de pensión al mes, neto?")
+              : own ? (me ? "¿Cuánto te queda al mes, de media, para casa?" : "¿Cuánto le queda al mes, de media, para casa?")
+              : (me ? "¿Cuánto cobras al mes, neto?" : "¿Cuánto cobra al mes, neto?") }),
+            money(base + ".neto", "Aproximado vale, o manda la nómina abajo"),
+            own ? null : h("div", null, h("label", { class: "f", text: "¿En cuántas pagas?" }),
+              pills(base + ".pagas", [["12", "12"], ["14", "14"], ["", "No lo sé"]]))) : null,
+          works ? h("div", null,
+            h("label", { class: "f", text: me ? "¿En qué año empezaste a trabajar?" : "¿En qué año empezó a trabajar?" }),
+            select(base + ".inicio", years(YEAR, YEAR - 60), "No lo recuerdo"),
+            h("label", { class: "f", text: "¿A qué edad " + (me ? "te gustaría jubilarte" : "le gustaría jubilarse") + "? (si lo habéis pensado)" }),
+            select(base + ".edad", years(75, 55).reverse(), "No lo sé todavía")) : null));
+      });
+      el.append(photoBox("nomina", "Foto de la última nómina o del recibo de autónomos", "Una de cada uno. Vale una captura de pantalla. Si la mandas, no hace falta que pongas lo que cobras."));
+      el.append(photoBox("vida_laboral", "Si puedes: tu informe de vida laboral",
+        "Opcional, pero ayuda mucho a calcular el paro, la baja y la jubilación. Se descarga gratis en la web Import@ss de la Seguridad Social; si no sabes cómo, tu asesor te lo explica."));
+      if (hasBusiness()) {
+        el.append(h("h2", { text: "Tu negocio o empresa" }));
+        el.append(photoBox("movimientos", "Movimientos de la cuenta del negocio (últimos 12 meses)",
+          "En la banca online: Movimientos → Exportar a Excel. Si ahora no puedes, lo dejas para luego.",
+          ".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv,application/pdf"));
+        el.append(card(q("¿Qué parte de la tesorería del negocio queréis poner a trabajar?",
+          "Esa cifra la decide quien conoce la caja: tú, tu gestoría o tu dirección financiera. Si aún no la tenéis, déjalo en blanco."),
+          h("label", { class: "f", text: "Importe que queréis destinar" }), money("negocio.importe"),
+          h("label", { class: "f", text: "Mínimo que queréis mantener en la cuenta (opcional)" }), money("negocio.minimo"),
+          h("label", { class: "f", text: "¿Quién ha fijado la cifra?" }), select("negocio.quien", CONFIG.quien, "Elige…")));
+      }
+    } },
+
+  { title: "Lo que tenéis y lo que debéis", draw: function (el) {
+      const assets = card(h("p", { class: "q", text: "¿Tenéis…?" }));
+      // Una foto aparte de cada fondo y de cada plan (DP-45): así cada documento llega con su nombre.
+      const funds = photoBox("inversiones", "Extracto de cada fondo o inversión",
+        "El último extracto o una captura de la app con el valor de hoy. Una foto por fondo.");
+      const deposits = photoBox("depositos", "Si tenéis depósitos a plazo: la ficha de cada uno",
+        "Que se vea el importe, el interés y la fecha de vencimiento. Está en la app del banco, entrando en el depósito. Si no tenéis depósitos, déjalo vacío.");
+      const plans = photoBox("planes", "Extracto de cada plan de pensiones o seguro de ahorro",
+        "El último extracto o el certificado anual: ahí sale lo acumulado. En los seguros de ahorro, si sale el «valor de rescate», mejor.");
+      function sync() {
+        funds.hidden = (S.patrimonio || {}).inversiones !== "si";
+        deposits.hidden = (S.patrimonio || {}).cuentas !== "si";
+        plans.hidden = (S.patrimonio || {}).planes !== "si";
+      }
+      CONFIG.patrimonio.forEach(function (o) { assets.append(tri("patrimonio." + o[0], o[1], sync)); });
+      el.append(assets);
+      el.append(photoBox("banco", "Foto del saldo de cada cuenta, o la «posición global» de cada banco",
+        "Es la pantalla donde se ven juntos cuentas, depósitos, fondos y planes. No hace falta teclear ningún saldo."));
+      el.append(deposits, funds, plans);
+      sync();
+      const debts = card(h("p", { class: "q", text: "¿Y debéis algo?" }));
+      CONFIG.deudas.forEach(function (o) { debts.append(tri("deudas." + o[0], o[1])); });
+      el.append(debts);
+      if (S.deudas.hipoteca === "si" || S.deudas.otros_prestamos === "si" || !Object.keys(S.deudas).length)
+        el.append(photoBox("prestamos", "Foto de la ficha de la hipoteca o de cada préstamo",
+          "Que se vea lo que queda por pagar, la cuota y la fecha de fin."));
+    } },
+
+  { title: "Vuestros seguros", draw: function (el) {
+      const c = card(h("p", { class: "q", text: "¿Tenéis alguno de estos?" }));
+      CONFIG.seguros.forEach(function (o) { c.append(tri("seguros." + o[0], o[1])); });
+      el.append(c);
+      el.append(photoBox("seguros", "Foto de cada seguro",
+        "Mejor las condiciones particulares: las primeras páginas, donde salen lo asegurado y la prima. Si no las encontráis, el recibo. También los de la empresa o los que van con la hipoteca."));
+    } },
+
+  { title: "Gastos y jubilación", draw: function (el) {
+      el.append(photoBox("movimientos_hogar", "Lo más fácil: los movimientos de vuestras cuentas (últimos 12 meses)",
+        "En la banca online: Movimientos → Exportar a Excel (o CSV). Uno por cada cuenta con la que pagáis gastos. Nosotros los ordenamos por partidas y no guardamos el fichero, solo las cifras. Si los mandas, no hace falta que rellenes lo de abajo.",
+        ".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"));
+      el.append(photoBox("gastos", "O una foto del resumen de gastos del último mes",
+        "Está en la app del banco: de la cuenta común y de las personales."));
+      el.append(budgetCard());
+      const total = card(q("Si no quieres hacer cuentas: ¿cuánto gastáis al mes en total?", "Sin contar préstamos ni ahorro. Si has mandado la foto o no lo sabes, déjalo en blanco."), money("gasto", "Por ejemplo 2.500"));
+      total.hidden = budgetMonthly() > 0;
+      el.append(total);
+      el.addEventListener("input", function () { total.hidden = budgetMonthly() > 0; });
+      const amount = h("div", { hidden: S.jub.modo !== "importe" }, h("label", { class: "f", text: "Importe al mes, en euros de hoy" }), money("jub.importe"));
+      const jub = pills("jub.modo", [["ahora", "Como ahora"], ["importe", "Con otra cantidad"], ["ns", "No lo sé"]]);
+      jub.addEventListener("change", function () { amount.hidden = S.jub.modo !== "importe"; });
+      el.append(card(q("Cuando os jubiléis, ¿con cuánto os gustaría vivir?"), jub, amount));
+      el.append(photoBox("jubilacion", "Si la tienes: simulación de jubilación de «Tu Seguridad Social»", "Es opcional. Tu asesor te explica cómo sacarla."));
+    } },
+
+  { title: "Lo que os preocupa", draw: function (el) {
+      el.append(h("p", { class: "lead", text: "Toca lo que más os preocupa, empezando por lo más importante. El número indica el orden; vuelve a tocar para quitarlo." }));
+      const box = h("div", { class: "rank" });
+      function drawRank() {
+        box.replaceChildren();
+        CONFIG.inquietudes.forEach(function (c) {
+          const pos = S.inquietudes.indexOf(c[0]);
+          box.append(h("button", { type: "button", "aria-pressed": pos >= 0 ? "true" : "false",
+            onclick: function () {
+              const i = S.inquietudes.indexOf(c[0]);
+              if (i >= 0) S.inquietudes.splice(i, 1); else S.inquietudes.push(c[0]);
+              PACKAGE = null; save(); drawRank();
+            } }, h("span", { class: "n", text: pos >= 0 ? String(pos + 1) : "" }), h("span", { text: c[1] })));
+        });
+      }
+      drawRank();
+      el.append(card(box));
+      const other = h("textarea", { maxlength: 300, placeholder: "Por ejemplo: cuidar de mis padres, cambiar de trabajo…" });
+      other.value = S.inquietudOtra || "";
+      other.addEventListener("input", function () { set("inquietudOtra", other.value); });
+      el.append(card(q("¿Hay algo más que te quite el sueño?", "Opcional. Con tus palabras."), other));
+      el.append(h("p", { class: "hint", text: "Sirve para que tu asesor empiece por lo que de verdad os importa." }));
+    } },
+
+  { title: "Lo que queréis conseguir", draw: function (el) {
+      const goals = h("div");
+      function drawGoals() {
+        goals.replaceChildren();
+        S.metas.forEach(function (_g, i) {
+          goals.append(card(h("p", { class: "q", text: "Meta " + (i + 1) }),
+            select("metas." + i + ".tipo", CONFIG.metas, "¿Qué es?"),
+            h("label", { class: "f", text: "Ponle nombre (opcional)" }), text("metas." + i + ".nombre", { maxlength: 60, placeholder: "Por ejemplo: universidad de la mayor" }),
+            h("label", { class: "f", text: "¿Para cuándo?" }), select("metas." + i + ".anio", years(YEAR + 40, YEAR).reverse(), "No lo sé todavía"),
+            h("label", { class: "f", text: "¿Cuánto calculas que costará? (opcional)" }), money("metas." + i + ".importe"),
+            h("label", { class: "f", text: "¿Cuánto os importa?" }), pills("metas." + i + ".caracter", CONFIG.caracter),
+            h("button", { class: "link", type: "button", text: "Quitar esta meta",
+              onclick: function () { S.metas.splice(i, 1); save(); drawGoals(); } })));
+        });
+        if (S.metas.length < 3) goals.append(h("p", null, h("button", { class: "btn ghost small", type: "button",
+          text: S.metas.length ? "Añadir otra meta" : "Añadir una meta",
+          onclick: function () { S.metas.push({}); S.sinMetas = false; save(); drawGoals(); } })));
+        if (!S.metas.length) {
+          const none = h("input", { type: "checkbox", id: "nometas", checked: !!S.sinMetas, onchange: function () { set("sinMetas", none.checked); } });
+          goals.append(h("label", { class: "check", for: "nometas" }, none, h("span", { text: "Ninguna por ahora" })));
+        }
+      }
+      el.append(h("p", { class: "lead", text: "Hasta tres: estudios de los hijos, cambiar de casa, un viaje…" }));
+      el.append(goals);
+      drawGoals();
+      el.append(h("h2", { text: "Cómo os sentís con el riesgo" }));
+      el.append(h("p", { class: "hint", text: "No hay respuestas buenas ni malas. Sirven para que tu asesor no os proponga nada que os quite el sueño." }));
+      CONFIG.riesgo.forEach(function (r) {
+        el.append(card(q(r.texto), pills("riesgo." + r.clave, r.opciones.map(function (o, i) { return [String(i + 1), o]; }), { col: true })));
+      });
+    } },
+
+  { title: "Revisar y enviar", draw: function (el) {
+      const a = answers();
+      const list = h("ul", { class: "sum" });
+      [["Personas en casa", 1 + (hasPartner() ? 1 : 0) + (S.hijos === "si" ? S.hijosN.length : 0)],
+       ["Ingresos indicados", a.trabajo.filter(function (w) { return w.neto_mensual; }).length + (countBlock("nomina") ? " · " + countBlock("nomina") + " nómina(s) o recibo(s)" : "")],
+       ["Gastos al mes", a.gastos.length ? "unos " + fmt(budgetMonthly()) + " (" + a.gastos.length + " partidas)" : a.gasto_mensual ? a.gasto_mensual + " €" : (countBlock("gastos") ? "en la foto" : "sin indicar")],
+       ["Inquietudes", a.inquietudes.length || (a.inquietud_otra ? "con tus palabras" : "sin indicar")],
+       ["Metas", a.metas.length || (a.sin_metas ? "ninguna" : "sin indicar")],
+       ["Preguntas de riesgo contestadas", Object.keys(a.riesgo).length + " de " + CONFIG.riesgo.length],
+       ["Fotos y documentos", countFiles()]].forEach(function (r) {
+        list.append(h("li", null, h("span", { text: r[0] }), h("b", { text: String(r[1]) })));
+      });
+      el.append(card(list));
+      const missing = missingDocs();
+      if (missing.length) {
+        const ul = h("ul", { class: "next-steps" });
+        missing.forEach(function (m) { ul.append(h("li", { text: m })); });
+        el.append(card(h("p", { class: "q", text: "Si puedes, búscalo y mándalo luego" }),
+          h("p", { class: "hint", text: "No hace falta para enviar ahora; tu asesor lo marcará como pendiente." }), ul));
+      }
+      const comment = h("textarea", { maxlength: 1000, placeholder: "Si quieres contarle algo más a tu asesor, escríbelo aquí." });
+      comment.value = S.comentario || "";
+      comment.addEventListener("input", function () { set("comentario", comment.value); });
+      el.append(card(h("p", { class: "q", text: "¿Algo más?" }), comment));
+      const out = h("div", { id: "out" });
+      el.append(out);
+      drawSend(out);
+    } },
+];
+
+// Fotos que más ayudan y que todavía no se han añadido (según lo contestado).
+function missingDocs() {
+  const out = [];
+  function want(block, cond, text) { if (cond && !(FILES[block] || []).length) out.push(text); }
+  const works = ["titular"].concat(hasPartner() ? ["pareja"] : []).some(function (p) {
+    const w = (S.trabajo[p] || {}).situacion; return w && ["PARO", "JUBILADO", "SIN_ACTIVIDAD", "NS"].indexOf(w) < 0; });
+  want("nomina", works, "La última nómina o el recibo de autónomos");
+  want("vida_laboral", works, "El informe de vida laboral (opcional)");
+  want("banco", true, "El saldo de cada cuenta o la «posición global» de cada banco");
+  want("depositos", (S.patrimonio || {}).cuentas === "si", "Si tenéis depósitos a plazo, la ficha de cada uno (importe, interés y vencimiento)");
+  want("inversiones", (S.patrimonio || {}).inversiones === "si", "El extracto de cada fondo o inversión");
+  want("planes", (S.patrimonio || {}).planes === "si", "El extracto de cada plan de pensiones o seguro de ahorro");
+  want("prestamos", Object.keys(S.deudas || {}).some(function (k) { return S.deudas[k] === "si"; }), "La ficha de la hipoteca o de cada préstamo");
+  want("seguros", Object.keys(S.seguros || {}).some(function (k) { return S.seguros[k] === "si"; }), "Las condiciones particulares (o el recibo) de cada seguro");
+  return out;
+}
+
+// ------------------------------------------------------------------ respuestas y envío
+// ------------------------------------------------------------------ calculadora de gastos
+// Apuntar los gastos por partidas ayuda a ver adónde va el dinero: es la forma más sencilla de
+// descubrir cuánto se puede ahorrar. Todo se calcula en el teléfono.
+function euros(v) {
+  let t = String(v == null ? "" : v).replace(/[\s€]/g, "");
+  if (!t) return 0;
+  if (t.indexOf(",") >= 0) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
+  const n = parseFloat(t);
+  return isNaN(n) || n < 0 ? 0 : n;
+}
+function fmt(n) { return Math.round(n).toLocaleString("es-ES") + " €"; }
+function budgetMonthly() {
+  return CONFIG.gastos.reduce(function (acc, g) {
+    const line = S.presu[g[0]] || {};
+    const v = euros(line.importe);
+    return acc + (line.periodo === "anio" ? v / 12 : v);
+  }, 0);
+}
+function incomeMonthly() {
+  let total = 0, rough = false;
+  ["titular", "pareja"].forEach(function (p) {
+    const w = (S.trabajo || {})[p] || {};
+    const v = euros(w.neto);
+    if (!v) return;
+    const pagas = num(w.pagas);
+    if (pagas !== 12 && pagas !== 14 && ["AUTONOMO", "SOCIEDAD", "MUTUALISTA"].indexOf(w.situacion) < 0) rough = true;
+    total += pagas === 14 ? v * 14 / 12 : v;
+  });
+  return { total: total, rough: rough };
+}
+function budgetCard() {
+  const c = card(q("Haz cuentas: ¿en qué se va el dinero cada mes?",
+    "Opcional, pero merece la pena: con solo apuntarlo mucha gente descubre que puede ahorrar más. Mira los movimientos del último mes en la app del banco; muchas ya los agrupan por tipo. Lo que se paga una vez al año (el IBI, un seguro, las vacaciones), ponlo «al año»."));
+  c.classList.add("budget");
+  const sum = h("div", { class: "sum", "aria-live": "polite" });
+  function drawSum() {
+    const spent = budgetMonthly();
+    const inc = incomeMonthly();
+    sum.replaceChildren();
+    if (!spent) { sum.append(h("p", { class: "hint", text: "Según vayas apuntando, aquí verás el total y lo que os queda para ahorrar." })); return; }
+    sum.append(h("p", null, h("b", { text: "Gastáis unos " + fmt(spent) + " al mes." })));
+    if (!inc.total) { sum.append(h("p", { class: "hint", text: "Si pones lo que cobráis en el paso «De qué vivís», verás aquí lo que os queda para ahorrar." })); return; }
+    const left = inc.total - spent;
+    sum.append(h("p", { text: "Ingresáis unos " + fmt(inc.total) + " al mes" + (inc.rough ? " (aprox.: falta alguna paga)" : "") + "." }));
+    if (left >= 0) sum.append(h("p", null, h("b", { text: "Os quedan unos " + fmt(left) + " al mes para ahorrar (" + Math.round(left * 100 / inc.total) + " % de lo que ingresáis)." })));
+    else sum.append(h("p", null, h("b", { text: "Ahora mismo gastáis unos " + fmt(-left) + " al mes más de lo que ingresáis. Lo miraremos juntos, sin agobios." })));
+    sum.append(h("p", { class: "hint", text: "No cuenta préstamos ni la hipoteca: eso lo vemos aparte." }));
+  }
+  CONFIG.gastos.forEach(function (g) {
+    const base = "presu." + g[0];
+    const input = money(base + ".importe", "€");
+    input.addEventListener("input", drawSum);
+    const period = h("select", { "aria-label": "Cada cuánto: " + g[1], onchange: function () { set(base + ".periodo", period.value); drawSum(); } },
+      h("option", { value: "mes", text: "al mes" }), h("option", { value: "anio", text: "al año" }));
+    period.value = get(base + ".periodo") === "anio" ? "anio" : "mes";
+    c.append(h("div", { class: "line" }, h("div", null, h("b", { text: g[1] }), g[2] ? h("small", { text: g[2] }) : null),
+      h("div", { class: "amt" }, input, period)));
+  });
+  c.append(sum);
+  drawSum();
+  return c;
+}
+
+function clean(v) { return v == null ? "" : String(v).trim(); }
+function num(v) { const n = parseInt(v, 10); return isNaN(n) ? null : n; }
+function birthAnswer(b) { b = b || {}; return { mes: num(b.mes), anio: num(b.anio) }; }
+function triMap(obj, options) {
+  const out = {};
+  options.forEach(function (o) { if (["si", "no", "ns"].indexOf(obj[o[0]]) >= 0) out[o[0]] = obj[o[0]]; });
+  return out;
+}
+function answers() {
+  const partner = hasPartner();
+  const work = [];
+  [["titular", true], ["pareja", partner]].forEach(function (p) {
+    const w = S.trabajo[p[0]] || {};
+    if (p[1] && w.situacion) work.push({ persona: p[0], situacion: w.situacion, edad_jubilacion: num(w.edad),
+      neto_mensual: INCOME_SITUATIONS.indexOf(w.situacion) >= 0 ? (clean(w.neto) || null) : null,
+      pagas: [12, 14].indexOf(num(w.pagas)) >= 0 && ["AUTONOMO", "SOCIEDAD", "MUTUALISTA"].indexOf(w.situacion) < 0 ? num(w.pagas) : null,
+      anio_inicio: WORK_SITUATIONS.indexOf(w.situacion) >= 0 ? num(w.inicio) : null });
+  });
+  const riesgo = {};
+  CONFIG.riesgo.forEach(function (r) { const v = num(S.riesgo[r.clave]); if (v) riesgo[r.clave] = v; });
+  const metas = S.metas.filter(function (g) { return g && g.tipo; }).slice(0, 3).map(function (g) {
+    return { tipo: g.tipo, nombre: clean(g.nombre).slice(0, 60), anio: num(g.anio), importe: clean(g.importe) || null,
+      caracter: g.caracter || null };
+  });
+  const today = new Date();
+  const iso = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
+  return {
+    formato: CONFIG.formato, referencia: REF, enviado_el: iso,
+    consentimiento: { aceptado: !!S.consent, version: CONFIG.consent.version },
+    titular: birthAnswer(S.titular), relacion: S.relacion || "NS", comunidad: S.comunidad || null,
+    pareja: partner ? birthAnswer(S.pareja) : {},
+    hijos: S.hijos || "ns",
+    hijos_nacimiento: S.hijos === "si" ? S.hijosN.map(birthAnswer) : [],
+    trabajo: work,
+    negocio: hasBusiness() ? { importe: clean(S.negocio.importe) || null, minimo: clean(S.negocio.minimo) || null, quien: S.negocio.quien || null } : {},
+    patrimonio: triMap(S.patrimonio, CONFIG.patrimonio), deudas: triMap(S.deudas, CONFIG.deudas),
+    seguros: triMap(S.seguros, CONFIG.seguros),
+    sin_metas: !!S.sinMetas && !metas.length, metas: metas,
+    jubilacion: S.jub.modo === "ahora" ? { como_ahora: true } : S.jub.modo === "importe" ? { como_ahora: false, importe: clean(S.jub.importe) || null } : null,
+    riesgo: riesgo, gasto_mensual: budgetMonthly() > 0 ? null : (clean(S.gasto) || null),
+    gastos: CONFIG.gastos.filter(function (g) { return euros((S.presu[g[0]] || {}).importe) > 0; }).map(function (g) {
+      const line = S.presu[g[0]];
+      return { categoria: g[0], importe: clean(line.importe), periodo: line.periodo === "anio" ? "anio" : "mes" };
+    }),
+    inquietudes: S.inquietudes.filter(function (c) { return CONFIG.inquietudes.some(function (o) { return o[0] === c; }); }),
+    inquietud_otra: clean(S.inquietudOtra).slice(0, 300),
+    comentario: clean(S.comentario).slice(0, 1000), ficheros: [],
+  };
+}
+
+const CRC = (function () {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+function crc32(u8) { let c = 0xFFFFFFFF; for (let i = 0; i < u8.length; i++) c = CRC[(c ^ u8[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function zip(entries) {   // zip sin compresión: [{name, data: Uint8Array}]
+  const enc = new TextEncoder();
+  const parts = [], central = [];
+  let offset = 0, centralSize = 0;
+  entries.forEach(function (e) {
+    const name = enc.encode(e.name), crc = crc32(e.data), len = e.data.length;
+    const local = new DataView(new ArrayBuffer(30));
+    local.setUint32(0, 0x04034b50, true); local.setUint16(4, 20, true); local.setUint16(6, 0x0800, true);
+    local.setUint16(12, 0x21, true); local.setUint32(14, crc, true); local.setUint32(18, len, true);
+    local.setUint32(22, len, true); local.setUint16(26, name.length, true);
+    parts.push(new Uint8Array(local.buffer), name, e.data);
+    const dir = new DataView(new ArrayBuffer(46));
+    dir.setUint32(0, 0x02014b50, true); dir.setUint16(4, 20, true); dir.setUint16(6, 20, true);
+    dir.setUint16(8, 0x0800, true); dir.setUint16(14, 0x21, true); dir.setUint32(16, crc, true);
+    dir.setUint32(20, len, true); dir.setUint32(24, len, true); dir.setUint16(28, name.length, true);
+    dir.setUint32(42, offset, true);
+    central.push(new Uint8Array(dir.buffer), name);
+    offset += 30 + name.length + len;
+    centralSize += 46 + name.length;
+  });
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, entries.length, true); end.setUint16(10, entries.length, true);
+  end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+  return new Blob(parts.concat(central, [new Uint8Array(end.buffer)]), { type: "application/zip" });
+}
+async function buildPackage() {
+  const a = answers();
+  const loose = [], entries = [];
+  let n = 0;
+  for (const block of Object.keys(FILES)) {
+    for (const f of FILES[block]) {
+      n += 1;
+      const name = String(n).padStart(2, "0") + "_" + block + extension(f);
+      a.ficheros.push({ fichero: name, bloque: block });
+      entries.push({ name: "fotos/" + name, data: new Uint8Array(await f.arrayBuffer()) });
+      loose.push(new File([f], name, { type: f.type || "application/octet-stream" }));
+    }
+  }
+  const json = JSON.stringify(a, null, 1);
+  entries.unshift({ name: "respuestas.json", data: new TextEncoder().encode(json) });
+  const tag = REF ? "-" + REF : "";
+  const blob = zip(entries);
+  return { answers: a, count: n,
+    zip: new File([blob], "envio-vivin" + tag + ".zip", { type: "application/zip" }),
+    text: new File([json], "respuestas-vivin" + tag + ".txt", { type: "text/plain" }),
+    loose: loose };
+}
+window.vibaBuildPackage = buildPackage;   // para pruebas del propio formulario
+
+function canShare(files) { try { return !!(navigator.canShare && navigator.canShare({ files: files })); } catch (e) { return false; } }
+function download(file) {
+  const url = URL.createObjectURL(file);
+  const a = h("a", { href: url, download: file.name });
+  document.body.append(a); a.click(); a.remove();
+  setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
+}
+function drawSend(out) {
+  out.replaceChildren();
+  if (!PACKAGE) {
+    out.append(h("button", { class: "btn", type: "button", text: "Preparar el envío",
+      onclick: async function (ev) {
+        ev.target.disabled = true; ev.target.textContent = "Preparando…";
+        try { PACKAGE = await buildPackage(); } catch (e) { PACKAGE = null; out.append(h("div", { class: "banner", text: "No se ha podido preparar el envío. Prueba a quitar la última foto y vuelve a intentarlo." })); ev.target.disabled = false; ev.target.textContent = "Preparar el envío"; return; }
+        drawSend(out);
+      } }),
+      h("p", { class: "hint", text: "Se juntan tus respuestas y tus fotos en un solo fichero. Todavía no se manda nada." }));
+    return;
+  }
+  const p = PACKAGE;
+  const shareZip = canShare([p.zip]);
+  const shareLoose = !shareZip && canShare([p.text].concat(p.loose));
+  out.append(h("div", { class: "ok" }, h("p", { class: "q", text: "Tu envío está listo" }),
+    h("p", { text: p.count + (p.count === 1 ? " foto o documento" : " fotos o documentos") + " · " + size(p.zip.size) })));
+  if (shareZip || shareLoose) {
+    out.append(h("p", null, h("button", { class: "btn", type: "button", text: "Enviar a mi asesor",
+      onclick: async function () {
+        try {
+          await navigator.share({ files: shareZip ? [p.zip] : [p.text].concat(p.loose), title: "Datos para mi estudio" });
+          sent(out);
+        } catch (e) { if (!e || e.name !== "AbortError") { download(p.zip); sent(out, true); } }
+      } })),
+      h("p", { class: "hint", text: "Se abrirá el menú de compartir de tu teléfono: elige el chat o el correo por el que hablas con tu asesor." }));
+    out.append(h("p", null, h("button", { class: "link", type: "button", text: "Prefiero guardar el fichero y adjuntarlo yo",
+      onclick: function () { download(p.zip); sent(out, true); } })));
+  } else {
+    out.append(h("p", null, h("button", { class: "btn", type: "button", text: "Guardar el fichero para enviarlo",
+      onclick: function () { download(p.zip); sent(out, true); } })),
+      h("p", { class: "hint", text: "Se guarda en tus descargas. Después adjúntalo en el chat o el correo por el que hablas con tu asesor." }));
+  }
+}
+function sent(out, downloaded) {
+  out.append(h("div", { class: "ok" }, h("p", { class: "q", text: downloaded ? "Fichero guardado" : "¡Gracias!" }),
+    h("p", { text: downloaded ? "Búscalo en tus descargas («" + PACKAGE.zip.name + "») y adjúntalo en el chat o el correo con tu asesor." : "Lo hemos recibido en tu teléfono; ya está en camino." }),
+    h("p", { class: "q", text: "Qué pasa ahora" }),
+    h("ol", { class: "next-steps" },
+      h("li", { text: "Tu asesor revisa lo que has mandado y te escribe si falta algo." }),
+      h("li", { text: "Te propone una reunión para presentarte tu estudio: cómo estáis hoy, qué os conviene y cómo quedaríais después." }),
+      h("li", { text: "Después te lo envía en PDF para que lo tengas." })),
+    h("button", { class: "link", type: "button", text: "Borrar mis respuestas y fotos de este teléfono",
+      onclick: function (ev) { try { localStorage.removeItem(KEY); } catch (e) { /* nada */ } STORE.clear(); ev.target.replaceWith(h("span", { class: "hint", text: "Respuestas y fotos borradas de este teléfono." })); } })));
+}
+
+// ------------------------------------------------------------------ navegación
+const app = document.getElementById("app"), back = document.getElementById("back"), next = document.getElementById("next");
+function nav() {
+  const s = STEPS[step];
+  back.hidden = step === 0;
+  next.hidden = step === STEPS.length - 1;
+  next.textContent = step === 0 ? "Empezar" : "Seguir";
+  next.disabled = !!(s.ready && !s.ready());
+  document.getElementById("bar").style.width = Math.round((step / (STEPS.length - 1)) * 100) + "%";
+  document.getElementById("stepn").textContent = step === 0 ? "" : "Paso " + step + " de " + (STEPS.length - 1);
+}
+function render() {
+  const s = STEPS[step];
+  app.replaceChildren(h("h1", { text: s.title }));
+  s.draw(app);
+  nav();
+}
+function go(to) { step = to; S.paso = to; save(); render(); window.scrollTo(0, 0); }
+back.addEventListener("click", function () { if (step > 0) go(step - 1); });
+next.addEventListener("click", function () { if (step < STEPS.length - 1) go(step + 1); });
+Promise.race([STORE.load(), new Promise(function (ok) { setTimeout(ok, 1500, null); })]).then(function (saved) {
+  if (saved && typeof saved === "object") FILES = saved;
+  // Quien vuelve sigue donde lo dejó (si ya había aceptado).
+  const p = num(S.paso);
+  if (S.consent && p && p > 0 && p < STEPS.length) step = p;
+  render();
+});
+</script>
+</body>
+</html>
