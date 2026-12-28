@@ -25,8 +25,9 @@ body { margin:0; background:var(--bg); color:var(--ink);
 main { max-width:560px; margin:0 auto; padding:16px 16px 120px; }
 header.top { position:sticky; top:0; z-index:5; background:var(--bg); padding:12px 16px 8px;
   max-width:560px; margin:0 auto; }
-.bar { height:6px; background:var(--line); border-radius:3px; overflow:hidden; }
-.bar > i { display:block; height:100%; width:0; transition:width .25s;
+.bar { display:flex; gap:6px; }
+.bar > span { flex:1; height:6px; background:#e6dad2; border-radius:3px; overflow:hidden; }
+.bar i { display:block; height:100%; width:0; transition:width .25s;
   background:linear-gradient(90deg, var(--sky), var(--accent) 60%, var(--ink)); }
 .step-n { font-size:12px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase;
   color:var(--accent); margin:8px 0 0; min-height:1em; }
@@ -119,13 +120,59 @@ footer.nav .btn.ghost { flex:0 0 36%; }
   justify-content:space-between; gap:12px; }
 .sum li:first-child { border-top:0; }
 .sum b { font-weight:600; }
+/* guía de cada paso */
+.q + .hint { margin-bottom:10px; }
+.tagline { font-size:12px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:var(--accent); margin:0 0 6px; }
+.cheer { font-family:var(--serif); font-size:21px; line-height:1.25; color:var(--accent); margin:6px 0 14px; }
+.why { background:var(--soft); border-radius:14px; padding:14px 16px; margin:12px 0; }
+.why p:last-child { margin:0; }
+details.learn { background:var(--card); border:1px solid var(--line); border-radius:14px; margin:12px 0; }
+details.learn summary { list-style:none; cursor:pointer; display:flex; justify-content:space-between;
+  align-items:center; gap:12px; padding:13px 16px; min-height:52px; }
+details.learn summary::-webkit-details-marker { display:none; }
+details.learn summary:after { content:"+"; font-size:26px; line-height:1; color:var(--accent); }
+details.learn[open] summary:after { content:"–"; }
+details.learn summary small { display:block; color:var(--muted); font-size:13px; }
+details.learn ul { margin:0; padding:0 18px 14px 34px; }
+details.learn li { margin:0 0 10px; }
+details.plain summary { cursor:pointer; color:var(--accent); font-weight:600; padding:8px 0; }
+summary:focus-visible, a:focus-visible, button:focus-visible { outline:3px solid #9fcdf5; outline-offset:2px; border-radius:12px; }
+.try { border:1.5px solid var(--rose); background:#fffaf7; }
+.result { background:var(--soft); border-radius:12px; padding:12px 14px; margin:12px 0 0; }
+.result p { margin:0 0 6px; }
+.result p:last-child { margin:0; }
+.more { margin:22px 0 4px; }
+.more a { display:block; padding:12px 0; border-top:1px solid #e4d5cc; color:var(--accent); text-decoration:none; }
+.more a b { text-decoration:underline; text-underline-offset:3px; }
+.more a small { display:block; color:var(--muted); font-size:13px; }
+.ticks { list-style:none; margin:0; padding:0; }
+.ticks li { padding:4px 0 4px 28px; position:relative; }
+.ticks li:before { content:"✓"; position:absolute; left:2px; color:var(--accent); font-weight:800; }
+.parts { margin:0; padding:0 0 0 22px; }
+.parts li { padding:4px 0; }
+.parts span { display:block; color:var(--muted); font-size:15px; }
+.split { display:flex; gap:2px; height:18px; border-radius:6px; overflow:hidden; margin:8px 0; }
+.split i { flex:1 1 0; min-width:3px; }
+.legend { list-style:none; margin:8px 0 0; padding:0; font-size:15px; }
+.legend li { display:flex; align-items:center; gap:8px; padding:3px 0; }
+.legend i { width:12px; height:12px; border-radius:3px; flex:0 0 auto; }
+.legend span { flex:1; }
+.grow { margin:10px 0; font-size:15px; }
+.grow .split { margin:4px 0 0; }
+.meter { margin:14px 0 10px; }
+.meter .track { position:relative; height:12px; border-radius:6px; background:var(--line); }
+.meter .track i { display:block; height:100%; border-radius:6px; background:linear-gradient(90deg, var(--sky), var(--accent) 60%, var(--ink)); }
+.meter .track s { position:absolute; top:-4px; width:2px; height:20px; background:var(--ink); }
+.meter .marks { position:relative; height:18px; font-size:13px; color:var(--muted); }
+.meter .marks span { position:absolute; top:4px; transform:translateX(-50%); }
+.top-spend { margin:8px 0 0; padding:0; list-style:none; font-size:15px; }
 [hidden] { display:none !important; }
 </style>
 </head>
 <body>
 <header class="top">
   <div class="logo"><svg class="vivin-logo" viewBox="726 469 545 151" fill="currentColor" role="img" aria-label="VIVIN"><path d="M 765.5 606.2 L 728.8 516.8 C 728.2 515 727.7 513.2 727.7 511.4 C 727.7 503.9 734.7 499 741.4 499 C 746.4 499 750.9 501.5 753.1 507.5 C 774.7 565.5 779 578.1 783 591.4 C 786.4 577.2 790.4 565.1 811.5 507.5 C 813.6 501.7 818.5 499 823.2 499 C 829.5 499 836.7 503.7 836.7 511.1 C 836.7 512.7 836.5 514.3 835.8 516.1 L 800.3 606 C 797.4 613.2 791.1 617.9 782.8 617.9 C 774.7 617.9 768.4 613.2 765.5 606.2"/><path d="M 855.3 511.8 C 855.3 503.3 861.9 499 868.4 499 C 874.7 499 881.2 503.3 881.2 511.8 L 881.2 605.1 C 881.2 613.6 874.7 618.1 868.4 618.1 C 862.1 618.1 855.3 613.6 855.3 605.1 Z M 855.3 511.8"/><path d="M 937.6 606.2 L 901 516.8 C 900.3 515 899.8 513.2 899.8 511.4 C 899.8 503.9 906.8 499 913.5 499 C 918.5 499 923 501.5 925.2 507.5 C 946.8 565.5 951.1 578.1 955.1 591.4 C 958.5 577.2 962.5 565.1 983.7 507.5 C 985.7 501.7 990.6 499 995.3 499 C 1001.6 499 1008.8 503.7 1008.8 511.1 C 1008.8 512.7 1008.6 514.3 1007.9 516.1 L 972.4 606 C 969.5 613.2 963.2 617.9 954.9 617.9 C 946.8 617.9 940.5 613.2 937.6 606.2"/><path d="M 1027.5 511.8 C 1027.5 503.3 1034 499 1040.5 499 C 1046.8 499 1053.3 503.3 1053.3 511.8 L 1053.3 605.1 C 1053.3 613.6 1046.8 618.1 1040.5 618.1 C 1034.2 618.1 1027.5 613.6 1027.5 605.1 Z M 1027.5 511.8"/><path d="M 1191.3 548.4 L 1191.3 604.6 C 1191.3 613.4 1184.8 618.1 1178.2 618.1 C 1171.7 618.1 1165.2 613.4 1165.2 604.6 L 1165.2 552.3 C 1165.2 527.5 1151 519.9 1136.4 519.9 C 1118.2 519.9 1106.1 531.6 1105.9 553.6 L 1105.9 605.1 C 1105.9 613.4 1099.4 617.9 1092.8 617.9 C 1086.3 617.9 1079.8 613.4 1079.8 605.1 L 1079.8 511.8 C 1079.8 503.3 1086.3 499 1092.8 499 C 1099.4 499 1105.9 503.3 1105.9 511.8 L 1105.9 518.8 C 1113.3 505.5 1126.1 497.7 1144.1 497.7 C 1168.8 497.7 1191.3 512.7 1191.3 548.4"/><path d="M 1224 518.9 C 1218.2 513.6 1217.8 504.5 1223.1 498.6 L 1242.6 477.3 C 1247.9 471.5 1257 471.1 1262.8 476.4 C 1268.7 481.7 1269.1 490.8 1263.8 496.7 L 1244.3 518 C 1239 523.8 1229.9 524.2 1224 518.9"/><path d="M 1243.4 518.9 C 1249.2 513.6 1249.6 504.5 1244.3 498.6 L 1224.8 477.3 C 1219.5 471.5 1210.4 471.1 1204.6 476.4 C 1198.8 481.7 1198.3 490.8 1203.7 496.7 L 1223.1 518 C 1228.4 523.8 1237.6 524.2 1243.4 518.9"/></svg><span class="tag">La vida plan.</span></div>
-  <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+  <div class="bar" id="bar" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span></div>
   <p class="step-n" id="stepn"></p>
 </header>
 <main id="app" aria-live="polite"></main>
@@ -137,7 +184,7 @@ footer.nav .btn.ghost { flex:0 0 36%; }
 activarlo, dile a tu asesor que prefieres mandarle las fotos directamente.</p></noscript>
 <script>
 "use strict";
-const CONFIG = {"formato": "VIBA-ENVIO-1", "referencia": "", "consent": {"version": "PENDIENTE", "texto": "[Texto provisional. El definitivo lo redacta VIVIN.]\n\nLos datos y las fotos que indiques aquí se usan solo para preparar tu estudio. Se quedan en tu teléfono hasta que tú se los envías a tu asesor. No hace falta DNI, número de cuenta ni dirección. Para leer las fotos y capturas nos ayudamos de herramientas de inteligencia artificial; tu asesor revisa siempre lo que se anota. Las fotos se borran una vez anotados los datos.", "prueba": true}, "relaciones": [["MATRIMONIO", "Casados"], ["PAREJA_HECHO_REGISTRADA", "Pareja de hecho registrada"], ["PAREJA_HECHO_NO_REGISTRADA", "Pareja sin registrar"], ["NO", "No vivo en pareja"]], "comunidades": [["ANDALUCIA", "Andalucía"], ["ARAGON", "Aragón"], ["ASTURIAS", "Principado de Asturias"], ["BALEARES", "Illes Balears"], ["CANARIAS", "Canarias"], ["CANTABRIA", "Cantabria"], ["CASTILLA_LA_MANCHA", "Castilla-La Mancha"], ["CASTILLA_Y_LEON", "Castilla y León"], ["CATALUNA", "Cataluña"], ["COMUNIDAD_VALENCIANA", "Comunitat Valenciana"], ["EXTREMADURA", "Extremadura"], ["GALICIA", "Galicia"], ["MADRID", "Comunidad de Madrid"], ["MURCIA", "Región de Murcia"], ["LA_RIOJA", "La Rioja"], ["NAVARRA", "Comunidad Foral de Navarra"], ["PAIS_VASCO", "País Vasco"], ["CEUTA", "Ceuta"], ["MELILLA", "Melilla"]], "trabajo": [["ASALARIADO", "Trabajo para una empresa (asalariado/a)"], ["AUTONOMO", "Trabajo por mi cuenta (autónomo/a)"], ["SOCIEDAD", "Tengo una sociedad y trabajo en ella"], ["FUNCIONARIO", "Soy funcionario/a"], ["MUTUALISTA", "Profesional con mutualidad (abogacía, arquitectura…)"], ["PARO", "Estoy en paro"], ["JUBILADO", "Estoy jubilado/a"], ["SIN_ACTIVIDAD", "No trabajo fuera de casa"], ["NS", "Prefiero comentarlo con mi asesor"]], "metas": [["EDUCACION", "Estudios de los hijos"], ["VIVIENDA", "Comprar o reformar una casa"], ["VEHICULO", "Cambiar de coche"], ["VIAJE", "Un viaje"], ["AYUDA_FAMILIAR", "Ayudar a la familia"], ["COLCHON_ADICIONAL", "Tener un colchón mayor"], ["LEGADO", "Dejar algo a los míos"], ["OTRO", "Otra cosa"]], "caracter": [["ESENCIAL", "Imprescindible"], ["IMPORTANTE", "Importante"], ["DESEABLE", "Me gustaría"]], "inquietudes": [["FALLECIMIENTO", "Que me pase algo y mi familia quede desprotegida"], ["BAJA_LARGA", "Una baja larga por enfermedad o accidente"], ["PERDER_INGRESOS", "Perder el trabajo o tener que cerrar el negocio"], ["JUBILACION", "Llegar bien a la jubilación"], ["VIVIENDA", "Pagar la casa"], ["ESTUDIOS_HIJOS", "Los estudios de los hijos"], ["INFLACION", "Que el dinero ahorrado pierda valor"], ["INVERTIR", "No saber en qué invertir"], ["HERENCIA", "Dejar las cosas ordenadas (herencia)"], ["RENTAS", "Que mis ahorros me den un ingreso cada mes"]], "patrimonio": [["vivienda", "Vivienda en propiedad"], ["otros_inmuebles", "Otros inmuebles (piso, local, terreno)"], ["cuentas", "Dinero en cuentas o depósitos"], ["inversiones", "Fondos, acciones u otras inversiones"], ["planes", "Planes de pensiones o seguros de ahorro"], ["vehiculos", "Coche o moto"]], "deudas": [["hipoteca", "Hipoteca"], ["otros_prestamos", "Otros préstamos, financiaciones o tarjetas a plazos"]], "seguros": [["vida", "Seguro de vida (también el de la hipoteca)"], ["accidentes_baja", "Accidentes, invalidez o baja laboral"], ["empresa", "Algún seguro que me paga la empresa o el convenio"], ["hogar", "Hogar"], ["coche", "Coche o moto"], ["salud", "Salud"], ["decesos", "Decesos"]], "gastos": [["VIVIENDA", "Casa", "alquiler, comunidad, IBI, reparaciones (sin la hipoteca)"], ["SUMINISTROS", "Luz, agua, gas, internet y móvil", ""], ["ALIMENTACION", "Supermercado y droguería", ""], ["TRANSPORTE", "Transporte", "gasolina, transporte público, parking, taller, ITV"], ["EDUCACION", "Hijos y estudios", "colegio, guardería, extraescolares, libros"], ["SALUD", "Salud", "farmacia, dentista, gafas"], ["SEGUROS", "Seguros", "hogar, coche, salud, vida… los que pagáis"], ["OCIO", "Ocio y vacaciones", "restaurantes, viajes, suscripciones, deporte"], ["CUIDADOS", "Cuidados", "ayuda en casa, mayores a vuestro cargo"], ["OTROS", "Otros", "ropa, regalos, mascotas, peluquería"]], "usos": [["HABITUAL", "Vivienda habitual"], ["SEGUNDA", "Segunda residencia"], ["ALQUILADA", "Alquilada a otros"], ["VACIA", "Vacía"], ["CEDIDA", "Cedida a un familiar"], ["LOCAL", "Local, garaje o terreno"]], "vehiculos": [["COCHE", "Coche"], ["MOTO", "Moto"], ["OTRO", "Otro vehículo"]], "prestamos": [["HIPOTECA_HABITUAL", "Hipoteca de la vivienda habitual"], ["HIPOTECA_OTRA", "Hipoteca de otro inmueble"], ["PERSONAL", "Préstamo personal"], ["COCHE", "Préstamo del coche"], ["TARJETA", "Tarjeta o compra a plazos"], ["OTRO", "Otra deuda"]], "enlaces": {"vida_laboral": "https://portal.seg-social.gob.es/wps/portal/importass/importass/", "simulador_jubilacion": "https://portal.seg-social.gob.es/wps/portal/importass/importass/"}, "contacto": {"email": "hola@vivin.es"}, "version": "2026-12-28.1", "buzon": {"url": "https://izggfemhmuqyjpzgipkp.supabase.co", "clave": "sb_publishable_fHunN5AXBEz_hayAzqa_bw_c2c-KHxL"}, "quien": [["EMPRESA", "La propia empresa"], ["GESTORIA", "La gestoría"], ["DIRECCION_FINANCIERA", "La dirección financiera"]], "uso_ahorro": [["ACUMULAR", "Que crezca, para usarlo más adelante"], ["MIXTO", "Un poco de cada: que crezca una parte y otra me dé un ingreso"], ["COBRAR", "Que me dé un ingreso periódico y vivir mejor ya"]], "riesgo": [{"clave": "horizonte", "texto": "¿Cuánto tiempo podría dejar invertido el dinero que no necesita?", "opciones": ["Menos de 3 años", "Entre 3 y 8 años", "Más de 8 años"]}, {"clave": "objetivo", "texto": "¿Qué busca sobre todo con su dinero?", "opciones": ["Conservarlo", "Que crezca moderadamente", "Que crezca aunque haya altibajos"]}, {"clave": "reaccion_caida", "texto": "Si su inversión bajara un 20 % en un año, ¿qué haría?", "opciones": ["Vender", "Esperar", "Aprovechar para invertir más"]}, {"clave": "perdida_maxima", "texto": "¿Qué pérdida máxima en un año le dejaría tranquilo?", "opciones": ["Ninguna o casi ninguna", "Hasta un 10 %", "Más de un 10 %"]}, {"clave": "experiencia", "texto": "¿Ha invertido antes en fondos, acciones o planes?", "opciones": ["Nunca", "Alguna vez", "Habitualmente"]}]};
+const CONFIG = {"formato": "VIBA-ENVIO-1", "referencia": "", "consent": {"version": "PENDIENTE", "texto": "[Texto provisional. El definitivo lo redacta VIVIN.]\n\nLos datos y las fotos que indiques aquí se usan solo para preparar tu estudio. Se quedan en tu teléfono hasta que tú se los envías a tu asesor. No hace falta DNI, número de cuenta ni dirección. Para leer las fotos y capturas nos ayudamos de herramientas de inteligencia artificial; tu asesor revisa siempre lo que se anota. Las fotos se borran una vez anotados los datos.", "prueba": true}, "relaciones": [["MATRIMONIO", "Casados"], ["PAREJA_HECHO_REGISTRADA", "Pareja de hecho registrada"], ["PAREJA_HECHO_NO_REGISTRADA", "Pareja sin registrar"], ["NO", "No vivo en pareja"]], "comunidades": [["ANDALUCIA", "Andalucía"], ["ARAGON", "Aragón"], ["ASTURIAS", "Principado de Asturias"], ["BALEARES", "Illes Balears"], ["CANARIAS", "Canarias"], ["CANTABRIA", "Cantabria"], ["CASTILLA_LA_MANCHA", "Castilla-La Mancha"], ["CASTILLA_Y_LEON", "Castilla y León"], ["CATALUNA", "Cataluña"], ["COMUNIDAD_VALENCIANA", "Comunitat Valenciana"], ["EXTREMADURA", "Extremadura"], ["GALICIA", "Galicia"], ["MADRID", "Comunidad de Madrid"], ["MURCIA", "Región de Murcia"], ["LA_RIOJA", "La Rioja"], ["NAVARRA", "Comunidad Foral de Navarra"], ["PAIS_VASCO", "País Vasco"], ["CEUTA", "Ceuta"], ["MELILLA", "Melilla"]], "trabajo": [["ASALARIADO", "Trabajo para una empresa (asalariado/a)"], ["AUTONOMO", "Trabajo por mi cuenta (autónomo/a)"], ["SOCIEDAD", "Tengo una sociedad y trabajo en ella"], ["FUNCIONARIO", "Soy funcionario/a"], ["MUTUALISTA", "Profesional con mutualidad (abogacía, arquitectura…)"], ["PARO", "Estoy en paro"], ["JUBILADO", "Estoy jubilado/a"], ["SIN_ACTIVIDAD", "No trabajo fuera de casa"], ["NS", "Prefiero comentarlo con mi asesor"]], "metas": [["EDUCACION", "Estudios de los hijos"], ["VIVIENDA", "Comprar o reformar una casa"], ["VEHICULO", "Cambiar de coche"], ["VIAJE", "Un viaje"], ["AYUDA_FAMILIAR", "Ayudar a la familia"], ["COLCHON_ADICIONAL", "Tener un colchón mayor"], ["LEGADO", "Dejar algo a los míos"], ["OTRO", "Otra cosa"]], "caracter": [["ESENCIAL", "Imprescindible"], ["IMPORTANTE", "Importante"], ["DESEABLE", "Me gustaría"]], "inquietudes": [["FALLECIMIENTO", "Que me pase algo y mi familia quede desprotegida"], ["BAJA_LARGA", "Una baja larga por enfermedad o accidente"], ["PERDER_INGRESOS", "Perder el trabajo o tener que cerrar el negocio"], ["JUBILACION", "Llegar bien a la jubilación"], ["VIVIENDA", "Pagar la casa"], ["ESTUDIOS_HIJOS", "Los estudios de los hijos"], ["INFLACION", "Que el dinero ahorrado pierda valor"], ["INVERTIR", "No saber en qué invertir"], ["HERENCIA", "Dejar las cosas ordenadas (herencia)"], ["RENTAS", "Que mis ahorros me den un ingreso cada mes"]], "patrimonio": [["vivienda", "Vivienda en propiedad"], ["otros_inmuebles", "Otros inmuebles (piso, local, terreno)"], ["cuentas", "Dinero en cuentas o depósitos"], ["inversiones", "Fondos, acciones u otras inversiones"], ["planes", "Planes de pensiones o seguros de ahorro"], ["vehiculos", "Coche o moto"]], "titulares": [["yo", "Mío", "Solo mío"], ["pareja", "De mi pareja", ""], ["ambos", "De los dos", ""], ["otros", "También de otras personas", "También de otras personas"]], "cartera": [["CUENTAS", "Cuentas corrientes y de ahorro", "cuentas"], ["DEPOSITOS", "Depósitos y letras del Tesoro", "cuentas"], ["FONDOS", "Fondos de inversión", "inversiones"], ["ACCIONES", "Acciones y ETF", "inversiones"], ["CRIPTO", "Criptomonedas", "inversiones"], ["OTROS", "Otras inversiones", "inversiones"], ["PLANES", "Planes de pensiones", "planes"], ["SEGUROS_AHORRO", "Seguros de ahorro (PIAS, SIALP…)", "planes"]], "temas": [["AHORRAR", "Ahorrar más cada mes"], ["DEUDAS", "Quitarme deudas"], ["INVERTIR", "Empezar a invertir"], ["JUBILACION", "Preparar la jubilación"], ["SEGUROS", "Entender mis seguros"], ["IMPUESTOS", "Entender mis impuestos"], ["HIJOS", "Enseñar a mis hijos a manejar el dinero"], ["HERENCIA", "Herencia y testamento"]], "guia": {"familia": {"cheer": "Empezamos por ti y por los tuyos.", "why": "Con quién vives y quién depende de ti lo cambia casi todo: qué hay que proteger, qué le quedaría a tu familia si faltaras y cuánto tiempo tienes por delante.", "lessons": [{"title": "¿Importa si estamos casados o no?", "points": ["Mucho. Para cobrar la pensión de viudedad hace falta estar casados o ser pareja de hecho inscrita. Vivir juntos, sin más, no basta.", "Con hijos pequeños, lo primero es que no les falte nada si a ti te pasa algo.", "Hablar de dinero en casa con naturalidad también educa: los niños aprenden mirando."]}], "tools": [{"label": "Con tus hijos: cuánto guardar para lo que quieren", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mis-objetivos-infantil"}]}, "trabajo": {"cheer": "Buen comienzo. Ahora, de dónde sale el dinero.", "why": "De tu trabajo sale casi todo lo demás. Saber cuánto entra y cómo cotizas nos dice qué cobrarías si enfermas, si te quedas sin trabajo o cuando te jubiles.", "lessons": [{"title": "Lo que tu nómina cuenta de ti", "points": ["Busca la «base de cotización», abajo en la nómina. De ella depende lo que cobrarías de baja, en el paro y al jubilarte. No es lo mismo que lo que te ingresan.", "Si eres autónomo, revisa tu base cada año: cotizar por la mínima deja la baja, la invalidez y la pensión en lo mínimo.", "¿Cobras pagas extra? Decide antes de que lleguen para qué van a ser. Es la forma más fácil de que no se evaporen."]}], "tools": []}, "bienes": {"cheer": "Primera parte hecha. Ahora, lo que has construido hasta hoy.", "why": "Hacer la lista de lo que tienes es el primer paso de cualquier plan. Y saber a nombre de quién está evita sustos en una herencia, en una separación o al vender.", "lessons": [{"title": "¿Mete dinero en casa o lo saca?", "points": ["Un piso alquilado o unos ahorros que rinden meten dinero en casa. Un coche o una segunda residencia lo sacan cada mes, aunque los disfrutes. Las dos cosas valen, si lo decides sabiéndolo.", "Una casa vale mucho, pero no se vende en una semana. Conviene tener también dinero a mano.", "Suma lo que tienes y resta lo que debes: ese es tu patrimonio neto. Si lo calculas una vez al año, verás si avanzas."]}], "tools": [{"label": "Calcula tu patrimonio neto", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mi-valor-neto"}]}, "seguros": {"cheer": "Lo que has construido merece estar protegido.", "why": "Un seguro es para lo que no podrías pagar por tu cuenta. Aquí vemos si lo importante está cubierto, si falta algo o si pagas dos veces por lo mismo.", "lessons": [{"title": "Cómo mirar un seguro en un minuto", "points": ["Busca tres cosas: qué cubre, hasta cuánto paga y cuándo vence.", "Compara el seguro de vida de la hipoteca, el de la empresa y el tuyo: a veces se repiten y a veces dejan un hueco.", "Primero, lo que te hundiría: quedarte sin ingresos, una invalidez o que falte quien trae el dinero a casa.", "Casi todos se renuevan solos cada año. Si quieres cambiar, avisa por escrito al menos un mes antes de que venza."]}], "tools": [{"label": "Escucha: seguros explicados en la radio", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/podcasts"}]}, "ahorro": {"cheer": "Empieza tu vida financiera. Este es el paso que más te va a enseñar: dedícale un rato tranquilo.", "why": "De lo que ahorras sale todo lo demás: el colchón, las metas y la jubilación. Apuntar en qué se va el dinero no es para regañarte. Es para que lo decidas tú, y no la costumbre.", "lessons": [{"title": "Cuatro trucos para ahorrar más sin vivir peor", "points": ["Págate primero: programa una transferencia a otra cuenta el mismo día que cobras. Así el ahorro no depende de la fuerza de voluntad.", "El colchón, lo primero: entre 3 y 6 meses de gastos, en una cuenta aparte que no se toca.", "Una vez al año, repasa lo que se cobra solo: suscripciones, móvil, luz y seguros. Quita lo que no uses y pide precio de lo demás.", "Lo que se paga una vez al año (IBI, seguro del coche, vacaciones), divídelo entre 12 y apártalo cada mes. Deja de ser un susto."]}], "tools": [{"label": "Haz tu presupuesto completo", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mipresupuesto"}, {"label": "Cuánto ahorras si quitas un capricho", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mis-caprichos"}]}, "deudas": {"cheer": "Mirar las deudas de frente quita más miedo del que da.", "why": "No toda la deuda es mala. Aquí ves cuánto pesa la tuya, cuánto te cuesta y si te conviene quitártela antes o usar ese dinero para otra cosa.", "lessons": [{"title": "Deuda buena y deuda mala", "points": ["Buena: paga algo que dura más que el préstamo o que te ayuda a ganar más, como una casa, unos estudios o tu negocio. Y la cuota se lleva con holgura.", "Mala: paga algo que ya se ha gastado cuando todavía lo debes, como unas vacaciones o la compra del mes con la tarjeta a plazos. Suele ser la más cara.", "Una guía: mejor que todas las cuotas juntas no pasen del 30 % de lo que entra en casa. Por encima del 40 % pesan demasiado."]}, {"title": "¿Me conviene amortizar? Cinco preguntas", "points": ["¿Tienes ya tu colchón? Si no, va antes: el dinero que metes en un préstamo no vuelve si lo necesitas.", "¿Cuál es tu deuda más cara? Se empieza por esa, aunque sea la más pequeña.", "¿Qué te daría ese dinero si no amortizas? Si la deuda te cuesta más de lo que razonablemente rinde tu ahorro, quitártela es lo más seguro.", "¿Hay comisión por adelantar dinero? Está en tu contrato.", "¿Compraste tu casa antes de 2013? Puede que la hipoteca te ahorre impuestos: compruébalo antes de adelantar nada."]}], "tools": [{"label": "Simula adelantar dinero de tu hipoteca", "source": "Banco de España", "url": "https://clientebancario.bde.es/pcb/es/menu-horizontal/podemosayudarte/simuladores/simulador_amortizacion_anticipada_prestamo.html"}, {"label": "¿Me pesan demasiado las deudas?", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mis-deudas"}]}, "preocupaciones": {"cheer": "Deja la calculadora un momento. Hablemos de ti.", "why": "Un buen plan empieza por lo que te quita el sueño, y no por un producto. Ponlo en orden y tu asesor empezará por ahí.", "lessons": [{"title": "Ponerle nombre ya ayuda", "points": ["Una preocupación con nombre se puede calcular: cuánto haría falta, para cuándo y qué tienes ya.", "Si vives en pareja, ordenad la lista cada uno por su lado y comparad. Suele salir una conversación muy buena."]}], "tools": []}, "metas": {"cheer": "Y ahora lo bonito: ¿para qué quieres el dinero?", "why": "Una ilusión con fecha y precio se convierte en un plan. La fecha importa mucho, porque decide dónde conviene guardar ese dinero.", "lessons": [{"title": "El plazo manda", "points": ["Menos de 3 años: dinero seguro y a mano. No debería depender de la bolsa.", "Entre 3 y 10 años: se puede aceptar algún vaivén, con cabeza.", "Más de 10 años: hay tiempo para superar una mala racha.", "Un cajón para cada meta. Muchas apps de banco dejan crear huchas con nombre: verlas crecer anima."]}], "tools": [{"label": "Cuánto apartar al mes para tu meta", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mis-objetivos"}]}, "riesgo": {"cheer": "Cinco preguntas, sin respuestas buenas ni malas.", "why": "Toda inversión sube y baja. Saber cómo te lo tomas evita un error muy caro: vender con miedo en el peor momento.", "lessons": [{"title": "Qué es de verdad el riesgo", "points": ["No es solo perder dinero. También es no llegar a tu meta, o que los precios se coman lo ahorrado.", "Lo que puede dar más también se mueve más. Si alguien te promete mucho y sin riesgo, desconfía.", "Una cosa es lo que aguantas y otra lo que te puedes permitir. Tu asesor mira las dos."]}], "tools": [{"label": "Escucha: las trampas mentales con el dinero", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/podcasts"}]}, "cartera": {"cheer": "Queda poco. Vamos a ver tu dinero todo junto.", "why": "Verlo reunido, quizá por primera vez, te dice si está todo en el mismo sitio y si cada parte cumple su función: el día a día, tus metas o tu futuro.", "lessons": [{"title": "Diversificar, explicado fácil", "points": ["Es no poner todos los huevos en la misma cesta. Si una parte va mal, las otras sostienen.", "Tener cinco fondos no es diversificar si los cinco compran lo mismo.", "El dinero parado en la cuenta no baja, pero cada año compra un poco menos.", "Mira los costes: lo que pagas en comisiones cada año sale de lo que ganas."]}], "tools": [{"label": "Ahorrar o invertir: en qué se diferencian", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/c-mo-invertir-tu-dinero"}, {"label": "Guías para aprender a invertir", "source": "Finect. Usa la parte de aprender; también compara productos", "url": "https://www.finect.com/guias"}]}, "jubilacion": {"cheer": "Último esfuerzo. Tu yo de mañana te lo va a agradecer.", "why": "Saber hoy qué pensión te espera te da lo más valioso que hay para completarla: tiempo. Cuanto antes se mira, menos cuesta.", "lessons": [{"title": "El interés compuesto: tu dinero trabaja contigo", "points": ["Lo que ganas se queda dentro y también gana. Al principio casi no se nota; con los años, mucho.", "Por eso importa más empezar pronto que empezar con mucho.", "Un plan de pensiones ahorra impuestos hoy, pero los pagas cuando lo cobras. Es aplazarlos, no librarse de ellos.", "Simula tu pensión cada dos o tres años en la web de la Seguridad Social: verás cómo cambia."]}], "tools": [{"label": "Calculadora de jubilación", "source": "Finanzas para todos (Banco de España y CNMV)", "url": "https://www.finanzasparatodos.es/herramientas/mi-jubilacion"}, {"label": "Seminarios: un plan B para tu pensión", "source": "Asociación de Educadores y Planificadores Financieros", "url": "https://aepfinancieros.org/"}]}}, "leccion_deuda": {"HIPOTECA_HABITUAL": ["Suele ser deuda buena", "Paga algo que dura y que usas cada día. Lo importante es que la cuota no te ahogue."], "HIPOTECA_OTRA": ["Depende", "Es buena si el inmueble se paga solo, por ejemplo con el alquiler. Si no, sale dinero de casa cada mes."], "PERSONAL": ["Depende", "¿Para qué fue? Unos estudios o una reforma necesaria no son lo mismo que unas vacaciones."], "COCHE": ["Depende", "Un coche pierde valor cada año. Si lo necesitas para trabajar tiene sentido, con una cuota pequeña y un plazo corto."], "TARJETA": ["Suele ser deuda mala", "Suele ser la más cara de todas. Si puedes, es la primera que conviene quitarse."], "OTRO": ["Depende", "Mira dos cosas: qué interés pagas y si lo que compraste sigue ahí."]}, "acciones": {"TARJETA": "Pregunta a tu banco cuánto costaría liquidar la tarjeta o la compra a plazos. Suele ser tu deuda más cara.", "GASTA_DE_MAS": "Apunta todo lo que gastas durante un mes. Solo con verlo ya se decide distinto.", "COLCHON": "Abre una hucha aparte para tu colchón y empieza a llenarla, aunque sea poco a poco.", "TRANSFERENCIA": "Programa una transferencia automática a tu ahorro para el día que cobras.", "PAREJA": "Hablad de registrar vuestra pareja: sin inscribirla no hay pensión de viudedad.", "VIDA_LABORAL": "Pide tu informe de vida laboral. Es gratis y dice cuánto llevas cotizado.", "RECIBOS": "Repasa los recibos que se cobran solos y quita uno que no uses.", "REVISION": "Pon una fecha fija al año para repasar tu dinero. Hoy es una buena."}, "referencias": {"cuotas_bien": 30, "cuotas_alto": 40, "colchon_min": 3, "colchon_max": 6, "inflacion": 2, "corto": 3, "largo": 10}, "deudas": [["hipoteca", "Hipoteca"], ["otros_prestamos", "Otros préstamos, financiaciones o tarjetas a plazos"]], "seguros": [["vida", "Seguro de vida (también el de la hipoteca)"], ["accidentes_baja", "Accidentes, invalidez o baja laboral"], ["empresa", "Algún seguro que me paga la empresa o el convenio"], ["hogar", "Hogar"], ["coche", "Coche o moto"], ["salud", "Salud"], ["decesos", "Decesos"]], "gastos": [["VIVIENDA", "Casa", "alquiler, comunidad, IBI, reparaciones (sin la hipoteca)"], ["SUMINISTROS", "Luz, agua, gas, internet y móvil", ""], ["ALIMENTACION", "Supermercado y droguería", ""], ["TRANSPORTE", "Transporte", "gasolina, transporte público, parking, taller, ITV"], ["EDUCACION", "Hijos y estudios", "colegio, guardería, extraescolares, libros"], ["SALUD", "Salud", "farmacia, dentista, gafas"], ["SEGUROS", "Seguros", "hogar, coche, salud, vida… los que se pagan en casa"], ["OCIO", "Ocio y vacaciones", "restaurantes, viajes, suscripciones, deporte"], ["CUIDADOS", "Cuidados", "ayuda en casa, mayores a tu cargo"], ["OTROS", "Otros", "ropa, regalos, mascotas, peluquería"]], "usos": [["HABITUAL", "Vivienda habitual"], ["SEGUNDA", "Segunda residencia"], ["ALQUILADA", "Alquilada a otros"], ["VACIA", "Vacía"], ["CEDIDA", "Cedida a un familiar"], ["LOCAL", "Local, garaje o terreno"]], "vehiculos": [["COCHE", "Coche"], ["MOTO", "Moto"], ["OTRO", "Otro vehículo"]], "prestamos": [["HIPOTECA_HABITUAL", "Hipoteca de la vivienda habitual"], ["HIPOTECA_OTRA", "Hipoteca de otro inmueble"], ["PERSONAL", "Préstamo personal"], ["COCHE", "Préstamo del coche"], ["TARJETA", "Tarjeta o compra a plazos"], ["OTRO", "Otra deuda"]], "enlaces": {"vida_laboral": "https://portal.seg-social.gob.es/wps/portal/importass/importass/", "simulador_jubilacion": "https://portal.seg-social.gob.es/wps/portal/importass/importass/"}, "contacto": {"email": "hola@vivin.es"}, "version": "2026-12-28.2", "buzon": {"url": "https://izggfemhmuqyjpzgipkp.supabase.co", "clave": "sb_publishable_fHunN5AXBEz_hayAzqa_bw_c2c-KHxL"}, "quien": [["EMPRESA", "La propia empresa"], ["GESTORIA", "La gestoría"], ["DIRECCION_FINANCIERA", "La dirección financiera"]], "uso_ahorro": [["ACUMULAR", "Que crezca, para usarlo más adelante"], ["MIXTO", "Un poco de cada: que crezca una parte y otra me dé un ingreso"], ["COBRAR", "Que me dé un ingreso periódico y vivir mejor ya"]], "riesgo": [{"clave": "horizonte", "texto": "¿Cuánto tiempo podrías dejar invertido el dinero que no necesitas?", "opciones": ["Menos de 3 años", "Entre 3 y 8 años", "Más de 8 años"]}, {"clave": "objetivo", "texto": "¿Qué buscas sobre todo con tu dinero?", "opciones": ["Conservarlo", "Que crezca moderadamente", "Que crezca aunque haya altibajos"]}, {"clave": "reaccion_caida", "texto": "Si tu inversión bajara un 20 % en un año, ¿qué harías?", "opciones": ["Vender", "Esperar", "Aprovechar para invertir más"]}, {"clave": "perdida_maxima", "texto": "¿Qué pérdida máxima en un año podrías llevar con tranquilidad?", "opciones": ["Ninguna o casi ninguna", "Hasta un 10 %", "Más de un 10 %"]}, {"clave": "experiencia", "texto": "¿Has invertido antes en fondos, acciones o planes?", "opciones": ["Nunca", "Alguna vez", "Habitualmente"]}]};
 
 // ------------------------------------------------------------------ estado
 // Enlace personal: «#referencia.invitación». Sin invitación, el envío es por fichero.
@@ -157,7 +204,8 @@ const YEAR = new Date().getFullYear();
 const BLANK = { consent: false, titular: {}, relacion: "", pareja: {}, comunidad: "", hijos: "", hijosN: [],
   trabajo: { titular: {}, pareja: {} }, negocio: {}, patrimonio: {}, deudas: {}, seguros: {},
   inmuebles: [], vehiculos: [], prestamos: [],
-  gasto: "", presu: {}, jub: {}, metas: [], sinMetas: false, riesgo: {}, usoAhorro: "", renta: {}, inquietudes: [], inquietudOtra: "", comentario: "" };
+  gasto: "", presu: {}, jub: {}, metas: [], sinMetas: false, riesgo: {}, usoAhorro: "", renta: {}, inquietudes: [], inquietudOtra: "",
+  cartera: {}, cuotas: "", ahorroActual: "", amortizar: "", aprender: [], comentario: "" };
 let S = JSON.parse(JSON.stringify(BLANK));
 try {
   const saved = JSON.parse(localStorage.getItem(KEY) || "null");
@@ -351,18 +399,156 @@ function hasBusiness() {
     (hasPartner() && ["AUTONOMO", "SOCIEDAD"].indexOf(S.trabajo.pareja.situacion) >= 0);
 }
 
+// ------------------------------------------------------------------ guía de cada paso
+// «Para qué sirve», trucos y herramientas: los textos vienen de intake/form_guide.py.
+const REFS = CONFIG.referencias;
+const MONEY_KEYS = ["cuentas", "inversiones", "planes"];
+function why(id) {
+  const g = CONFIG.guia[id];
+  return h("div", null, h("p", { class: "cheer", text: g.cheer }),
+    h("div", { class: "why" }, h("p", { class: "tagline", text: "Para qué sirve este paso" }), h("p", { text: g.why })));
+}
+function learn(id) {
+  const box = h("div");
+  CONFIG.guia[id].lessons.forEach(function (l) {
+    const ul = h("ul");
+    l.points.forEach(function (t) { ul.append(h("li", { text: t })); });
+    box.append(h("details", { class: "learn" }, h("summary", null, h("span", null, h("small", { text: "Aprende en un minuto" }), h("b", { text: l.title }))), ul));
+  });
+  return box;
+}
+function tools(id) {
+  const list = CONFIG.guia[id].tools;
+  if (!list.length) return null;
+  const box = h("div", { class: "more" }, h("p", { class: "tagline", text: "Si quieres ir más allá" }));
+  list.forEach(function (t) {
+    box.append(h("a", { href: t.url, target: "_blank", rel: "noopener" }, h("b", { text: t.label }), h("small", { text: "Gratis · " + t.source })));
+  });
+  return box;
+}
+// Tarjeta «Pruébalo»: una cuenta que se hace en el teléfono y no se envía a nadie.
+function tryIt(title, hint, fields, compute) {
+  const out = h("div", { class: "result", "aria-live": "polite" });
+  const values = {};
+  function run() { out.replaceChildren(); compute(values, out); out.hidden = !out.childNodes.length; }
+  const box = h("div", { class: "card try" }, h("p", { class: "tagline", text: "Pruébalo" }), h("p", { class: "q", text: title }), hint ? h("p", { class: "hint", text: hint }) : null);
+  fields.forEach(function (f) {
+    values[f.key] = f.value;
+    box.append(h("label", { class: "f", text: f.label, for: "try-" + f.key + title.length }));
+    let el;
+    if (f.options) {
+      el = h("select", { onchange: function () { values[f.key] = el.value; run(); } });
+      f.options.forEach(function (o) { el.append(h("option", { value: o[0], text: o[1] })); });
+    } else {
+      el = h("input", { type: "text", autocomplete: "off", inputmode: "decimal", placeholder: f.placeholder || "" });
+      el.addEventListener("input", function () { values[f.key] = el.value; run(); });
+    }
+    el.id = "try-" + f.key + title.length;
+    el.value = f.value;
+    box.append(el);
+  });
+  box.append(out);
+  run();
+  return box;
+}
+function line(textValue, strong) { return h("p", null, strong ? h("b", { text: textValue }) : textValue); }
+function note(textValue) { return h("p", { class: "hint", text: textValue }); }
+
+// ------------------------------------------------------------------ cuentas de las calculadoras
+const CALC = {
+  // Lo que cuesta al año algo que se repite cada semana.
+  habit: function (amount, perWeek) { return amount * perWeek * 52; },
+  // Aportando todos los meses, con el interés al final de cada año (como CALC-064 del motor).
+  compound: function (monthly, rate, years) {
+    if (years <= 0) return 0;
+    return rate ? monthly * 12 * (Math.pow(1 + rate, years) - 1) / rate : monthly * 12 * years;
+  },
+  // Cuotas que faltan e intereses que se pagarán. null si la cuota no llega a cubrir el interés.
+  payoff: function (pending, ratePct, payment) {
+    const i = ratePct / 1200;
+    if (!(pending > 0) || !(payment > pending * i)) return null;
+    let left = pending, months = 0, interest = 0;
+    while (left > 0.005 && months < 1200) {
+      const cost = left * i;
+      interest += cost;
+      left = left + cost - Math.min(payment, left + cost);
+      months += 1;
+    }
+    return { months: months, interest: interest };
+  },
+  // Lo que se podrá comprar dentro de unos años con un dinero que no se mueve.
+  idle: function (amount, inflationPct, years) { return amount / Math.pow(1 + inflationPct / 100, years); },
+};
+window.vivinCalc = CALC;   // para comprobar las cuentas en las pruebas
+
+function pct(part, whole) { return whole > 0 ? Math.round(part * 100 / whole) : 0; }
+function span(months) {
+  const y = Math.floor(months / 12), m = months % 12, out = [];
+  if (y) out.push(y + (y === 1 ? " año" : " años"));
+  if (m) out.push(m + (m === 1 ? " mes" : " meses"));
+  return out.join(" y ") || "menos de un mes";
+}
+function hasLoans() { return S.deudas.hipoteca === "si" || S.deudas.otros_prestamos === "si"; }
+function loansTyped() { return hasLoans() ? S.prestamos.filter(function (x) { return x && x.tipo; }) : []; }
+// Cuotas al mes: las de cada préstamo si están escritas; si no, el total apuntado en el ahorro.
+function payments() {
+  const each = loansTyped().reduce(function (n, x) { return n + euros(x.cuota); }, 0);
+  if (each) return each;
+  return S.deudas.hipoteca === "no" && S.deudas.otros_prestamos === "no" ? 0 : euros(S.cuotas);
+}
+function spending() { return budgetMonthly() || euros(S.gasto); }
+// Lo que queda al mes con lo apuntado; null si falta el ingreso o el gasto.
+function leftover() {
+  const inc = incomeMonthly().total, spent = spending();
+  return inc && spent ? inc - spent - payments() : null;
+}
+function holdings() {
+  return CONFIG.cartera.filter(function (c) { return (S.patrimonio || {})[c[2]] === "si" && euros((S.cartera || {})[c[0]]) > 0; })
+    .map(function (c) { return { key: c[0], label: c[1], amount: euros(S.cartera[c[0]]) }; });
+}
+// Meses que se aguantaría con el dinero de las cuentas; null si falta algún dato.
+function cushionMonths() {
+  const cash = holdings().filter(function (x) { return x.key === "CUENTAS"; })[0];
+  const need = spending() + payments();
+  return cash && spending() ? cash.amount / need : null;
+}
+function ageNow() {
+  const b = S.titular || {}, y = num(b.anio), m = num(b.mes);
+  return y ? YEAR - y - (m && m > new Date().getMonth() + 1 ? 1 : 0) : null;
+}
+function yearsToRetire() {
+  const a = ageNow(), r = num((S.trabajo.titular || {}).edad);
+  return a && r && r > a ? r - a : null;
+}
+function months(n) { return n < 1 ? "menos de un mes" : Math.floor(n) === 1 ? "1 mes" : Math.floor(n) + " meses"; }
+
+// ------------------------------------------------------------------ pasos
+const PARTS = ["Quién eres", "Qué tienes y cómo lo tienes", "Tu vida financiera"];
 const STEPS = [
-  { title: "Vamos a preparar tu estudio", draw: function (el) {
-      el.append(h("p", { class: "lead", text: "Queremos conoceros lo mejor posible y que os lleve el menor tiempo posible. Son unos diez minutos: casi todo se contesta con un toque o con una foto, y en cualquier pregunta puedes decir «no lo sé»: tu asesor lo dejará pendiente." }));
-      el.append(card(h("p", { class: "q", text: "Ahórrate escribir: manda capturas" }),
-        h("p", { text: "Nos ayudamos de inteligencia artificial para leer lo que nos mandas. Así que, en vez de teclear cifras, puedes hacer capturas de pantalla de la app del banco, de tus seguros o de la nómina, o fotos de los papeles, y nosotros sacamos los datos." }),
-        h("p", { class: "hint", text: "Tu asesor revisa siempre lo que se anota antes de usarlo en tu estudio." })));
-      el.append(card(h("p", { class: "q", text: "Te ayudará tener a mano" }),
-        h("ul", { class: "next-steps" },
-          h("li", { text: "La app de tu banco (saldos, fondos, planes y gastos del mes)." }),
-          h("li", { text: "La última nómina o el recibo de autónomos." }),
-          h("li", { text: "Los papeles de tus seguros y de la hipoteca, si tenéis." })),
+  { id: "inicio", title: "Vamos a entender tu dinero, juntos", draw: function (el) {
+      el.append(h("p", { text: "En VIVIN queremos que la educación financiera llegue a todo el mundo. Por eso en cada paso te contamos para qué sirve lo que preguntamos, te damos trucos que puedes usar hoy mismo y te ayudamos a hacer tus propias cuentas." }));
+      el.append(card(h("p", { class: "q", text: "Lo que te llevas al terminar" }),
+        h("ul", { class: "ticks" },
+          h("li", { text: "Cuánto puedes ahorrar de verdad y en qué se va el dinero." }),
+          h("li", { text: "Si tus deudas pesan mucho o poco, y cuáles conviene quitarse antes." }),
+          h("li", { text: "Cómo está repartido lo que tienes." }),
+          h("li", { text: "Un resumen tuyo al momento, antes de hablar con nadie." }))));
+      const parts = h("ol", { class: "parts" });
+      [[PARTS[0], "Tú, los tuyos y tu trabajo."], [PARTS[1], "Casa, coche y seguros."],
+       [PARTS[2], "Ahorro, deudas, metas, riesgo, cartera y jubilación."]].forEach(function (x) {
+        parts.append(h("li", null, h("b", { text: x[0] }), h("span", { text: x[1] }))); });
+      el.append(card(h("p", { class: "q", text: "Tres partes, a tu ritmo" }), parts,
         h("p", { class: "hint", text: "Puedes dejarlo a medias y seguir otro día desde este mismo enlace: tus respuestas y tus fotos se quedan guardadas en este teléfono." })));
+      el.append(card(h("p", { class: "q", text: "Hazlo con calma y con sinceridad" }),
+        h("p", { text: "Aquí nadie te juzga. Cuanto más real sea lo que pongas, más te servirá tu estudio. Y si algo no lo sabes, «no lo sé» también es una buena respuesta: tu asesor lo mirará contigo." })));
+      el.append(card(h("p", { class: "q", text: "Ahórrate escribir: manda capturas" }),
+        h("p", { text: "Nos ayudamos de inteligencia artificial para leer lo que nos mandas. En vez de teclear cifras, puedes hacer capturas de la app del banco, de tus seguros o de la nómina, o fotos de los papeles, y nosotros sacamos los datos." }),
+        h("p", { class: "hint", text: "Tu asesor revisa siempre lo que se anota antes de usarlo en tu estudio." }),
+        h("details", { class: "plain" }, h("summary", { text: "Qué conviene tener a mano" }),
+          h("ul", { class: "next-steps" },
+            h("li", { text: "La app de tu banco (saldos, fondos, planes y gastos del mes)." }),
+            h("li", { text: "La última nómina o el recibo de autónomos." }),
+            h("li", { text: "Los papeles de tus seguros y de la hipoteca, si tienes." })))));
       if (CONFIG.consent.prueba) el.append(h("div", { class: "banner", text: "Versión de prueba: el texto de consentimiento está pendiente de VIVIN. No enviar a clientes." }));
       el.append(card(
         h("p", { class: "q", text: DIRECT ? "Tú decides cuándo se envía" : "Tus datos se quedan en tu teléfono" }),
@@ -371,16 +557,18 @@ const STEPS = [
       const box = h("input", { type: "checkbox", id: "consent", checked: !!S.consent,
         onchange: function () { set("consent", box.checked); nav(); } });
       el.append(card(h("p", { class: "q", text: "Antes de empezar" }),
-        h("div", { class: "consent", text: CONFIG.consent.texto }),
+        h("div", { class: "consent", tabindex: "0", text: CONFIG.consent.texto }),
         h("label", { class: "check", for: "consent" }, box, h("span", { text: "He leído lo anterior y estoy de acuerdo." }))));
       el.append(h("p", { class: "hint", text: "Versión " + CONFIG.version }));
     }, ready: function () { return !!S.consent; } },
 
-  { title: "Quiénes sois en casa", draw: function (el) {
+  { id: "familia", part: 0, title: "Tú y los tuyos", draw: function (el) {
+      el.append(why("familia"), learn("familia"));
       el.append(card(q("¿Cuándo naciste?", "Basta el mes y el año."), birth("titular", YEAR - 18, YEAR - 100)));
       el.append(card(q("¿Vives en pareja?"), pills("relacion", CONFIG.relaciones, { col: true, rerender: true }),
-        hasPartner() ? h("div", null, h("label", { class: "f", text: "Nacimiento de tu pareja" }), birth("pareja", YEAR - 18, YEAR - 100)) : null));
-      el.append(card(q("¿En qué comunidad autónoma vivís?", "Solo la comunidad, no la dirección. Sirve para calcular los impuestos de las pensiones."),
+        hasPartner() ? h("div", null, h("label", { class: "f", text: "Nacimiento de tu pareja" }), birth("pareja", YEAR - 18, YEAR - 100),
+          h("p", { class: "hint", text: "A partir de aquí, cuenta lo de los dos." })) : null));
+      el.append(card(q("¿En qué comunidad autónoma vives?", "Solo la comunidad, no la dirección. Los impuestos cambian de una a otra."),
         select("comunidad", CONFIG.comunidades, "Elige la comunidad…")));
       const kids = h("div");
       function drawKids() {
@@ -397,17 +585,20 @@ const STEPS = [
       }
       const kidPills = pills("hijos", [["si", "Sí"], ["no", "No"]]);
       kidPills.addEventListener("change", function () { if (S.hijos === "si" && !S.hijosN.length) { S.hijosN.push({}); save(); } drawKids(); });
-      el.append(card(q("¿Tenéis hijos u otras personas a vuestro cargo?"), kidPills, kids));
+      el.append(card(q("¿Tienes hijos u otras personas a tu cargo?"), kidPills, kids));
       drawKids();
+      el.append(tools("familia"));
     } },
 
-  { title: "De qué vivís", draw: function (el) {
+  { id: "trabajo", part: 0, title: "Tu trabajo y lo que entra", draw: function (el) {
+      el.append(why("trabajo"), learn("trabajo"));
+      el.append(photoBox("nomina", "Lo más fácil: foto de la última nómina o del recibo de autónomos", "Una de cada persona que trabaje en casa. Vale una captura de pantalla. Si la mandas, no hace falta que escribas lo que cobras."));
       const people = [["titular", "Tú"]];
       if (hasPartner()) people.push(["pareja", "Tu pareja"]);
       people.forEach(function (p) {
         const me = p[0] === "titular", base = "trabajo." + p[0];
         const sit = (S.trabajo[p[0]] || {}).situacion || "";
-        const earns = INCOME_SITUATIONS.indexOf(sit) >= 0, works = WORK_SITUATIONS.indexOf(sit) >= 0;
+        const earns = INCOME_SITUATIONS.indexOf(sit) >= 0;
         const own = ["AUTONOMO", "SOCIEDAD", "MUTUALISTA"].indexOf(sit) >= 0;
         el.append(card(q(me ? "¿Cuál es tu situación de trabajo?" : "¿Y la de tu pareja?"),
           (function () { const s = select(base + ".situacion", CONFIG.trabajo); s.addEventListener("change", render); return s; })(),
@@ -416,20 +607,10 @@ const STEPS = [
               : own ? (me ? "¿Cuánto cobras al mes, neto, de media?" : "¿Cuánto cobra al mes, neto, de media?")
               : (me ? "¿Cuánto cobras al mes, neto?" : "¿Cuánto cobra al mes, neto?") }),
             own ? h("p", { class: "hint", text: "Lo que llega a casa cada mes, ya pagados la cuota de autónomos y los impuestos. Aproximado vale." }) : null,
-            money(base + ".neto", "Aproximado vale, o manda la nómina abajo"),
+            money(base + ".neto", "Aproximado vale, o manda la nómina"),
             own ? null : h("div", null, h("label", { class: "f", text: "¿En cuántas pagas?" }),
-              pills(base + ".pagas", [["12", "12"], ["14", "14"], ["", "No lo sé"]]))) : null,
-          works ? h("div", null,
-            h("label", { class: "f", text: me ? "¿En qué año empezaste a trabajar?" : "¿En qué año empezó a trabajar?" }),
-            select(base + ".inicio", years(YEAR, YEAR - 60), "No lo recuerdo"),
-            h("label", { class: "f", text: "¿A qué edad " + (me ? "te gustaría jubilarte" : "le gustaría jubilarse") + "? (si lo habéis pensado)" }),
-            select(base + ".edad", years(75, 55).reverse(), "No lo sé todavía")) : null));
+              pills(base + ".pagas", [["12", "12"], ["14", "14"], ["", "No lo sé"]]))) : null));
       });
-      el.append(photoBox("nomina", "Foto de la última nómina o del recibo de autónomos", "Una de cada uno. Vale una captura de pantalla. Si la mandas, no hace falta que pongas lo que cobras."));
-      el.append(photoBox("vida_laboral", "Si puedes: tu informe de vida laboral",
-        "Opcional, pero ayuda mucho a calcular el paro, la baja y la jubilación. Se descarga gratis en la web Import@ss de la Seguridad Social, con Cl@ve, certificado digital o un SMS al móvil; si no sabes cómo, tu asesor te lo explica."));
-      el.append(h("p", null, h("a", { class: "btn ghost small", href: CONFIG.enlaces.vida_laboral, target: "_blank", rel: "noopener",
-        text: "Ir a la web para pedir el informe" })));
       const onlyFreelance = hasBusiness() && ["SOCIEDAD"].indexOf(S.trabajo.titular.situacion) < 0 &&
         !(hasPartner() && S.trabajo.pareja.situacion === "SOCIEDAD");
       if (onlyFreelance) {
@@ -445,33 +626,29 @@ const STEPS = [
         el.append(card(q("¿Cuánto paga el negocio cada mes aunque tú no trabajes?",
           "Alquiler del local, sueldos de empleados, préstamos o leasing del negocio, gestoría… Sin tu cuota de autónomo. Si estuvieras de baja, esto seguiría pagándose."),
           h("label", { class: "f", text: "Gastos fijos al mes (aproximado)" }), money("negocio.costes")));
-        el.append(card(q("¿Qué parte de la tesorería del negocio queréis poner a trabajar?",
-          "Esa cifra la decide quien conoce la caja: tú, tu gestoría o tu dirección financiera. Si aún no la tenéis, déjalo en blanco."),
-          h("label", { class: "f", text: "Importe que queréis destinar" }), money("negocio.importe"),
-          h("label", { class: "f", text: "Mínimo que queréis mantener en la cuenta (opcional)" }), money("negocio.minimo"),
+        el.append(card(q("¿Qué parte de la tesorería del negocio quieres poner a trabajar?",
+          "Esa cifra la decide quien conoce la caja: tú, tu gestoría o tu dirección financiera. Si aún no la tienes, déjalo en blanco."),
+          h("label", { class: "f", text: "Importe que quieres destinar" }), money("negocio.importe"),
+          h("label", { class: "f", text: "Mínimo que quieres mantener en la cuenta (opcional)" }), money("negocio.minimo"),
           h("label", { class: "f", text: "¿Quién ha fijado la cifra?" }), select("negocio.quien", CONFIG.quien, "Elige…")));
       }
     } },
 
-  { title: "Lo que tenéis y lo que debéis", draw: function (el) {
-      const assets = card(h("p", { class: "q", text: "¿Tenéis…?" }));
-      // Una foto aparte de cada fondo y de cada plan (DP-45): así cada documento llega con su nombre.
-      const funds = photoBox("inversiones", "Extracto de cada fondo o inversión",
-        "El último extracto o una captura de la app con el valor de hoy. Una foto por fondo.");
-      const deposits = photoBox("depositos", "Si tenéis depósitos a plazo: la ficha de cada uno",
-        "Que se vea el importe, el interés y la fecha de vencimiento. Está en la app del banco, entrando en el depósito. Si no tenéis depósitos, déjalo vacío.");
-      const plans = photoBox("planes", "Extracto de cada plan de pensiones o seguro de ahorro",
-        "El último extracto o el certificado anual: ahí sale lo acumulado. En los seguros de ahorro, si sale el «valor de rescate», mejor.");
-      const homes = h("div", null, h("h2", { text: "Vuestros inmuebles" }),
+  { id: "bienes", part: 1, title: "Lo que tienes y cómo lo tienes", draw: function (el) {
+      el.append(why("bienes"), learn("bienes"));
+      const assets = card(h("p", { class: "q", text: "¿Tienes…?" }));
+      const owners = CONFIG.titulares.map(function (o) { return [o[0], hasPartner() ? o[1] : o[2]]; }).filter(function (o) { return o[1]; });
+      const homes = h("div", null, h("h2", { text: "Tus inmuebles" }),
         h("p", { class: "hint", text: "Uno por cada vivienda, local, garaje o terreno. El valor, aproximado; si no lo sabes, déjalo en blanco." }),
         listEditor("inmuebles", "Inmueble", 10, function (c, base, item, redraw) {
-          c.append(h("label", { class: "f", text: "¿Para qué lo usáis?" }));
+          c.append(h("label", { class: "f", text: "¿Para qué lo usas?" }));
           const sel = select(base + ".uso", CONFIG.usos, "Elige…");
           sel.addEventListener("change", redraw);
-          c.append(sel, h("label", { class: "f", text: "Valor aproximado" }), money(base + ".valor"));
-          if (item.uso === "ALQUILADA") c.append(h("label", { class: "f", text: "¿Cuánto cobráis de alquiler al mes?" }), money(base + ".renta"));
+          c.append(sel, h("label", { class: "f", text: "¿A nombre de quién está?" }), pills(base + ".titular", owners),
+            h("label", { class: "f", text: "Valor aproximado" }), money(base + ".valor"));
+          if (item.uso === "ALQUILADA") c.append(h("label", { class: "f", text: "¿Cuánto cobras de alquiler al mes?" }), money(base + ".renta"));
         }));
-      const cars = h("div", null, h("h2", { text: "Vuestros vehículos" }),
+      const cars = h("div", null, h("h2", { text: "Tus vehículos" }),
         listEditor("vehiculos", "Vehículo", 6, function (c, base) {
           c.append(pills(base + ".tipo", CONFIG.vehiculos),
             h("label", { class: "f", text: "Año de compra (o de matriculación)" }), select(base + ".anio", years(YEAR, YEAR - 40), "No lo sé"),
@@ -481,85 +658,149 @@ const STEPS = [
         const p = S.patrimonio || {};
         homes.hidden = p.vivienda !== "si" && p.otros_inmuebles !== "si";
         cars.hidden = p.vehiculos !== "si";
-        funds.hidden = (S.patrimonio || {}).inversiones !== "si";
-        deposits.hidden = (S.patrimonio || {}).cuentas !== "si";
-        plans.hidden = (S.patrimonio || {}).planes !== "si";
       }
-      CONFIG.patrimonio.forEach(function (o) { assets.append(tri("patrimonio." + o[0], o[1], sync)); });
-      el.append(assets, homes, cars);
-      el.append(photoBox("banco", "Foto del saldo de cada cuenta, o la «posición global» de cada banco",
-        "Es la pantalla donde se ven juntos cuentas, depósitos, fondos y planes. No hace falta teclear ningún saldo."));
-      el.append(deposits, funds, plans);
+      CONFIG.patrimonio.forEach(function (o) { if (MONEY_KEYS.indexOf(o[0]) < 0) assets.append(tri("patrimonio." + o[0], o[1], sync)); });
+      el.append(assets, homes, cars, note("El dinero (cuentas, fondos, planes) lo vemos más adelante, todo junto, en «Cómo está repartido tu dinero»."));
       sync();
-      const debts = card(h("p", { class: "q", text: "¿Y debéis algo?" }));
-      const loans = h("div");
-      function drawLoans() {
-        loans.replaceChildren();
-        if (S.deudas.hipoteca !== "si" && S.deudas.otros_prestamos !== "si") return;
-        loans.append(photoBox("prestamos", "Foto de la ficha de la hipoteca o de cada préstamo",
-          "Que se vea lo que queda por pagar, la cuota y la fecha de fin."));
-        loans.append(h("p", { class: "q", text: "O escríbelo tú" }),
-          h("p", { class: "hint", text: "Lo que sepas; lo demás déjalo en blanco. Está en la app del banco, entrando en el préstamo." }),
-          listEditor("prestamos", "Préstamo", 8, function (c, base) {
-            c.append(select(base + ".tipo", CONFIG.prestamos, "¿Qué es?"),
-              h("label", { class: "f", text: "Cuota al mes" }), money(base + ".cuota"),
-              h("label", { class: "f", text: "Lo que queda por pagar" }), money(base + ".pendiente"),
-              h("label", { class: "f", text: "Última cuota (mes y año)" }),
-              h("div", { class: "row" }, select(base + ".fin.mes", MONTHS, "Mes"), select(base + ".fin.anio", years(YEAR + 40, YEAR), "Año")),
-              h("label", { class: "f", text: "Interés (%)" }), text(base + ".interes", { inputmode: "decimal", placeholder: "Por ejemplo 2,5" }),
-              h("label", { class: "f", text: "¿El interés es fijo o variable?" }), pills(base + ".tipo_interes", [["FIJO", "Fijo"], ["VARIABLE", "Variable"], ["MIXTO", "Mixto"], ["", "No sé"]]),
-              h("label", { class: "f", text: "Banco (opcional)" }), text(base + ".entidad", { maxlength: 60 }));
-          }));
-      }
-      CONFIG.deudas.forEach(function (o) { debts.append(tri("deudas." + o[0], o[1], drawLoans)); });
-      el.append(debts, loans);
-      drawLoans();
+      el.append(tools("bienes"));
     } },
 
-  { title: "Vuestros seguros", draw: function (el) {
-      const c = card(h("p", { class: "q", text: "¿Tenéis alguno de estos?" }));
+  { id: "seguros", part: 1, title: "Lo que te protege", draw: function (el) {
+      el.append(why("seguros"), learn("seguros"));
+      const c = card(h("p", { class: "q", text: "¿Tienes alguno de estos seguros?" }));
       CONFIG.seguros.forEach(function (o) { c.append(tri("seguros." + o[0], o[1])); });
       el.append(c);
       const subject = "Pólizas de seguros" + (REF ? " · " + REF : "");
       const photos = photoBox("seguros", "Foto o captura de cada seguro",
-        "Mejor las condiciones particulares: las primeras páginas, donde salen lo asegurado y la prima. Si no las encontráis, el recibo. También los de la empresa o los que van con la hipoteca.");
+        "Mejor las condiciones particulares: las primeras páginas, donde salen lo asegurado y la prima. Si no las encuentras, el recibo. También los de la empresa o los que van con la hipoteca.");
       const mail = card(q("Mándalos a " + CONFIG.contacto.email,
-          "Adjunta las pólizas o los recibos (PDF, fotos o capturas) y pon tu nombre en el mensaje. Puedes hacerlo ahora o después de terminar el formulario."),
+          "Adjunta las pólizas o los recibos (PDF, fotos o capturas) y pon tu nombre en el mensaje. Puedes hacerlo ahora o después de terminar."),
         h("a", { class: "btn", href: "mailto:" + CONFIG.contacto.email + "?subject=" + encodeURIComponent(subject),
           text: "Escribir a " + CONFIG.contacto.email }));
       function syncHow() { photos.hidden = !!S.segurosEmail; mail.hidden = !S.segurosEmail; }
       const how = pills("segurosEmail", [[false, "Subo las fotos aquí"], [true, "Los mando por email"]], { col: true, after: syncHow });
       el.append(card(q("¿Cómo nos mandas tus seguros?", "Si son muchos o los tienes en PDF, por email es más cómodo."), how), photos, mail);
       syncHow();
+      el.append(tools("seguros"));
     } },
 
-  { title: "Vuestra capacidad de ahorro", draw: function (el) {
-      el.append(h("p", { class: "lead", text: "Lo que entra, lo que sale y lo que queda para ahorrar. Solo con mirar en qué se va el dinero ya se suele ahorrar más." }));
-      el.append(photoBox("movimientos_hogar", "Lo más fácil: los movimientos de vuestras cuentas (últimos 12 meses)",
-        "En la banca online: Movimientos → Exportar a Excel (o CSV). Uno por cada cuenta con la que pagáis gastos. Nosotros los ordenamos por partidas y no guardamos el fichero, solo las cifras. Si los mandas, no hace falta que rellenes lo de abajo.",
+  { id: "ahorro", part: 2, title: "Tu capacidad de ahorro", draw: function (el) {
+      el.append(why("ahorro"), learn("ahorro"));
+      el.append(photoBox("movimientos_hogar", "Lo más fácil: los movimientos de tus cuentas (últimos 12 meses)",
+        "En la banca online: Movimientos → Exportar a Excel (o CSV). Uno por cada cuenta con la que se pagan gastos. Nosotros los ordenamos por partidas y no guardamos el fichero, solo las cifras. Aunque los mandes, hacer tú las cuentas de abajo enseña mucho.",
         ".xlsx,.xls,.csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,text/csv"));
       el.append(photoBox("gastos", "O una foto del resumen de gastos del último mes",
         "Está en la app del banco: de la cuenta común y de las personales."));
       el.append(budgetCard());
-      const total = card(q("Si no quieres hacer cuentas: ¿cuánto gastáis al mes en total?", "Sin contar préstamos ni ahorro. Si has mandado la foto o no lo sabes, déjalo en blanco."), money("gasto", "Por ejemplo 2.500"));
-      total.hidden = budgetMonthly() > 0;
+      const total = card(q("Si no quieres hacer cuentas: ¿cuánto se gasta en casa al mes, en total?", "Sin contar préstamos ni ahorro. Si has mandado la foto o no lo sabes, déjalo en blanco."), money("gasto", "Por ejemplo 2.500"));
       el.append(total);
-      el.addEventListener("input", function () { total.hidden = budgetMonthly() > 0; });
+      const compare = h("div", { class: "result", "aria-live": "polite" });
+      el.append(card(q("¿Cuánto consigues apartar hoy cada mes?", "Lo que de verdad acaba ahorrado, no lo que te gustaría. Si es nada, pon 0: es un buen punto de partida."),
+        money("ahorroActual", "Por ejemplo 150"), compare));
+      function sync() {
+        total.hidden = budgetMonthly() > 0;
+        compare.replaceChildren();
+        const left = leftover(), said = clean(S.ahorroActual) ? euros(S.ahorroActual) : null;
+        if (left !== null && said !== null) {
+          if (left - said >= 25) compare.append(line("Según tus cuentas te quedan unos " + fmt(left) + " y apartas " + fmt(said) + ". Hay unos " + fmt(left - said) + " al mes que se van sin que los veas.", true),
+            note("Le pasa a mucha gente. Puede ser un gasto que no has apuntado o dinero que se escapa. Ahora sabes que existe: el truco de «págate primero» sirve justo para esto."));
+          else if (left >= 0) compare.append(line("Cuadra con tus cuentas. Buena señal: sabes adónde va tu dinero.", true));
+          else compare.append(line("Con lo que has puesto, sale más dinero del que entra. Repasa si falta algún ingreso o si algún gasto está repetido.", true), note("Si es así de verdad, tranquilo: verlo es el primer paso y lo miraremos contigo."));
+        }
+        compare.hidden = !compare.childNodes.length;
+      }
+      el.addEventListener("input", sync);
+      el.addEventListener("change", sync);
+      sync();
+      el.append(tryIt("¿Cuánto cuesta una costumbre?", "Un café, la comida a domicilio, el taxi del viernes… No se trata de quitarlo: se trata de decidirlo.",
+        [{ key: "amount", label: "¿Cuánto cuesta cada vez?", value: "3", placeholder: "Por ejemplo 3" },
+         { key: "times", label: "¿Cuántas veces a la semana?", value: "5", options: [1, 2, 3, 4, 5, 6, 7, 10, 14].map(function (n) { return [String(n), String(n)]; }) }],
+        function (v, out) {
+          const year = CALC.habit(euros(v.amount), num(v.times));
+          if (!year) return;
+          out.append(line("Son unos " + fmt(year) + " al año.", true), line("En diez años, unos " + fmt(year * 10) + ". ¿Te compensa? Si la respuesta es sí, disfrútalo sin culpa."));
+        }));
+      el.append(tools("ahorro"));
     } },
 
-  { title: "Vuestra jubilación", draw: function (el) {
-      const amount = h("div", { hidden: S.jub.modo !== "importe" }, h("label", { class: "f", text: "Importe al mes, en euros de hoy" }), money("jub.importe"));
-      const jub = pills("jub.modo", [["ahora", "Como ahora"], ["importe", "Con otra cantidad"], ["ns", "No lo sé"]]);
-      jub.addEventListener("change", function () { amount.hidden = S.jub.modo !== "importe"; });
-      el.append(card(q("Cuando os jubiléis, ¿con cuánto os gustaría vivir?"), jub, amount));
-      el.append(photoBox("jubilacion", "Si puedes: tu simulación de jubilación de la Seguridad Social",
-        "Es opcional, pero afina mucho el cálculo de tu pensión. Se hace gratis en la web de la Seguridad Social, con Cl@ve, certificado digital o un SMS al móvil: haz una captura del resultado. Si no sabes cómo, tu asesor te lo explica."));
-      el.append(h("p", null, h("a", { class: "btn ghost small", href: CONFIG.enlaces.simulador_jubilacion, target: "_blank", rel: "noopener",
-        text: "Ir a la web para simular la jubilación" })));
+  { id: "deudas", part: 2, title: "Tus deudas", draw: function (el) {
+      el.append(why("deudas"), learn("deudas"));
+      const debts = card(h("p", { class: "q", text: "¿Debes algo?" }));
+      const loans = h("div"), weight = h("div"), extra = h("div");
+      let seen = null;
+      const advance = { loan: "0", amount: "3.000" };   // lo que prueba en la calculadora no se pierde al corregir un préstamo
+      function drawWeight() {
+        // Al salir de una casilla no se repinta si nada ha cambiado: el toque en la calculadora se perdería.
+        const now = JSON.stringify([hasLoans(), loansTyped(), S.cuotas]);
+        if (now === seen) return;
+        seen = now;
+        weight.replaceChildren(); extra.replaceChildren();
+        if (!hasLoans()) return;
+        const pay = payments(), inc = incomeMonthly().total;
+        if (pay && inc) {
+          const p = pct(pay, inc);
+          weight.append(h("div", { class: "card" }, h("p", { class: "q", text: "Cuánto te pesan" }), meter(p, REFS.cuotas_bien, REFS.cuotas_alto),
+            line("Tus cuotas suman " + fmt(pay) + " al mes: el " + p + " % de lo que entra en casa.", true),
+            line(p <= REFS.cuotas_bien ? "Las llevas con holgura." : p <= REFS.cuotas_alto ? "Está en el límite. Merece la pena mirar si alguna se puede quitar o mejorar." : "Pesan demasiado. No te agobies: es de lo primero que veremos contigo.")));
+        } else if (pay) weight.append(note("Tus cuotas suman " + fmt(pay) + " al mes. Si pones lo que cobras en «Tu trabajo», verás aquí cuánto pesan."));
+        const ready = loansTyped().filter(function (x) { return CALC.payoff(euros(x.pendiente), euros(x.interes), euros(x.cuota)); });
+        if (Number(advance.loan) >= ready.length) advance.loan = "0";
+        if (ready.length) extra.append(tryIt("¿Y si adelantas dinero?", "Mira cuánto antes acabarías si metieras una cantidad de una vez y siguieras pagando la misma cuota.",
+          [{ key: "loan", label: "¿En qué préstamo?", value: advance.loan, options: ready.map(function (x, i) { return [String(i), loanName(x.tipo)]; }) },
+           { key: "amount", label: "¿Cuánto adelantarías?", value: advance.amount, placeholder: "Por ejemplo 3.000" }],
+          function (v, out) {
+            advance.loan = v.loan; advance.amount = v.amount;
+            const x = ready[num(v.loan)], owed = euros(x.pendiente), rate = euros(x.interes), pay1 = euros(x.cuota), put = euros(v.amount);
+            if (!put) return;
+            const now = CALC.payoff(owed, rate, pay1), then = put >= owed ? { months: 0, interest: 0 } : CALC.payoff(owed - put, rate, pay1);
+            const less = now.months - then.months, saved = now.interest - then.interest;
+            out.append(line("Acabarías " + span(less) + " antes" + (saved >= 1 ? " y pagarías unos " + fmt(saved) + " menos de intereses." : "."), true),
+              note("Es una cuenta aproximada, con el interés de hoy" + (x.tipo_interes && x.tipo_interes !== "FIJO" ? ", que puede cambiar" : "") + ". Falta restar la comisión, si tu contrato la tiene. Y antes, tu colchón."));
+          }));
+      }
+      function lesson(x) {
+        const l = CONFIG.leccion_deuda[x.tipo], box = h("div", { class: "result" });
+        if (!l) { box.hidden = true; return box; }
+        const cost = euros(x.pendiente) * euros(x.interes) / 100;
+        box.append(line(l[0], true), line(l[1]));
+        if (cost >= 1) box.append(line("Ahora te cuesta unos " + fmt(cost) + " al año solo en intereses."));
+        return box;
+      }
+      function drawLoans() {
+        loans.replaceChildren();
+        if (hasLoans()) {
+          loans.append(photoBox("prestamos", "Foto de la ficha de la hipoteca o de cada préstamo",
+            "Que se vea lo que queda por pagar, la cuota y la fecha de fin."));
+          loans.append(h("p", { class: "q", text: "O escríbelo tú, y te decimos qué tipo de deuda es" }),
+            h("p", { class: "hint", text: "Lo que sepas; lo demás déjalo en blanco. Está en la app del banco, entrando en el préstamo." }),
+            listEditor("prestamos", "Préstamo", 8, function (c, base, item) {
+              const box = h("div");
+              function redo() { box.replaceChildren(lesson(item)); }
+              c.append(select(base + ".tipo", CONFIG.prestamos, "¿Qué es?"),
+                h("label", { class: "f", text: "Cuota al mes" }), money(base + ".cuota"),
+                h("label", { class: "f", text: "Lo que queda por pagar" }), money(base + ".pendiente"),
+                h("label", { class: "f", text: "Última cuota (mes y año)" }),
+                h("div", { class: "row" }, select(base + ".fin.mes", MONTHS, "Mes"), select(base + ".fin.anio", years(YEAR + 40, YEAR).reverse(), "Año")),
+                h("label", { class: "f", text: "Interés (%)" }), text(base + ".interes", { inputmode: "decimal", placeholder: "Por ejemplo 2,5" }),
+                h("label", { class: "f", text: "¿El interés es fijo o variable?" }), pills(base + ".tipo_interes", [["FIJO", "Fijo"], ["VARIABLE", "Variable"], ["MIXTO", "Mixto"], ["", "No sé"]]),
+                h("label", { class: "f", text: "Banco (opcional)" }), text(base + ".entidad", { maxlength: 60 }), box);
+              c.addEventListener("input", redo); c.addEventListener("change", redo); redo();
+            }),
+            card(q("¿Te gustaría quitarte alguna deuda antes de tiempo?", "No hay una respuesta correcta para todos. Lo compararemos con tus números."),
+              pills("amortizar", [["si", "Sí"], ["no", "No"], ["ns", "No lo tengo claro"]])));
+        }
+        drawWeight();
+      }
+      CONFIG.deudas.forEach(function (o) { debts.append(tri("deudas." + o[0], o[1], drawLoans)); });
+      loans.addEventListener("input", drawWeight); loans.addEventListener("change", drawWeight);
+      loans.addEventListener("click", function (ev) { if (ev.target.tagName === "BUTTON") drawWeight(); });
+      el.append(debts, loans, weight, extra);
+      drawLoans();
+      el.append(tools("deudas"));
     } },
 
-  { title: "Lo que os preocupa", draw: function (el) {
-      el.append(h("p", { class: "lead", text: "Toca lo que más os preocupa, empezando por lo más importante. El número indica el orden; vuelve a tocar para quitarlo." }));
+  { id: "preocupaciones", part: 2, title: "Lo que te preocupa", draw: function (el) {
+      el.append(why("preocupaciones"), learn("preocupaciones"));
       const box = h("div", { class: "rank" });
       function drawRank() {
         box.replaceChildren();
@@ -574,27 +815,40 @@ const STEPS = [
         });
       }
       drawRank();
-      el.append(card(box));
+      el.append(card(q("Toca lo que más te preocupa, empezando por lo más importante", "El número indica el orden; vuelve a tocar para quitarlo."), box));
       const other = h("textarea", { maxlength: 300, placeholder: "Por ejemplo: cuidar de mis padres, cambiar de trabajo…" });
       other.value = S.inquietudOtra || "";
       other.addEventListener("input", function () { set("inquietudOtra", other.value); });
       el.append(card(q("¿Hay algo más que te quite el sueño?", "Opcional. Con tus palabras."), other));
-      el.append(h("p", { class: "hint", text: "Sirve para que tu asesor empiece por lo que de verdad os importa." }));
     } },
 
-  { title: "Lo que queréis conseguir", draw: function (el) {
+  { id: "metas", part: 2, title: "Tus metas y tus ilusiones", draw: function (el) {
+      el.append(why("metas"), learn("metas"));
       const goals = h("div");
+      function horizon(g) {
+        const box = h("div", { class: "result" }), n = num(g.anio) ? num(g.anio) - YEAR : null;
+        if (n === null) { box.hidden = true; return box; }
+        box.append(line(n <= 0 ? "Es para este mismo año" : "Faltan unos " + n + (n === 1 ? " año" : " años"), true),
+          line(n < REFS.corto ? "Es corto plazo: mejor dinero seguro y a mano, sin depender de la bolsa." : n <= REFS.largo ? "Es medio plazo: se puede aceptar algún vaivén, con cabeza." : "Es largo plazo: el tiempo juega a tu favor."));
+        const cost = euros(g.importe);
+        if (cost && n > 0) box.append(line("Para llegar tendrías que apartar unos " + fmt(cost / (12 * n)) + " al mes, sin contar lo que ya tengas ni lo que gane por el camino."));
+        return box;
+      }
       function drawGoals() {
         goals.replaceChildren();
-        S.metas.forEach(function (_g, i) {
-          goals.append(card(h("p", { class: "q", text: "Meta " + (i + 1) }),
-            select("metas." + i + ".tipo", CONFIG.metas, "¿Qué es?"),
-            h("label", { class: "f", text: "Ponle nombre (opcional)" }), text("metas." + i + ".nombre", { maxlength: 60, placeholder: "Por ejemplo: universidad de la mayor" }),
-            h("label", { class: "f", text: "¿Para cuándo?" }), select("metas." + i + ".anio", years(YEAR + 40, YEAR).reverse(), "No lo sé todavía"),
-            h("label", { class: "f", text: "¿Cuánto calculas que costará? (opcional)" }), money("metas." + i + ".importe"),
-            h("label", { class: "f", text: "¿Cuánto os importa?" }), pills("metas." + i + ".caracter", CONFIG.caracter),
+        S.metas.forEach(function (g, i) {
+          const box = h("div"), base = "metas." + i;
+          function redo() { box.replaceChildren(horizon(S.metas[i] || {})); }
+          const c = card(h("p", { class: "q", text: "Meta " + (i + 1) }),
+            select(base + ".tipo", CONFIG.metas, "¿Qué es?"),
+            h("label", { class: "f", text: "Ponle nombre (opcional)" }), text(base + ".nombre", { maxlength: 60, placeholder: "Por ejemplo: universidad de la mayor" }),
+            h("label", { class: "f", text: "¿Para cuándo?" }), select(base + ".anio", years(YEAR + 40, YEAR).reverse(), "No lo sé todavía"),
+            h("label", { class: "f", text: "¿Cuánto calculas que costará? (opcional)" }), money(base + ".importe"), box,
+            h("label", { class: "f", text: "¿Cuánto te importa?" }), pills(base + ".caracter", CONFIG.caracter),
             h("button", { class: "link", type: "button", text: "Quitar esta meta",
-              onclick: function () { S.metas.splice(i, 1); save(); drawGoals(); } })));
+              onclick: function () { S.metas.splice(i, 1); save(); drawGoals(); } }));
+          c.addEventListener("input", redo); c.addEventListener("change", redo); redo();
+          goals.append(c);
         });
         if (S.metas.length < 3) goals.append(h("p", null, h("button", { class: "btn ghost small", type: "button",
           text: S.metas.length ? "Añadir otra meta" : "Añadir una meta",
@@ -604,32 +858,144 @@ const STEPS = [
           goals.append(h("label", { class: "check", for: "nometas" }, none, h("span", { text: "Ninguna por ahora" })));
         }
       }
-      el.append(h("p", { class: "lead", text: "Hasta tres: estudios de los hijos, cambiar de casa, un viaje…" }));
+      el.append(h("p", { class: "lead", text: "Hasta tres. Cabe todo: los estudios de los hijos, cambiar de casa, ese viaje, montar algo tuyo o trabajar menos." }));
       el.append(goals);
       drawGoals();
-      el.append(h("h2", { text: "Para qué queréis vuestro ahorro" }));
-      el.append(card(q("Si pudierais elegir, ¿qué preferís?", "Hay quien prefiere que crezca y hay quien prefiere cobrarlo poco a poco y disfrutarlo ya. Las dos cosas están bien."),
+      el.append(tools("metas"));
+    } },
+
+  { id: "riesgo", part: 2, title: "Cómo te sientes con el riesgo", draw: function (el) {
+      el.append(why("riesgo"), learn("riesgo"));
+      el.append(tryIt("Así se siente una bajada del 20 %", "Pon una cantidad que te importe de verdad e imagínatelo antes de contestar.",
+        [{ key: "amount", label: "Si tuvieras invertidos…", value: "10.000", placeholder: "Por ejemplo 10.000" }],
+        function (v, out) {
+          const a = euros(v.amount);
+          if (!a) return;
+          out.append(line("Un año malo los dejaría en " + fmt(a * 0.8) + ": " + fmt(a * 0.2) + " menos.", true),
+            line("Para volver a donde estabas haría falta que subiera un 25 %, no un 20 %. Por eso cuentan tanto el tiempo y no vender con prisa."));
+        }));
+      CONFIG.riesgo.forEach(function (r) {
+        el.append(card(q(r.texto), pills("riesgo." + r.clave, r.opciones.map(function (o, i) { return [String(i + 1), o]; }), { col: true })));
+      });
+      el.append(note("Sirven para que tu asesor no te proponga nada que te quite el sueño."), tools("riesgo"));
+    } },
+
+  { id: "cartera", part: 2, title: "Cómo está repartido tu dinero", draw: function (el) {
+      el.append(why("cartera"), learn("cartera"));
+      el.append(photoBox("banco", "Lo más fácil: la «posición global» de cada banco",
+        "Es la pantalla donde se ven juntos cuentas, depósitos, fondos y planes. Vale una captura."));
+      const assets = card(h("p", { class: "q", text: "¿Tienes…?" }));
+      // Una foto aparte de cada fondo y de cada plan (DP-45): así cada documento llega con su nombre.
+      const deposits = photoBox("depositos", "Si tienes depósitos a plazo: la ficha de cada uno",
+        "Que se vea el importe, el interés y la fecha de vencimiento. Está en la app del banco, entrando en el depósito. Si no tienes, déjalo vacío.");
+      const funds = photoBox("inversiones", "Extracto de cada fondo o inversión",
+        "El último extracto o una captura de la app con el valor de hoy. Una foto por fondo.");
+      const plans = photoBox("planes", "Extracto de cada plan de pensiones o seguro de ahorro",
+        "El último extracto o el certificado anual: ahí sale lo acumulado. En los seguros de ahorro, si sale el «valor de rescate», mejor.");
+      const mix = h("div", { class: "card" }), chart = h("div");
+      function drawChart() {
+        chart.replaceChildren();
+        const list = holdings().sort(function (a, b) { return b.amount - a.amount; });
+        const all = list.reduce(function (n, x) { return n + x.amount; }, 0);
+        if (!all) return;
+        const bar = h("div", { class: "split", "aria-hidden": "true" }), legend = h("ul", { class: "legend" });
+        list.forEach(function (x) {
+          const colour = MIX_COLOURS[x.key];
+          bar.append(h("i", { style: "flex-grow:" + x.amount + ";background:" + colour }));
+          legend.append(h("li", null, h("i", { style: "background:" + colour }), h("span", { text: x.label }), h("b", { text: pct(x.amount, all) + " %" })));
+        });
+        chart.append(h("div", { class: "result" }, line("Tienes unos " + fmt(all) + " repartidos así:", true), bar, legend));
+        const tips = h("div", { class: "result" }), top = list[0], m = cushionMonths();
+        if (m !== null) tips.append(line("Tu dinero en cuentas cubre " + months(m) + " de gastos. " + (m < REFS.colchon_min ? "La guía es tener entre " + REFS.colchon_min + " y " + REFS.colchon_max + ": es lo primero que conviene llenar." : m <= REFS.colchon_max ? "Está dentro de la guía, entre " + REFS.colchon_min + " y " + REFS.colchon_max + "." : "Es más que la guía de " + REFS.colchon_min + " a " + REFS.colchon_max + ": puede que una parte esté esperando un destino.")));
+        if (pct(top.amount, all) >= 80 && list.length > 1) tips.append(line("Casi todo está en un mismo sitio: " + top.label.toLowerCase() + ". Conviene preguntarse por qué."));
+        const cash = list.filter(function (x) { return x.key === "CUENTAS"; })[0];
+        if (cash) tips.append(line("Si los precios suben un " + REFS.inflacion + " % al año, esos " + fmt(cash.amount) + " en cuentas comprarán dentro de diez años lo que hoy compran " + fmt(CALC.idle(cash.amount, REFS.inflacion, 10)) + ". Es solo un ejemplo: el " + REFS.inflacion + " % es la subida que busca el Banco Central Europeo a medio plazo."));
+        if (tips.childNodes.length) chart.append(tips);
+      }
+      function drawMix() {
+        mix.replaceChildren(q("Escribe cuánto tienes, más o menos, y mira el reparto", "Aproximado vale. Si prefieres mandar solo las capturas, puedes saltártelo."));
+        CONFIG.cartera.forEach(function (c) {
+          if (S.patrimonio[c[2]] !== "si") return;
+          mix.append(h("label", { class: "f", text: c[1] }), money("cartera." + c[0], "€"));
+        });
+        mix.append(chart);
+        drawChart();
+      }
+      mix.addEventListener("input", drawChart);
+      function sync() {
+        const p = S.patrimonio || {};
+        funds.hidden = p.inversiones !== "si"; deposits.hidden = p.cuentas !== "si"; plans.hidden = p.planes !== "si";
+        mix.hidden = !MONEY_KEYS.some(function (k) { return p[k] === "si"; });
+        drawMix();
+      }
+      CONFIG.patrimonio.forEach(function (o) { if (MONEY_KEYS.indexOf(o[0]) >= 0) assets.append(tri("patrimonio." + o[0], o[1], sync)); });
+      el.append(assets, mix, deposits, funds, plans);
+      sync();
+      el.append(card(q("Y tu ahorro, ¿para qué lo quieres?", "Hay quien prefiere que crezca y hay quien prefiere cobrarlo poco a poco y disfrutarlo ya. Las dos cosas están bien."),
         pills("usoAhorro", CONFIG.uso_ahorro.concat([["", "No lo tengo claro"]]), { col: true, after: function () { rent.hidden = !wantsIncome(); } })));
-      const rent = card(q("Ese ingreso, ¿cómo os lo imagináis?", "Todo es opcional: con una idea aproximada basta."),
+      const rent = card(q("Ese ingreso, ¿cómo te lo imaginas?", "Todo es opcional: con una idea aproximada basta."),
         h("label", { class: "f", text: "¿Cuánto al mes?" }), money("renta.importe"),
         h("label", { class: "f", text: "¿Desde cuándo?" }), select("renta.desde", years(YEAR + 40, YEAR + 1).reverse(), "Cuanto antes"),
         h("label", { class: "f", text: "¿Durante cuánto tiempo?" }), select("renta.anios", [["5", "5 años"], ["10", "10 años"], ["15", "15 años"], ["20", "20 años"], ["30", "30 años"]], "Para siempre"));
       rent.hidden = !wantsIncome();
-      el.append(rent);
-      el.append(h("h2", { text: "Cómo os sentís con el riesgo" }));
-      el.append(h("p", { class: "hint", text: "No hay respuestas buenas ni malas. Sirven para que tu asesor no os proponga nada que os quite el sueño." }));
-      CONFIG.riesgo.forEach(function (r) {
-        el.append(card(q(r.texto), pills("riesgo." + r.clave, r.opciones.map(function (o, i) { return [String(i + 1), o]; }), { col: true })));
-      });
+      el.append(rent, tools("cartera"));
     } },
 
-  { title: "Revisar y enviar", draw: function (el) {
+  { id: "jubilacion", part: 2, title: "Tu jubilación", draw: function (el) {
+      el.append(why("jubilacion"), learn("jubilacion"));
+      const workers = [["titular", true]].concat(hasPartner() ? [["pareja", false]] : []).filter(function (p) {
+        return WORK_SITUATIONS.indexOf((S.trabajo[p[0]] || {}).situacion) >= 0; });
+      workers.forEach(function (p) {
+        const me = p[1], base = "trabajo." + p[0];
+        el.append(card(q(me ? "¿A qué edad te gustaría jubilarte?" : "¿Y a tu pareja, a qué edad le gustaría?"),
+          select(base + ".edad", years(75, 55).reverse(), "No lo sé todavía"),
+          h("label", { class: "f", text: me ? "¿En qué año empezaste a trabajar?" : "¿En qué año empezó a trabajar?" }),
+          select(base + ".inicio", years(YEAR, YEAR - 60), "No lo recuerdo")));
+      });
+      const amount = h("div", { hidden: S.jub.modo !== "importe" }, h("label", { class: "f", text: "Importe al mes, en euros de hoy" }), money("jub.importe"));
+      const jub = pills("jub.modo", [["ahora", "Como ahora"], ["importe", "Con otra cantidad"], ["ns", "No lo sé"]]);
+      jub.addEventListener("change", function () { amount.hidden = S.jub.modo !== "importe"; });
+      el.append(card(q("Cuando te jubiles, ¿con cuánto te gustaría vivir?", hasPartner() ? "Lo que haría falta en casa, para los dos." : ""), jub, amount));
+      el.append(growth());
+      if (workers.length) {
+        el.append(h("h2", { text: "Dos papeles que valen oro" }),
+          h("p", { class: "lead", text: "Son opcionales y gratuitos, y afinan mucho el cálculo de tu pensión. Se piden en la misma web de la Seguridad Social (Import@ss), con Cl@ve, certificado digital o un SMS al móvil. Si no sabes cómo, tu asesor te lo explica." }));
+        el.append(photoBox("vida_laboral", "Tu informe de vida laboral", "Dice cuánto llevas cotizado. También sirve para calcular el paro y la baja."));
+        el.append(h("p", null, h("a", { class: "btn ghost small", href: CONFIG.enlaces.vida_laboral, target: "_blank", rel: "noopener",
+          text: "Ir a la web para pedir el informe" })));
+        el.append(photoBox("jubilacion", "Tu simulación de jubilación", "Haz una captura del resultado."));
+        el.append(h("p", null, h("a", { class: "btn ghost small", href: CONFIG.enlaces.simulador_jubilacion, target: "_blank", rel: "noopener",
+          text: "Ir a la web para simular la jubilación" })));
+      }
+      el.append(tools("jubilacion"));
+    } },
+
+  { id: "resumen", part: 2, title: "Tu foto de hoy", draw: function (el) {
+      el.append(h("p", { class: "cheer", text: "Lo has hecho. Acabas de dar a tu dinero un repaso que ya vale por sí solo." }));
       const a = answers();
+      el.append(snapshot());
+      const todo = nextActions(), ol = h("ol", { class: "next-steps" });
+      todo.forEach(function (t) { ol.append(h("li", { text: t })); });
+      el.append(card(h("p", { class: "q", text: "Tres cosas que puedes hacer esta semana" }), ol));
+      const topics = h("div", { class: "rank" });
+      function drawTopics() {
+        topics.replaceChildren();
+        CONFIG.temas.forEach(function (t) {
+          const on = S.aprender.indexOf(t[0]) >= 0;
+          topics.append(h("button", { type: "button", "aria-pressed": on ? "true" : "false", onclick: function () {
+            const i = S.aprender.indexOf(t[0]);
+            if (i >= 0) S.aprender.splice(i, 1); else S.aprender.push(t[0]);
+            PACKAGE = null; save(); drawTopics(); drawSend(out);
+          } }, h("span", { class: "n", text: on ? "✓" : "" }), h("span", { text: t[1] })));
+        });
+      }
+      el.append(card(q("¿Sobre qué te gustaría aprender más?", "Elige los que quieras. Tu asesor te preparará lecturas, vídeos y ejercicios a tu medida."), topics));
+      el.append(h("h2", { text: "Revisar y enviar" }));
       const list = h("ul", { class: "sum" });
       [["Personas en casa", 1 + (hasPartner() ? 1 : 0) + (S.hijos === "si" ? S.hijosN.length : 0)],
        ["Ingresos indicados", a.trabajo.filter(function (w) { return w.neto_mensual; }).length + (countBlock("nomina") ? " · " + countBlock("nomina") + " nómina(s) o recibo(s)" : "")],
-       ["Gastos al mes", a.gastos.length ? "unos " + fmt(budgetMonthly()) + " (" + a.gastos.length + " partidas)" : a.gasto_mensual ? a.gasto_mensual + " €" : (countBlock("gastos") ? "en la foto" : "sin indicar")],
-       ["Inquietudes", a.inquietudes.length || (a.inquietud_otra ? "con tus palabras" : "sin indicar")],
+       ["Gastos al mes", a.gastos.length ? "unos " + fmt(budgetMonthly()) + " (" + a.gastos.length + " partidas)" : a.gasto_mensual ? a.gasto_mensual + " €" : (countBlock("gastos") || countBlock("movimientos_hogar") ? "en lo que mandas" : "sin indicar")],
+       ["Preocupaciones", a.inquietudes.length || (a.inquietud_otra ? "con tus palabras" : "sin indicar")],
        ["Metas", a.metas.length || (a.sin_metas ? "ninguna" : "sin indicar")],
        ["Preguntas de riesgo contestadas", Object.keys(a.riesgo).length + " de " + CONFIG.riesgo.length],
        ["Fotos y documentos", countFiles()]].forEach(function (r) {
@@ -649,9 +1015,77 @@ const STEPS = [
       el.append(card(h("p", { class: "q", text: "¿Algo más?" }), comment));
       const out = h("div", { id: "out" });
       el.append(out);
+      drawTopics();
       drawSend(out);
     } },
 ];
+
+const MIX_COLOURS = { CUENTAS: "#2E6BAC", DEPOSITOS: "#3FA2F0", FONDOS: "#1F2340", ACCIONES: "#A9D3F7",
+  CRIPTO: "#8F6152", OTROS: "#C9D0D8", PLANES: "#DBB5A6", SEGUROS_AHORRO: "#7A8490" };
+function loanName(kind) { const o = CONFIG.prestamos.filter(function (x) { return x[0] === kind; })[0]; return o ? o[1] : ""; }
+// Barra con las dos referencias de las cuotas (con holgura y demasiado).
+function meter(value, ok, high) {
+  const top = Math.max(60, value);
+  return h("div", { class: "meter", "aria-hidden": "true" }, h("div", { class: "track" }, h("i", { style: "width:" + Math.min(100, value * 100 / top) + "%" }),
+    h("s", { style: "left:" + ok * 100 / top + "%" }), h("s", { style: "left:" + high * 100 / top + "%" })),
+    h("div", { class: "marks" }, h("span", { style: "left:" + ok * 100 / top + "%", text: ok + " %" }), h("span", { style: "left:" + high * 100 / top + "%", text: high + " %" })));
+}
+// Interés compuesto: empezar hoy o esperar. El interés lo elige el cliente y es un ejemplo.
+function growth() {
+  const mine = yearsToRetire();
+  const spans = [5, 10, 15, 20, 25, 30, 35, 40];
+  if (mine && mine >= 2 && spans.indexOf(mine) < 0) spans.push(mine);
+  spans.sort(function (x, y) { return x - y; });
+  return tryIt("El tiempo, tu mejor aliado", "Mira qué pasa con una cantidad pequeña cuando la dejas trabajar.",
+    [{ key: "amount", label: "Si apartas cada mes…", value: "100", placeholder: "Por ejemplo 100" },
+     { key: "years", label: "Durante…", value: String(mine && mine >= 2 ? mine : 30), options: spans.map(function (n) { return [String(n), n + " años" + (n === mine ? " (hasta tu jubilación)" : "")]; }) },
+     { key: "rate", label: "Con un interés de ejemplo de…", value: "3", options: [["0", "0 % (en un cajón)"], ["1", "1 % al año"], ["2", "2 % al año"], ["3", "3 % al año"], ["4", "4 % al año"], ["5", "5 % al año"]] }],
+    function (v, out) {
+      const m = euros(v.amount), n = num(v.years), r = num(v.rate) / 100;
+      if (!m) return;
+      const total = CALC.compound(m, r, n), put = m * 12 * n, wait = n > 10 ? 10 : Math.floor(n / 2), late = CALC.compound(m, r, n - wait);
+      out.append(line("Tendrías unos " + fmt(total) + ".", true), growthBar("Si empiezas hoy", put, total, total));
+      out.append(growthBar("Si esperas " + wait + " años", m * 12 * (n - wait), late, total));
+      if (r) out.append(line("De esos " + fmt(total) + ", pones tú " + fmt(put) + " y el interés pone " + fmt(total - put) + ". Esperar " + wait + " años te costaría " + fmt(total - late) + ", aunque solo dejarías de poner " + fmt(m * 12 * wait) + "."));
+      else out.append(line("Sin interés, solo tienes lo que pones. Prueba con otro interés y verás la diferencia."));
+      out.append(note("El interés lo eliges tú y es un ejemplo para aprender: no es una previsión ni una oferta. No cuenta impuestos, comisiones ni la subida de los precios. Rentabilidades pasadas no garantizan rentabilidades futuras."));
+    });
+}
+function growthBar(label, put, total, max) {
+  return h("div", { class: "grow" }, h("span", { text: label + ": " + fmt(total) }),
+    h("div", { class: "split", style: "width:" + Math.max(4, total * 100 / max) + "%", "aria-hidden": "true" },
+      h("i", { style: "flex-grow:" + put + ";background:#2E6BAC" }), total - put >= 1 ? h("i", { style: "flex-grow:" + (total - put) + ";background:#3FA2F0" }) : null));
+}
+// Resumen del cliente con sus propias cifras. Solo salen las líneas que se pueden calcular.
+function snapshot() {
+  const list = h("ul", { class: "sum" });
+  function row(label, value) { list.append(h("li", null, h("span", { text: label }), h("b", { text: value }))); }
+  const inc = incomeMonthly().total, left = leftover(), pay = payments(), m = cushionMonths(), mix = holdings();
+  if (left !== null) row(left >= 0 ? "Te quedan al mes" : "Te faltan al mes", "unos " + fmt(Math.abs(left)) + (left > 0 ? " (" + pct(left, inc) + " %)" : ""));
+  if (pay && inc) row("Tus cuotas se llevan", pct(pay, inc) + " % de lo que entra");
+  if (m !== null) row("Tu dinero en cuentas cubre", months(m) + " de gastos");
+  if (mix.length > 1) {
+    const all = mix.reduce(function (n, x) { return n + x.amount; }, 0), top = mix.slice().sort(function (x, y) { return y.amount - x.amount; })[0];
+    row("Donde más dinero tienes", top.label + " (" + pct(top.amount, all) + " %)");
+  }
+  const next = S.metas.filter(function (g) { return g && g.tipo && num(g.anio); }).sort(function (x, y) { return num(x.anio) - num(y.anio); })[0];
+  if (next) row("Tu próxima meta", (clean(next.nombre) || CONFIG.metas.filter(function (o) { return o[0] === next.tipo; })[0][1]) + ", en " + next.anio);
+  if (yearsToRetire()) row("Tiempo hasta tu jubilación", yearsToRetire() + " años");
+  if (!list.childNodes.length) return card(h("p", { class: "q", text: "Tu foto la completamos nosotros" }),
+    h("p", { text: "Aún no hay cifras suficientes para hacerla aquí. No pasa nada: tu asesor las sacará de lo que mandes. Si te animas, vuelve atrás y apunta tus gastos: es lo que más enseña." }));
+  return card(list, h("p", { class: "hint", text: "Son cuentas rápidas con lo que has puesto" + (left !== null && !pay && S.deudas.hipoteca !== "no" ? ", sin restar hipoteca ni préstamos" : "") + ". Tu estudio afinará mucho más." }));
+}
+function nextActions() {
+  const A = CONFIG.acciones, out = [], left = leftover(), m = cushionMonths();
+  if (loansTyped().some(function (x) { return x.tipo === "TARJETA"; })) out.push(A.TARJETA);
+  if (left !== null && left < 0) out.push(A.GASTA_DE_MAS);
+  if (m !== null && m < REFS.colchon_min) out.push(A.COLCHON);
+  if (left === null || left > 0) out.push(A.TRANSFERENCIA);
+  if (S.relacion === "PAREJA_HECHO_NO_REGISTRADA") out.push(A.PAREJA);
+  if (WORK_SITUATIONS.indexOf((S.trabajo.titular || {}).situacion) >= 0 && !countBlock("vida_laboral")) out.push(A.VIDA_LABORAL);
+  out.push(A.RECIBOS, A.REVISION);
+  return out.slice(0, 3);
+}
 
 // Fotos que más ayudan y que todavía no se han añadido (según lo contestado).
 function missingDocs() {
@@ -662,7 +1096,7 @@ function missingDocs() {
   want("nomina", works, "La última nómina o el recibo de autónomos");
   want("vida_laboral", works, "El informe de vida laboral (opcional)");
   want("banco", true, "El saldo de cada cuenta o la «posición global» de cada banco");
-  want("depositos", (S.patrimonio || {}).cuentas === "si", "Si tenéis depósitos a plazo, la ficha de cada uno (importe, interés y vencimiento)");
+  want("depositos", (S.patrimonio || {}).cuentas === "si", "Si tienes depósitos a plazo, la ficha de cada uno (importe, interés y vencimiento)");
   want("inversiones", (S.patrimonio || {}).inversiones === "si", "El extracto de cada fondo o inversión");
   want("planes", (S.patrimonio || {}).planes === "si", "El extracto de cada plan de pensiones o seguro de ahorro");
   want("prestamos", Object.keys(S.deudas || {}).some(function (k) { return S.deudas[k] === "si"; }), "La ficha de la hipoteca o de cada préstamo");
@@ -682,7 +1116,7 @@ function euros(v) {
   const n = parseFloat(t);
   return isNaN(n) || n < 0 ? 0 : n;
 }
-function fmt(n) { return Math.round(n).toLocaleString("es-ES") + " €"; }
+function fmt(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+$)/g, ".") + " €"; }
 function budgetMonthly() {
   return CONFIG.gastos.reduce(function (acc, g) {
     const line = S.presu[g[0]] || {};
@@ -700,25 +1134,33 @@ function incomeMonthly() {
     if (pagas !== 12 && pagas !== 14 && ["AUTONOMO", "SOCIEDAD", "MUTUALISTA"].indexOf(w.situacion) < 0) rough = true;
     total += pagas === 14 ? v * 14 / 12 : v;
   });
+  // El alquiler que se cobra también entra en casa.
+  if ((S.patrimonio || {}).vivienda === "si" || (S.patrimonio || {}).otros_inmuebles === "si") {
+    S.inmuebles.forEach(function (x) { if (x && x.uso === "ALQUILADA") total += euros(x.renta); });
+  }
   return { total: total, rough: rough };
 }
 function budgetCard() {
   const c = card(q("Haz cuentas: ¿en qué se va el dinero cada mes?",
-    "Opcional, pero merece la pena: con solo apuntarlo mucha gente descubre que puede ahorrar más. Mira los movimientos del último mes en la app del banco; muchas ya los agrupan por tipo. Lo que se paga una vez al año (el IBI, un seguro, las vacaciones), ponlo «al año»."));
+    "Es el ejercicio más útil de todos. Abre la app del banco y mira los movimientos del último mes; muchas ya los agrupan por tipo. Lo que se paga una vez al año (el IBI, un seguro, las vacaciones), ponlo «al año»."));
   c.classList.add("budget");
   const sum = h("div", { class: "sum", "aria-live": "polite" });
   function drawSum() {
     const spent = budgetMonthly();
     const inc = incomeMonthly();
     sum.replaceChildren();
-    if (!spent) { sum.append(h("p", { class: "hint", text: "Según vayas apuntando, aquí verás el total y lo que os queda para ahorrar." })); return; }
-    sum.append(h("p", null, h("b", { text: "Gastáis unos " + fmt(spent) + " al mes." })));
-    if (!inc.total) { sum.append(h("p", { class: "hint", text: "Si pones lo que cobráis en el paso «De qué vivís», verás aquí lo que os queda para ahorrar." })); return; }
-    const left = inc.total - spent;
-    sum.append(h("p", { text: "Ingresáis unos " + fmt(inc.total) + " al mes" + (inc.rough ? " (aprox.: falta alguna paga)" : "") + "." }));
-    if (left >= 0) sum.append(h("p", null, h("b", { text: "Os quedan unos " + fmt(left) + " al mes para ahorrar (" + Math.round(left * 100 / inc.total) + " % de lo que ingresáis)." })));
-    else sum.append(h("p", null, h("b", { text: "Ahora mismo gastáis unos " + fmt(-left) + " al mes más de lo que ingresáis. Lo miraremos juntos, sin agobios." })));
-    sum.append(h("p", { class: "hint", text: "No cuenta préstamos ni la hipoteca: eso lo vemos aparte." }));
+    if (!spent) { sum.append(h("p", { class: "hint", text: "Según vayas apuntando, aquí verás el total y lo que te queda para ahorrar." })); return; }
+    sum.append(h("p", null, h("b", { text: "Se gastan unos " + fmt(spent) + " al mes: " + fmt(spent * 12) + " al año." })));
+    const top = CONFIG.gastos.map(function (g) { const l = S.presu[g[0]] || {}, v = euros(l.importe); return [g[1], l.periodo === "anio" ? v / 12 : v]; })
+      .filter(function (x) { return x[1] > 0; }).sort(function (x, y) { return y[1] - x[1]; });
+    if (top.length > 3) sum.append(h("p", { text: "Donde más se va: " + top.slice(0, 3).map(function (x) { return x[0].toLowerCase() + " (" + pct(x[1], spent) + " %)"; }).join(", ") + "." }));
+    if (!inc.total) { sum.append(h("p", { class: "hint", text: "Si pones lo que cobras en «Tu trabajo y lo que entra», verás aquí lo que te queda para ahorrar." })); return; }
+    const pay = payments(), left = inc.total - spent - pay;
+    if (pay) sum.append(h("p", { text: "Las cuotas de tus préstamos se llevan " + fmt(pay) + " más." }));
+    sum.append(h("p", { text: "Entran unos " + fmt(inc.total) + " al mes" + (inc.rough ? " (aprox.: falta alguna paga)" : "") + "." }));
+    if (left >= 0) sum.append(h("p", null, h("b", { text: "Te quedan unos " + fmt(left) + " al mes para ahorrar (" + pct(left, inc.total) + " % de lo que entra)." })));
+    else sum.append(h("p", null, h("b", { text: "Ahora mismo salen unos " + fmt(-left) + " al mes más de los que entran. Lo miraremos contigo, sin agobios." })));
+    if (!pay) sum.append(h("p", { class: "hint", text: "Si pagas hipoteca o algún préstamo, apunta la cuota para que la cuenta salga bien." }));
   }
   CONFIG.gastos.forEach(function (g) {
     const base = "presu." + g[0];
@@ -730,6 +1172,10 @@ function budgetCard() {
     c.append(h("div", { class: "line" }, h("div", null, h("b", { text: g[1] }), g[2] ? h("small", { text: g[2] }) : null),
       h("div", { class: "amt" }, input, period)));
   });
+  const fee = money("cuotas", "€");
+  fee.addEventListener("input", drawSum);
+  c.append(h("div", { class: "line" }, h("div", null, h("b", { text: "Cuotas de hipoteca y préstamos" }), h("small", { text: "todas juntas, al mes; en el paso siguiente las vemos una a una" })),
+    h("div", { class: "amt" }, fee)));
   c.append(sum);
   drawSum();
   return c;
@@ -781,7 +1227,8 @@ function answers() {
     seguros: triMap(S.seguros, CONFIG.seguros), seguros_por_email: !!S.segurosEmail,
     inmuebles: (S.patrimonio.vivienda === "si" || S.patrimonio.otros_inmuebles === "si" ? S.inmuebles : [])
       .filter(function (x) { return x && x.uso; }).slice(0, 10).map(function (x) {
-        return { uso: x.uso, valor: clean(x.valor) || null, renta: x.uso === "ALQUILADA" ? (clean(x.renta) || null) : null };
+        return { uso: x.uso, valor: clean(x.valor) || null, renta: x.uso === "ALQUILADA" ? (clean(x.renta) || null) : null,
+          titular: CONFIG.titulares.some(function (o) { return o[0] === x.titular && o[hasPartner() ? 1 : 2]; }) ? x.titular : null };
       }),
     vehiculos: (S.patrimonio.vehiculos === "si" ? S.vehiculos : [])
       .filter(function (x) { return x && (x.tipo || x.anio || clean(x.valor)); }).slice(0, 6).map(function (x) {
@@ -805,6 +1252,11 @@ function answers() {
     }),
     inquietudes: S.inquietudes.filter(function (c) { return CONFIG.inquietudes.some(function (o) { return o[0] === c; }); }),
     inquietud_otra: clean(S.inquietudOtra).slice(0, 300),
+    cartera: holdings().map(function (x) { return { tipo: x.key, importe: clean(S.cartera[x.key]) }; }),
+    ahorro_actual: clean(S.ahorroActual) || null,
+    cuotas_total: loansTyped().some(function (x) { return euros(x.cuota); }) || !payments() ? null : clean(S.cuotas),
+    amortizar: hasLoans() ? (S.amortizar || null) : null,
+    aprender: S.aprender.filter(function (t) { return CONFIG.temas.some(function (o) { return o[0] === t; }); }),
     comentario: clean(S.comentario).slice(0, 1000), ficheros: [],
   };
 }
@@ -961,11 +1413,11 @@ function drawSend(out) {
 }
 function sent(out, downloaded) {
   out.append(h("div", { class: "ok" }, h("p", { class: "q", text: downloaded ? "Fichero guardado" : DIRECT ? "¡Enviado! Gracias" : "¡Gracias!" }),
-    h("p", { text: downloaded ? "Búscalo en tus descargas («" + PACKAGE.zip.name + "») y adjúntalo en el chat o el correo con tu asesor." : DIRECT ? "Ya lo tenemos. Si te falta algo, vuelve a abrir este mismo enlace, añádelo y envíalo otra vez." : "Lo hemos recibido en tu teléfono; ya está en camino." }),
+    h("p", { text: downloaded ? "Búscalo en tus descargas («" + PACKAGE.zip.name + "») y adjúntalo en el chat o el correo con tu asesor." : DIRECT ? "Ya lo tenemos. Si te falta algo, vuelve a abrir este mismo enlace, añádelo y envíalo otra vez." : "Ya está en camino. Buen trabajo." }),
     h("p", { class: "q", text: "Qué pasa ahora" }),
     h("ol", { class: "next-steps" },
       h("li", { text: "Tu asesor revisa lo que has mandado y te escribe si falta algo." }),
-      h("li", { text: "Te propone una reunión para presentarte tu estudio: cómo estáis hoy, qué os conviene y cómo quedaríais después." }),
+      h("li", { text: "Te propone una reunión para presentarte tu estudio: cómo estás hoy, qué te conviene y cómo quedarías después, con cada cosa explicada." }),
       h("li", { text: "Después te lo envía en PDF para que lo tengas." })),
     h("button", { class: "link", type: "button", text: "Borrar mis respuestas y fotos de este teléfono",
       onclick: function (ev) { try { localStorage.removeItem(KEY); } catch (e) { /* nada */ } STORE.clear(); ev.target.replaceWith(h("span", { class: "hint", text: "Respuestas y fotos borradas de este teléfono." })); } })));
@@ -979,8 +1431,13 @@ function nav() {
   next.hidden = step === STEPS.length - 1;
   next.textContent = step === 0 ? "Empezar" : "Seguir";
   next.disabled = !!(s.ready && !s.ready());
-  document.getElementById("bar").style.width = Math.round((step / (STEPS.length - 1)) * 100) + "%";
-  document.getElementById("stepn").textContent = step === 0 ? "" : "Paso " + step + " de " + (STEPS.length - 1);
+  // Una barra por parte: se ve lo hecho y lo que queda.
+  Array.from(document.getElementById("bar").children).forEach(function (box, part) {
+    const mine = STEPS.filter(function (x) { return x.part === part; });
+    const done = mine.filter(function (x) { return STEPS.indexOf(x) <= step; }).length;
+    box.firstChild.style.width = Math.round(done * 100 / mine.length) + "%";
+  });
+  document.getElementById("stepn").textContent = step === 0 ? "" : "Parte " + (s.part + 1) + " de " + PARTS.length + " · " + PARTS[s.part];
 }
 function render() {
   const s = STEPS[step];
@@ -993,14 +1450,14 @@ function render() {
   s.draw(app);
   nav();
 }
-function go(to) { step = to; S.paso = to; save(); render(); window.scrollTo(0, 0); }
+function go(to) { step = to; S.pantalla = STEPS[to].id; save(); render(); window.scrollTo(0, 0); }
 back.addEventListener("click", function () { if (step > 0) go(step - 1); });
 next.addEventListener("click", function () { if (step < STEPS.length - 1) go(step + 1); });
 Promise.race([STORE.load(), new Promise(function (ok) { setTimeout(ok, 1500, null); })]).then(function (saved) {
   if (saved && typeof saved === "object") FILES = saved;
   // Quien vuelve sigue donde lo dejó (si ya había aceptado).
-  const p = num(S.paso);
-  if (S.consent && p && p > 0 && p < STEPS.length) step = p;
+  const p = STEPS.findIndex(function (x) { return x.id === S.pantalla; });
+  if (S.consent && p > 0) step = p;
   render();
 });
 </script>
