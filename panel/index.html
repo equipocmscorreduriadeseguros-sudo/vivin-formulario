@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://izggfemhmuqyjpzgipkp.supabase.co; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>VIVIN · Panel</title>
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<header id="barra" hidden>
+  <span id="novedad" role="status"></span>
+  <span class="hueco"></span>
+  <button type="button" id="b-actualizar" hidden>Hay una versión nueva: actualizar</button>
+  <button type="button" id="b-seguridad">Seguridad</button>
+  <button type="button" id="b-salir">Salir</button>
+</header>
+<main id="puerta">
+  <div class="tarjeta">
+    <img src="logo.svg" alt="VIVIN" width="130">
+    <h1 id="titulo">Panel de VIVIN</h1>
+    <p id="aviso" role="alert" hidden></p>
+    <form id="f-entrar" hidden>
+      <label>Tu correo<input name="correo" type="email" autocomplete="username" required></label>
+      <label>Tu contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
+      <label class="casilla"><input name="recordar" type="checkbox" checked> Recordarme en este ordenador</label>
+      <button>Entrar</button>
+    </form>
+    <form id="f-alta" hidden>
+      <p>Es la primera vez. Pon tu correo y elige una contraseña de al menos 12 letras o números.</p>
+      <label>Tu correo<input name="correo" type="email" autocomplete="username" required></label>
+      <label>Tu contraseña nueva<input name="clave" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+      <label>Repítela<input name="otra" type="password" autocomplete="new-password" minlength="12" maxlength="72" required></label>
+      <button>Crear mi acceso</button>
+    </form>
+    <form id="f-codigo" hidden>
+      <p>Abre la aplicación de códigos de tu móvil y escribe el de VIVIN.</p>
+      <label>Código de 6 cifras<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+      <button>Entrar</button>
+    </form>
+    <section id="seguridad" hidden>
+      <div id="s-activar">
+        <p>Con el segundo paso, además de la contraseña hace falta un código de tu móvil. Si alguien averigua tu contraseña, no podrá entrar.</p>
+        <button type="button" id="b-activar">Activar el segundo paso</button>
+      </div>
+      <form id="f-activar" hidden>
+        <ol>
+          <li>Instala en tu móvil Google Authenticator o Microsoft Authenticator.</li>
+          <li>En la aplicación, pulsa «+» y escanea este dibujo.</li>
+        </ol>
+        <img id="qr" alt="Código para escanear con el móvil" width="200" height="200">
+        <p class="pequeno">Si no puedes escanearlo, escribe esta clave: <code id="secreto"></code></p>
+        <label>Código que te da el móvil<input name="codigo" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required></label>
+        <button>Activar</button>
+      </form>
+      <p id="s-activo" hidden>El segundo paso está activado. Cada vez que entres te pedirá el código de tu móvil.</p>
+      <p><button type="button" class="suave" id="b-volver">Volver al panel</button></p>
+    </section>
+    <div id="carga" hidden>
+      <div class="linea"><i id="progreso"></i></div>
+      <p id="paso">Preparando el panel…</p>
+      <button type="button" id="b-reintentar" hidden>Volver a intentarlo</button>
+    </div>
+    <noscript>Este panel necesita JavaScript.</noscript>
+  </div>
+</main>
+<div id="pantalla" hidden></div>
+<script type="module" src="panel.js"></script>
+</body>
+</html>

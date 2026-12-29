@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; frame-src data: blob:; base-uri 'none'; form-action 'none'">
+<title>Panel</title>
+</head>
+<body>
+<script>
+// Cada pantalla del panel se pinta en un marco aislado: no puede leer la sesión ni hablar con
+// internet. Solo sabe pedirle cosas a la página de fuera, que es quien decide.
+"use strict";
+onmessage = function (e) {
+  if (e.source !== parent || typeof e.data.html !== "string") return;
+  onmessage = null;
+  document.open();
+  document.write(e.data.html);
+  document.close();
+  (function () {
+    var fuera = function (m, t) { parent.postMessage(m, "*", t || []); };
+    var pendientes = {}, n = 0;
+    var recurso = function (url) {
+      return new Promise(function (ok) { pendientes[++n] = ok; fuera({ recurso: url, n: n }); });
+    };
+    addEventListener("message", function (e) {
+      if (e.source !== parent) return;
+      if (e.data.liberar) document.querySelectorAll("button:disabled").forEach(function (b) { b.disabled = false; });
+      if (pendientes[e.data.n]) { pendientes[e.data.n](e.data); delete pendientes[e.data.n]; }
+    });
+    document.addEventListener("click", function (e) {
+      if (e.defaultPrevented || !e.target.closest) return;
+      var a = e.target.closest("a[href]");
+      if (!a) return;
+      e.preventDefault();
+      var h = a.getAttribute("href");
+      if (h.charAt(0) === "#") {
+        var d = h.length > 1 && document.getElementById(decodeURIComponent(h.slice(1)));
+        if (d) d.scrollIntoView();
+        return;
+      }
+      fuera({ ir: h, aparte: a.target === "_blank" || e.ctrlKey || e.metaKey });
+    });
+    document.addEventListener("submit", function (e) {
+      if (e.defaultPrevented) return;
+      e.preventDefault();
+      var f = e.target, datos = new FormData(f, e.submitter);
+      if (e.submitter) e.submitter.disabled = true;
+      var destino = f.getAttribute("action") || "/";
+      if (f.method !== "post") {
+        fuera({ ir: destino.split("?")[0] + "?" + new URLSearchParams(datos) });
+        return;
+      }
+      if (f.enctype === "multipart/form-data") {
+        var r = new Response(datos);
+        r.arrayBuffer().then(function (b) {
+          fuera({ enviar: destino, tipo: r.headers.get("Content-Type"), cuerpo: b }, [b]);
+        });
+        return;
+      }
+      var b = new TextEncoder().encode(new URLSearchParams(datos).toString()).buffer;
+      fuera({ enviar: destino, tipo: "application/x-www-form-urlencoded", cuerpo: b }, [b]);
+    });
+    document.querySelectorAll("img[src^='/'], embed[src^='/'], iframe[src^='/']").forEach(function (x) {
+      var url = x.getAttribute("src");
+      x.removeAttribute("src");
+      if (x.tagName === "EMBED") { // un PDF no se puede enseñar en un marco aislado
+        var b = document.createElement("p");
+        b.innerHTML = "<a class='btn' target='_blank'>Abrir el documento al lado</a>";
+        b.firstChild.setAttribute("href", url);
+        x.replaceWith(b);
+        return;
+      }
+      recurso(url).then(function (r) { x.src = URL.createObjectURL(new Blob([r.cuerpo], { type: r.tipo })); });
+    });
+    fuera({ pintado: true, titulo: document.title });
+  })();
+};
+parent.postMessage({ marco: true }, "*");
+</script>
+</body>
+</html>

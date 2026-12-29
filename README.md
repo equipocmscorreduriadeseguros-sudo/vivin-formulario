@@ -1,7 +1,6 @@
-# Formulario VIVIN (versión de prueba)
+# Páginas de VIVIN
 
-Página para que el cliente prepare los datos de su estudio desde el móvil. Los datos y las fotos se quedan en el teléfono hasta que el cliente los envía a su asesor; esta página no los manda a ningún servidor.
+- `index.html`: formulario (versión de prueba) para que el cliente prepare los datos de su estudio desde el móvil. Lo que contesta se queda en su teléfono hasta que pulsa «Enviar a mi asesor»; entonces va al buzón privado de VIVIN. Sin enlace personal, prepara un PDF que el cliente manda por su cuenta.
+- `panel/`: entrada al panel de los asesores. Aquí no hay datos de clientes ni claves secretas: el programa y los expedientes solo se descargan después de entrar.
 
-Enlace con la referencia del expediente: `https://<cuenta>.github.io/vivin-formulario/#REFERENCIA`.
-
-El fichero `index.html` se genera desde el motor (`viba-esp-engine`, `render_client_form`); no se edita a mano.
+Todo se genera desde el motor (`viba-esp-engine`): no se edita a mano.

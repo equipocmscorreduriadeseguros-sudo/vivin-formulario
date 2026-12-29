@@ -1,0 +1,38 @@
+/* Colores de marca: los de `viba_esp/brand` (una prueba comprueba que coinciden). */
+:root { --azul:#2E6BAC; --tinta:#1F2340; --fondo:#F7EFE9; --linea:#DDE3EA; --hielo:#E6F3FC; --rojo:#C8463D; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html, body { height:100%; margin:0; }
+body { display:flex; flex-direction:column; background:var(--fondo); color:var(--tinta);
+  font:16px/1.5 system-ui, "Segoe UI", Roboto, sans-serif; }
+#barra { display:flex; gap:8px; align-items:center; padding:6px 14px; background:#fff;
+  border-bottom:1px solid var(--linea); font-size:14px; }
+#barra .hueco { flex:1; }
+#barra button { padding:4px 10px; font-size:14px; background:none; color:var(--azul);
+  border:1px solid var(--linea); width:auto; margin:0; }
+#b-actualizar { background:var(--azul) !important; color:#fff !important; }
+#novedad button { border:0; text-decoration:underline; }
+#puerta { flex:1; display:flex; align-items:flex-start; justify-content:center; padding:8vh 16px 40px; }
+.tarjeta { width:100%; max-width:400px; background:#fff; border:1px solid var(--linea);
+  border-radius:14px; padding:28px; }
+.tarjeta h1 { font-size:24px; margin:12px 0 16px; }
+label { display:block; margin:0 0 14px; font-size:15px; }
+input:not([type=checkbox]) { display:block; width:100%; margin-top:4px; padding:11px;
+  font:inherit; border:1px solid #9AA0A8; border-radius:8px; }
+input:focus-visible, button:focus-visible { outline:3px solid #3FA2F0; outline-offset:1px; }
+button { width:100%; margin-top:4px; padding:12px; font:inherit; font-weight:600; color:#fff;
+  background:var(--azul); border:0; border-radius:8px; cursor:pointer; }
+button:disabled { opacity:.6; cursor:default; }
+button.suave { background:none; color:var(--azul); border:1px solid var(--linea); }
+#aviso { padding:10px 12px; border-radius:8px; background:#fdf1f0; color:#8f2a22; }
+#aviso.bien { background:var(--hielo); color:var(--azul); }
+.pequeno { font-size:14px; } code { word-break:break-all; }
+#qr { display:block; margin:8px auto; background:#fff; }
+.linea { height:6px; border-radius:3px; background:var(--hielo); overflow:hidden; }
+.linea i { display:block; height:100%; width:3%; background:var(--azul); transition:width .4s; }
+#pantalla { flex:1; position:relative; min-height:0; }
+#pantalla iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#fff; }
+#pantalla.ocupada::after { content:""; position:absolute; top:0; left:0; height:3px; width:40%;
+  background:var(--azul); animation:ir 1s infinite; }
+@keyframes ir { from { left:-40%; } to { left:100%; } }
+@media (prefers-reduced-motion:reduce) { #pantalla.ocupada::after { animation:none; width:100%; } }
