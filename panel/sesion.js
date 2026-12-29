@@ -97,12 +97,21 @@ export async function preparar(sueltos) {
 }
 export async function comprobar(factor, codigo) {
   const p = await permiso();
-  const reto = await pedir("POST", `/auth/v1/factors/${factor}/challenge`, {}, p);
-  try {
-    guardar(await pedir("POST", `/auth/v1/factors/${factor}/verify`, { challenge_id: reto.id, code: codigo }, p));
-  } catch (e) {
-    if (e.estado >= 400 && e.estado < 500) throw new Fallo("Ese código no vale. Espera al siguiente y prueba otra vez.");
-    throw e;
+  for (let intento = 1; ; intento++) {
+    const reto = await pedir("POST", `/auth/v1/factors/${factor}/challenge`, {}, p);
+    try {
+      guardar(await pedir("POST", `/auth/v1/factors/${factor}/verify`, { challenge_id: reto.id, code: codigo }, p));
+      return;
+    } catch (e) {
+      // El servidor pide que las dos peticiones salgan de la misma conexión: si ha cambiado entre
+      // medias (móvil, wifi), el código no tiene la culpa.
+      if (e.datos?.error_code === "mfa_ip_address_mismatch") {
+        if (intento < 5) continue;
+        throw new Fallo("Tu conexión a internet está cambiando. Espera un momento y prueba otra vez.");
+      }
+      if (e.estado >= 400 && e.estado < 500) throw new Fallo("Ese código no vale. Espera al siguiente y prueba otra vez.");
+      throw e;
+    }
   }
 }
 
