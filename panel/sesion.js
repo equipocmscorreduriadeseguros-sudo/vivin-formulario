@@ -73,6 +73,9 @@ export async function salir() {
   if (p) await pedir("POST", "/auth/v1/logout?scope=local", {}, p).catch(() => {});
 }
 
+/** ¿El enlace de alta aún sirve? No lo gasta. */
+export const altaVale = async (codigo) =>
+  (await pedir("POST", "/functions/v1/alta", { codigo, mirar: true })).vale === true;
 export const alta = (codigo, correo, clave) =>
   pedir("POST", "/functions/v1/alta", { codigo, correo, clave });
 

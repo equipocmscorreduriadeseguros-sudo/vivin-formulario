@@ -1,0 +1,15 @@
+{
+  "name": "VIVIN · Panel",
+  "short_name": "VIVIN",
+  "lang": "es",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "browser",
+  "background_color": "#F7EFE9",
+  "theme_color": "#2E6BAC",
+  "icons": [
+    { "src": "icono.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "icono-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any maskable" }
+  ]
+}

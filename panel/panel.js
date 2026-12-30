@@ -329,6 +329,19 @@ $("b-volver").onclick = () => abrir().catch(fallo);
 
 // ------------------------------------------------------------------ inicio
 
-if (codigoAlta()) puerta("f-alta", "Bienvenido a VIVIN");
-else if (sesion.hay()) pasar().catch(fallo);
-else puerta("f-entrar");
+/** El enlace de alta solo sirve una vez. Si alguien lo guardó en favoritos o en el móvil, después
+ * es la puerta de siempre: correo y contraseña, o directo a los expedientes si ya había entrado. */
+async function empezar() {
+  let gastado = false;
+  if (codigoAlta()) {
+    try {
+      if (await sesion.altaVale(codigoAlta())) { puerta("f-alta", "Bienvenido a VIVIN"); return; }
+      gastado = true;
+      history.replaceState(null, "", location.pathname);
+    } catch (e) { puerta("f-entrar"); fallo(e); return; }
+  }
+  if (sesion.hay()) { await pasar(); return; }
+  puerta("f-entrar");
+  if (gastado) avisar("Ya tienes tu acceso: entra con tu correo y tu contraseña.", true);
+}
+empezar().catch(fallo);

@@ -5,9 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://izggfemhmuqyjpzgipkp.supabase.co; worker-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://izggfemhmuqyjpzgipkp.supabase.co; worker-src 'self'; manifest-src 'self'; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <title>VIVIN · Panel</title>
 <link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="manifest" href="app.webmanifest">
+<meta name="theme-color" content="#2E6BAC">
 <link rel="stylesheet" href="panel.css">
 </head>
 <body>
@@ -26,7 +28,7 @@
     <form id="f-entrar" hidden>
       <label>Tu correo<input name="correo" type="email" autocomplete="username" required></label>
       <label>Tu contraseña<input name="clave" type="password" autocomplete="current-password" required></label>
-      <label class="casilla"><input name="recordar" type="checkbox" checked> Recordarme en este ordenador</label>
+      <label class="casilla"><input name="recordar" type="checkbox" checked> Recordarme en este dispositivo</label>
       <button>Entrar</button>
     </form>
     <form id="f-alta" hidden>
