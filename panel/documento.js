@@ -1,6 +1,15 @@
 // Informes y resúmenes en su propia pestaña, para imprimirlos. Aquí no se ejecuta nada de lo que
 // traiga el documento: solo se enseña.
-"use strict";
+import { alUsar, apuntar, CAJON, queda } from "./uso.js";
+
+// Se cierra a la vez que el panel. Si Chrome no deja cerrar la pestaña, se queda en blanco.
+function cerrar() { document.body.replaceChildren(); document.title = "VIVIN"; window.close(); }
+function vigilar() { if (queda() <= 0) cerrar(); }
+alUsar(() => { if (queda() > 0) apuntar(); else cerrar(); });
+setInterval(vigilar, 10_000);
+document.addEventListener("visibilitychange", vigilar);
+addEventListener("storage", (e) => { if (e.key === CAJON && !e.newValue) cerrar(); });
+
 addEventListener("message", (e) => {
   if (e.origin !== location.origin || e.source !== opener || typeof e.data.html !== "string") return;
   const d = new DOMParser().parseFromString(e.data.html, "text/html");

@@ -1,8 +1,9 @@
 // Entrada del asesor. La contraseña solo pasa por aquí camino del servidor; en el ordenador queda,
-// si se marca «Recordarme», un permiso que se renueva solo y que se anula al salir.
+// si se marca «Recordarme», un permiso que se renueva solo y que se anula al salir o si nadie usa
+// el panel durante un rato.
 import { CLAVE, SERVIDOR } from "./config.js";
+import { apuntar, CAJON } from "./uso.js";
 
-const CAJON = "vivin.panel.sesion";
 let sesion = null; // {permiso, renovar, caduca}
 
 export class Fallo extends Error {
@@ -45,6 +46,7 @@ export async function entrar(correo, clave, recordar) {
     if (e.estado >= 400 && e.estado < 500) throw new Fallo("El correo o la contraseña no son correctos.");
     throw e.estado ? new Fallo("El servidor no responde. Prueba en unos minutos.") : e;
   }
+  apuntar();
   guardar(datos, recordar ? localStorage : sessionStorage);
   return datos.user;
 }
@@ -67,10 +69,16 @@ export async function permiso() {
 
 export const hay = () => Boolean(leer()[1]);
 export function olvidar() { sesion = null; for (const c of cajones()) c.removeItem(CAJON); }
+/** Primero se olvida aquí y después se anula en el servidor, aunque el permiso haya caducado. */
 export async function salir() {
-  const p = sesion?.permiso;
+  const vigente = sesion && sesion.caduca > Date.now() ? sesion.permiso : null;
+  const [, guardada] = leer();
   olvidar();
-  if (p) await pedir("POST", "/auth/v1/logout?scope=local", {}, p).catch(() => {});
+  try {
+    const p = vigente ?? (guardada && (await pedir("POST", "/auth/v1/token?grant_type=refresh_token",
+      { refresh_token: guardada })).access_token);
+    if (p) await pedir("POST", "/auth/v1/logout?scope=local", {}, p);
+  } catch { /* sin conexión: el servidor cierra solo las sesiones que nadie usa */ }
 }
 
 /** ¿El enlace de alta aún sirve? No lo gasta. */

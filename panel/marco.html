@@ -72,6 +72,15 @@ onmessage = function (e) {
       }
       recurso(url).then(function (r) { x.src = URL.createObjectURL(new Blob([r.cuerpo], { type: r.tipo })); });
     });
+    // Escribir o moverse por la pantalla cuenta como usar el panel: así no se cierra solo.
+    var ultimo = 0;
+    ["pointerdown", "pointermove", "keydown", "wheel"].forEach(function (que) {
+      addEventListener(que, function () {
+        if (Date.now() - ultimo < 5000) return;
+        ultimo = Date.now();
+        fuera({ uso: true });
+      }, { passive: true, capture: true });
+    });
     fuera({ pintado: true, titulo: document.title });
   })();
 };

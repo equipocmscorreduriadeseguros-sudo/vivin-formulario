@@ -1,13 +1,14 @@
 // Página del panel: abre la puerta, arranca el motor y lleva cada clic hasta él.
 import { CLAVE, FORMULARIO, SERVIDOR } from "./config.js";
 import * as sesion from "./sesion.js";
+import { alUsar, apuntar, CAJON, MINUTOS, queda } from "./uso.js";
 
 if (top !== self) throw new Error("El panel no se abre dentro de otra página");
 
 const $ = (id) => document.getElementById(id);
 const formularios = ["f-entrar", "f-alta", "f-codigo", "seguridad", "carga"];
 let hilo = null, listo = false, cargada = null, marco = null, siguiente = null, vuelta = 0;
-let enviando = false, factor = null;
+let enviando = false, factor = null, abiertas = [], cerrando = false, avisado = false;
 const esperas = new Map();
 
 // ------------------------------------------------------------------ puerta
@@ -203,6 +204,7 @@ function descargar(r) {
 async function abrirAparte(destino) {
   const w = window.open("documento.html"); // ya, para que Chrome no lo tome por publicidad
   if (!w) { novedad("Chrome ha bloqueado la pestaña: permite las ventanas de esta página"); return; }
+  abiertas = [...abiertas.filter((x) => !x.closed), w];
   const lista = new Promise((bien) => {
     const oir = (e) => {
       if (e.source === w && e.origin === location.origin && e.data.documento) { removeEventListener("message", oir); bien(); }
@@ -229,6 +231,7 @@ function abrirFuera(url) {
 
 addEventListener("message", async (e) => {
   const d = e.data;
+  if (d.uso && [marco, siguiente?.marco].some((m) => m && e.source === m.contentWindow)) { usado(); return; }
   if (siguiente && e.source === siguiente.marco.contentWindow) {
     if (d.marco) siguiente.marco.contentWindow.postMessage({ html: siguiente.html }, "*");
     else if (d.pintado) {
@@ -274,7 +277,7 @@ function novedad(texto, boton, hacer) {
 }
 let mirando = false;
 async function mirarNovedades() {
-  if (!listo || mirando || !$("puerta").hidden || document.hidden) return;
+  if (!listo || mirando || cerrando || avisado || !$("puerta").hidden || document.hidden) return;
   mirando = true;
   try {
     const nuevas = await pedir({ que: "novedades", permiso: await sesion.permiso() });
@@ -290,10 +293,52 @@ async function mirarNovedades() {
   } finally { mirando = false; }
 }
 setInterval(mirarNovedades, 3 * 60_000);
-document.addEventListener("visibilitychange", mirarNovedades);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) return;
+  vigilar();
+  mirarNovedades();
+});
 
 $("b-actualizar").onclick = () => location.reload();
-$("b-salir").onclick = async () => { await sesion.salir(); location.replace(location.pathname); };
+$("b-salir").onclick = () => cerrar(false);
+
+// ------------------------------------------------------------------ cierre
+
+const CERRADO = "vivin.panel.cerrado", AVISO = 2 * 60_000;
+const dentro = () => !cerrando && (listo || sesion.hay());
+
+/** Quita de la vista los datos de clientes, cierra los informes abiertos y anula el permiso. */
+async function cerrar(sinUso) {
+  if (cerrando) return;
+  cerrando = true;
+  hilo?.terminate();
+  $("pantalla").replaceChildren();
+  $("pantalla").hidden = $("barra").hidden = true;
+  for (const w of abiertas) w.close();
+  if (sinUso) sessionStorage.setItem(CERRADO, "1");
+  await sesion.salir();
+  if (sinUso) location.reload(); else location.replace(location.pathname);
+}
+function vigilar() {
+  if (!dentro()) return;
+  const falta = queda();
+  if (falta <= 0) { cerrar(true); return; }
+  if (falta <= AVISO && !avisado) {
+    avisado = true;
+    novedad("Nadie está usando el panel: se va a cerrar por seguridad. Mueve el ratón o toca la pantalla para seguir.");
+  } else if (falta > AVISO && avisado) { avisado = false; novedad(""); }
+}
+/** Pasado el plazo ya no se puede alargar: quien llegue después tiene que entrar. */
+function usado() {
+  if (!dentro()) return;
+  if (queda() > 0) apuntar();
+  vigilar();
+}
+alUsar(usado);
+setInterval(vigilar, 10_000);
+addEventListener("focus", vigilar);
+// Al salir en una pestaña se cierran también las demás.
+addEventListener("storage", (e) => { if (e.key === CAJON && !e.newValue && listo) cerrar(false); });
 
 // ------------------------------------------------------------------ segundo paso
 
@@ -340,8 +385,12 @@ async function empezar() {
       history.replaceState(null, "", location.pathname);
     } catch (e) { puerta("f-entrar"); fallo(e); return; }
   }
+  let cerrado = sessionStorage.getItem(CERRADO);
+  sessionStorage.removeItem(CERRADO);
+  if (sesion.hay() && queda() <= 0) { cerrado = "1"; await sesion.salir(); }
   if (sesion.hay()) { await pasar(); return; }
   puerta("f-entrar");
   if (gastado) avisar("Ya tienes tu acceso: entra con tu correo y tu contraseña.", true);
+  else if (cerrado) avisar(`Se ha cerrado por seguridad: llevaba ${MINUTOS} minutos sin usarse. Entra y sigues donde estabas.`, true);
 }
 empezar().catch(fallo);
